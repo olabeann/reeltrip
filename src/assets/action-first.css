@@ -194,8 +194,6 @@ body[data-route="requested"] .proposal-card>.btn{display:flex;align-items:center
 .signup-brand-pin {display:block;width:27px;height:36px;overflow:hidden;flex:none}
 .signup-brand-pin .brand-logo {max-width:none;margin:0}
 .signup-wordmark b {font-size:20px;line-height:1;font-weight:900;font-style:italic;white-space:nowrap}
-.signup-wordmark:lang(zh-CN) b {font-family:"PingFang SC","Microsoft YaHei",sans-serif}
-.signup-wordmark:lang(ja) b {font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif}
 
 .guest-invite {
   display:grid; justify-items:center; max-width:440px; margin:12px auto;
@@ -691,7 +689,7 @@ section.mate-intro{margin:32px 0 16px;color:var(--rt-blue-800)}
 .mate-intro-list article>div{min-width:0}
 .mate-intro h3{font-size:16px;line-height:1.5;letter-spacing:-.3px;margin:0 0 5px;word-break:keep-all}
 .mate-intro-list p{font-size:13px;line-height:1.65;color:var(--rt-blue-600);margin:0;word-break:keep-all}
-.mate-intro footer{margin-top:20px;padding:24px 18px;background:linear-gradient(135deg,var(--rt-gray-100),var(--rt-blue-100));border:1px solid var(--rt-blue-200);border-radius:20px;text-align:center}
+.mate-intro footer{margin-top:var(--rt-space-5);padding:var(--rt-space-6) var(--rt-card-padding);text-align:center}
 .mate-intro footer strong{font-size:17px;line-height:1.6;word-break:keep-all}
 .mate-intro footer p{font-size:13px;line-height:1.7;color:var(--rt-blue-600);margin:8px 0 18px}
 .mate-intro footer .btn{width:100%;margin:0;white-space:normal;background:linear-gradient(135deg,var(--rt-blue-500),var(--rt-blue-600));border-color:var(--rt-blue-600);color:var(--rt-gray-0);box-shadow:0 4px 12px color-mix(in srgb, var(--rt-blue-600) 14.90%, transparent)}

@@ -1,11 +1,9 @@
 릴트립 이메일 인증 템플릿
 
 미리보기: index.html
-직접 열 수 있는 발송 HTML 예시: verification-ko.html / verification-en.html /
-verification-zh-CN.html / verification-ja.html
+직접 열 수 있는 발송 HTML 예시: verification-ko.html / verification-en.html
 HTML 예시에는 JavaScript와 외부 폰트가 없으며, 프로젝트의 로고 PNG를 사용합니다.
-각 메일은 ko / en / zh-CN / ja에 맞는 로고 PNG를 표시합니다.
-중국어 브랜드명: 映旅. 일본어 브랜드명: リールトリップ.
+각 메일은 ko / en에 맞는 로고 PNG를 표시합니다.
 레이아웃은 테이블과 인라인 스타일로 구성합니다. 실제 메일 클라이언트 수신 검증은 별도입니다.
 
 생성: node tools/scripts/build_verification_emails.cjs
@@ -16,7 +14,7 @@ HTML 예시에는 JavaScript와 외부 폰트가 없으며, 프로젝트의 로�
 - 미리보기와 템플릿만 구현됨. 이메일을 보내거나 실제 인증을 수행하지 않음.
 - 예시 코드는 앱 시연 코드와 같은 482916. 인증 코드는 발급 시각으로부터 30분 후 만료되도록 표시함.
 - 미리보기는 ?lang= 값을 우선 사용하고, 없으면 앱과 동일한
-  reeltrip-interface-language 설정을 사용함. 지원 언어: ko, en, zh-CN, ja.
+  reeltrip-interface-language 설정을 사용함. 지원 언어: ko, en.
 - 미리보기 언어 선택은 앱의 저장된 언어 설정을 변경하지 않음.
 
 발송 서버 연결 계약

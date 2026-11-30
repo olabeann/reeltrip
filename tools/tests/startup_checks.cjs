@@ -1,17 +1,19 @@
 // Execute complete entry scripts, including init/render, to catch startup failures.
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),path=require('node:path');
 const root=path.resolve(__dirname,'../../src');
-for(const stored of [false,true])for(const lang of ['ko','en','zh-CN','ja'])for(const mode of ['customer','guide'])for(const requested of ['home','results','guide','request','planner','checkout','booking','messages','chat','board','trips','guides','account','settings','notifications','guide-desk','guide-fee','signup','signup-email','manual','processing','share','requested','quote','cancel','review','support','policies','guide-quote','guide-calendar','guide-earnings']){
+for(const stored of [false,true])for(const requestedLanguage of ['ko','en','ja','zh-CN'])for(const mode of ['customer','guide'])for(const requested of ['home','results','guide','request','planner','checkout','booking','messages','chat','board','trips','guides','account','settings','notifications','guide-desk','guide-fee','signup','signup-email','manual','processing','share','requested','quote','cancel','review','support','policies','guide-quote','guide-calendar','guide-earnings']){
+ const lang=requestedLanguage==='en'?'en':'ko';
  const route=mode==='guide'&&requested==='home'?'guide-desk':requested;
  const app={innerHTML:''},values=new Map(),handlers={};values.set('reeltrip-prototype-access-v1',JSON.stringify({profile:'guide',mode}));
  if(stored)values.set('reeltrip-demo-'+lang+'-map-v2-option-2',JSON.stringify({places:[],board:[],request:{id:'RQ-OLD',status:'booked',date:'2026-12-01',party:2,time:'10:00',stops:[],must:[]},booking:{id:'BK-OLD',guide:'Mina',status:'confirmed',date:'2026-12-01',time:'10:00',amount:240000,party:2,plan:'A walk',policyVersion:'DRAFT-2026-11-16'}}));
+ if(!['ko','en'].includes(requestedLanguage))values.set('reeltrip-interface-language',requestedLanguage);
  const codeError={textContent:''};
  class HTMLFormElement{
   constructor(id,fields){this.id=id;this.fields=fields;this.elements={code:{setAttribute(){},focus(){}}};}
  }
  const handlersForWindow={};
  const sessionValues=new Map(stored?[['reeltrip-signup-preview-member','yes']]:[]);
- const ctx={sessionStorage:{getItem:k=>sessionValues.get(k),setItem:(k,v)=>sessionValues.set(k,v),removeItem:k=>sessionValues.delete(k)},URL,URLSearchParams,Event:class{},HTMLFormElement,FormData:class{constructor(form){return Object.entries(form.fields);}},location:{hash:'#'+route,search:'?lang='+lang},setTimeout:(fn,delay)=>{const timer=setTimeout(fn,delay);timer.unref();return timer;},clearTimeout,document:{documentElement:{lang:lang==='en'?'en':'ko'},title:'',body:{dataset:{},classList:{add(){}}},querySelector(s){return s==='#app'?app:s==='#signup-code-error'?codeError:null},querySelectorAll(){return []},addEventListener(name,callback){handlers[name]=callback;}},window:{addEventListener(name,fn){handlersForWindow[name]=fn},dispatchEvent(){},scrollTo(){}},localStorage:{getItem:k=>values.get(k)||null,setItem:(k,v)=>values.set(k,v)}};
+ const ctx={sessionStorage:{getItem:k=>sessionValues.get(k),setItem:(k,v)=>sessionValues.set(k,v),removeItem:k=>sessionValues.delete(k)},URL,URLSearchParams,Event:class{},HTMLFormElement,FormData:class{constructor(form){return Object.entries(form.fields);}},location:{hash:'#'+route,search:'?lang='+requestedLanguage},setTimeout:(fn,delay)=>{const timer=setTimeout(fn,delay);timer.unref();return timer;},clearTimeout,document:{documentElement:{lang:lang==='en'?'en':'ko'},title:'',body:{dataset:{},classList:{add(){}}},querySelector(s){return s==='#app'?app:s==='#signup-code-error'?codeError:null},querySelectorAll(){return []},addEventListener(name,callback){handlers[name]=callback;}},window:{addEventListener(name,fn){handlersForWindow[name]=fn},dispatchEvent(){},scrollTo(){}},localStorage:{getItem:k=>values.get(k)||null,setItem:(k,v)=>values.set(k,v)}};
  vm.createContext(ctx);
  const html=fs.readFileSync(path.join(root,lang==='en'?'app/english.html':'app/index.html'),'utf8');
  const scripts=[...html.matchAll(/<script src="([^"?]+)[^"]*"/g)].map(m=>path.resolve(root,'app',m[1]));
@@ -46,18 +48,18 @@ for(const stored of [false,true])for(const lang of ['ko','en','zh-CN','ja'])for(
   if(route==='account'){
    assert(app.innerHTML.includes('class="btn secondary" href="#signup"'));
    assert(!app.innerHTML.includes('class="guest-account-row" href="#policies"'));
-   assert(app.innerHTML.includes('<summary class="guest-account-row">') && app.innerHTML.includes('lang=ja#account'));
+   assert(app.innerHTML.includes('<summary class="guest-account-row">') && app.innerHTML.includes('lang=en#account'));
    assert(!app.innerHTML.includes('data-action="edit-profile"'));
   }
   if(actionRoute){
    assert(app.innerHTML.includes('href="#'+actionRoute+'"'));
    ctx.location.hash='#'+actionRoute; handlersForWindow.hashchange();
    assert(app.innerHTML.includes('class="guest-invite"'));
-   assert(app.innerHTML.includes('href="#'+route+'">'+ctx.window.ReelSignupCopy.keepBrowsing[['ko','en','zh-CN','ja'].indexOf(lang)]));
+   assert(app.innerHTML.includes('href="#'+route+'">'+ctx.window.ReelSignupCopy.keepBrowsing[['ko','en'].indexOf(lang)]));
    ctx.location.hash='#'+route; handlersForWindow.hashchange();
   }
   const gated=!['messages','chat','home','board','trips','planner','account','guides','results','signup','signup-email','policies'].includes(route);
-  assert.equal(app.innerHTML.includes(ctx.window.ReelSignupCopy.needMember[['ko','en','zh-CN','ja'].indexOf(lang)]),gated,'guest route '+route);
+  assert.equal(app.innerHTML.includes(ctx.window.ReelSignupCopy.needMember[['ko','en'].indexOf(lang)]),gated,'guest route '+route);
   assert(!app.innerHTML.includes('class="reviewtools"'));
  }
  const signupRoute=route==='signup'||route==='signup-email';
@@ -70,16 +72,26 @@ for(const stored of [false,true])for(const lang of ['ko','en','zh-CN','ja'])for(
  }
  if(signupRoute) assert.equal(ctx.document.documentElement.lang,lang);
  if(route==='signup'){
-  assert(app.innerHTML.includes('index.html?lang=zh-CN#signup') && app.innerHTML.includes('index.html?lang=ja#signup'));
-  assert.equal(ctx.document.title,{ko:'회원가입',en:'Sign up','zh-CN':'注册',ja:'新規登録'}[lang]);
+  assert(app.innerHTML.includes('index.html?lang=ko#signup') && app.innerHTML.includes('english.html?lang=en#signup'));
+  assert(!app.innerHTML.includes('lang=ja') && !app.innerHTML.includes('lang=zh'));
+  assert.equal(ctx.document.title,{ko:'회원가입',en:'Sign up'}[lang]);
   assert(app.innerHTML.includes('href="#signup-email"'));
   assert.equal([...app.innerHTML.matchAll(/data-action="signup-provider"/g)].length,3);
   assert(app.innerHTML.includes('english.html?lang=en#signup') && app.innerHTML.includes('index.html?lang=ko#signup'));
   assert(!app.innerHTML.includes('id="signup-marketing"'),'Provider selection has no consent checkbox');
   // A stale email-signup draft must never opt a social signup into advertising.
   if(stored)handlers.change({target:{id:'signup-marketing',checked:true}});
+  const dialog={open:false,dataset:{},innerHTML:'',setAttribute(){},removeAttribute(){},showModal(){this.open=true},close(){this.open=false}};
+  const error={textContent:''},query=ctx.document.querySelector;
+  ctx.document.querySelector=s=>s==='#dialog'?dialog:s==='#signup-consent-error'?error:query(s);
   const provider={dataset:{action:'signup-provider'}};
   handlers.click({target:{closest:selector=>selector==='[data-action]'?provider:null},preventDefault(){}});
+  assert(dialog.open && dialog.innerHTML.includes('signup-social-consent-form'));
+  assert(!values.has('reeltrip-signup-consent-v1'));
+  const submitConsent=fields=>handlers.submit({target:new HTMLFormElement('signup-social-consent-form',fields),preventDefault(){}});
+  submitConsent({});assert(error.textContent);assert(!values.has('reeltrip-signup-consent-v1'));
+  submitConsent({terms:'on',privacy:'on'});assert(!dialog.open);
+  assert.equal(JSON.parse(values.get('reeltrip-signup-consent-v1')).terms,true);
   assert.equal(JSON.parse(values.get('reeltrip-notification-preferences-v1')).marketingEmail,false);
   assert.equal(sessionValues.get('reeltrip-signup-preview-member'),'yes');
   const assigned=values.get('reeltrip-preview-nickname-v1');
@@ -98,14 +110,15 @@ for(const stored of [false,true])for(const lang of ['ko','en','zh-CN','ja'])for(
   assert(app.innerHTML.includes('id="signup-email-form"')&&app.innerHTML.includes('type="email"'));
   const submit=(id,fields)=>handlers.submit({target:new HTMLFormElement(id,fields),preventDefault(){}});
   assert(app.innerHTML.includes('id="signup-marketing"'));
-  submit('signup-email-form',{email:'traveler@example.com',...(stored?{marketingEmail:'on'}:{})});
+  const consentError={textContent:''},baseQuery=ctx.document.querySelector;
+  ctx.document.querySelector=s=>s==='#signup-consent-error'?consentError:baseQuery(s);
+  submit('signup-email-form',{email:'traveler@example.com'});assert(consentError.textContent);assert(!app.innerHTML.includes('id="signup-code-form"'));
+  submit('signup-email-form',{email:'traveler@example.com',terms:'on',privacy:'on',...(stored?{marketingEmail:'on'}:{})});
   const demoCode=app.innerHTML.match(/<strong>(\d{6})<\/strong>/)?.[1];
   assert(demoCode&&app.innerHTML.includes('id="signup-code-form"'));
   assert(!app.innerHTML.includes(`../emails/index.html?lang=${lang}`), 'Email preview link must stay out of the product flow');
   assert(app.innerHTML.includes('signup-demo-code developer-only'), 'Fixture code is restricted to developer tools');
   submit('signup-code-form',{code:'000000'});
-  if(lang==='zh-CN') assert.match(codeError.textContent,/验证码/);
-  if(lang==='ja') assert.match(codeError.textContent,/認証コード/);
   assert(codeError.textContent&&app.innerHTML.includes('id="signup-code-form"'));
   assert.equal(sessionValues.has('reeltrip-signup-preview-member'),stored);
   submit('signup-code-form',{code:demoCode});
@@ -143,4 +156,4 @@ for(const stored of [false,true])for(const lang of ['ko','en','zh-CN','ja'])for(
   assert(!app.innerHTML.includes('traveler@example.com'));
  }
 }
-console.log('PASS: complete KO/EN entry scripts and Chinese/Japanese sign-up initialize main navigation and sign-up on customer/mate routes.');
+console.log('PASS: complete KO/EN entry scripts initialize main navigation and sign-up on customer/mate routes.');

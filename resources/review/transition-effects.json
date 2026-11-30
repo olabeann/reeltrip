@@ -624,5 +624,17 @@
     "target": null,
     "state": null,
     "effect": "선택한 신청의 현재 심사 상태와 사유를 확인한 후 승인·거절·보완 처리. 취소 시 유지"
+  },
+  "action:trip-menu": {
+    "target": null,
+    "state": null,
+    "kind": "모달",
+    "effect": "여행 관리 메뉴에서 여행 정보 수정 또는 여행 삭제 선택"
+  },
+  "action:delete-trip": {
+    "target": null,
+    "state": null,
+    "kind": "모달",
+    "effect": "선택한 여행 삭제 확인 → 취소 또는 여행 삭제. 저장한 장소와 요청·예약 기록 유지"
   }
 }

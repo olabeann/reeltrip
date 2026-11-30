@@ -6989,6 +6989,58 @@
       "condition": "노출 상태: 여행 상세 · 장소 없음, 여행 상세 · 장소 있음, 여행 상세 · 여러 날짜, 여행 상세 · 찾을 수 없음"
     },
     {
+      "kind": "펼침",
+      "target": null,
+      "state": null,
+      "effect": "현재 화면의 상세 설명·메뉴를 펼치거나 접기; 데이터 변경 없음",
+      "source": "disclosure:7",
+      "common": false,
+      "sourceStates": [
+        "detail-empty",
+        "detail",
+        "multi-day"
+      ],
+      "labels": {
+        "ko": {
+          "detail-empty": [
+            "성수에서 보내는 여유로운 오후 · 여행 관리 메뉴"
+          ],
+          "detail": [
+            "성수에서 보내는 여유로운 오후 · 여행 관리 메뉴"
+          ],
+          "multi-day": [
+            "성수에서 보내는 여유로운 오후 · 여행 관리 메뉴"
+          ]
+        },
+        "en": {
+          "detail-empty": [
+            "A slow afternoon in Seongsu · Trip options"
+          ],
+          "detail": [
+            "A slow afternoon in Seongsu · Trip options"
+          ],
+          "multi-day": [
+            "A slow afternoon in Seongsu · Trip options"
+          ]
+        }
+      },
+      "disabledStates": [],
+      "destinations": {
+        "ko": {
+          "detail-empty": "",
+          "detail": "",
+          "multi-day": ""
+        },
+        "en": {
+          "detail-empty": "",
+          "detail": "",
+          "multi-day": ""
+        }
+      },
+      "trigger": "성수에서 보내는 여유로운 오후 · 여행 관리 메뉴",
+      "condition": "노출 상태: 여행 상세 · 장소 없음, 여행 상세 · 장소 있음, 여행 상세 · 여러 날짜"
+    },
+    {
       "target": null,
       "state": null,
       "kind": "모달",
@@ -7038,6 +7090,58 @@
         }
       },
       "trigger": "여행 정보 수정",
+      "condition": "노출 상태: 여행 상세 · 장소 없음, 여행 상세 · 장소 있음, 여행 상세 · 여러 날짜"
+    },
+    {
+      "target": null,
+      "state": null,
+      "kind": "모달",
+      "effect": "선택한 여행 삭제 확인 → 취소 또는 여행 삭제. 저장한 장소와 요청·예약 기록 유지",
+      "source": "action:delete-trip",
+      "common": false,
+      "sourceStates": [
+        "detail-empty",
+        "detail",
+        "multi-day"
+      ],
+      "labels": {
+        "ko": {
+          "detail-empty": [
+            "여행 삭제"
+          ],
+          "detail": [
+            "여행 삭제"
+          ],
+          "multi-day": [
+            "여행 삭제"
+          ]
+        },
+        "en": {
+          "detail-empty": [
+            "Delete trip"
+          ],
+          "detail": [
+            "Delete trip"
+          ],
+          "multi-day": [
+            "Delete trip"
+          ]
+        }
+      },
+      "disabledStates": [],
+      "destinations": {
+        "ko": {
+          "detail-empty": "",
+          "detail": "",
+          "multi-day": ""
+        },
+        "en": {
+          "detail-empty": "",
+          "detail": "",
+          "multi-day": ""
+        }
+      },
+      "trigger": "여행 삭제",
       "condition": "노출 상태: 여행 상세 · 장소 없음, 여행 상세 · 장소 있음, 여행 상세 · 여러 날짜"
     },
     {
@@ -7269,7 +7373,7 @@
       "state": null,
       "destination": "https://www.google.com/maps/search/?api=1&query=37.544625%2C127.0398444",
       "effect": "새 탭에서 링크 열기; 앱 데이터 변경 없음",
-      "source": "link:google-maps-place:11",
+      "source": "link:google-maps-place:13",
       "common": false,
       "sourceStates": [
         "detail",
@@ -7899,76 +8003,6 @@
         }
       },
       "trigger": "English",
-      "condition": "노출 상태: 비회원 마이"
-    },
-    {
-      "kind": "언어 전환",
-      "target": null,
-      "state": null,
-      "destination": "index.html?lang=zh-CN#account",
-      "effect": "선택 언어의 같은 route로 이동; 정상 앱 저장 데이터 유지. IA 미리보기는 독립 예시를 다시 로드",
-      "source": "locale:zh-CN",
-      "common": false,
-      "sourceStates": [
-        "guest"
-      ],
-      "labels": {
-        "ko": {
-          "guest": [
-            "简体中文"
-          ]
-        },
-        "en": {
-          "guest": [
-            "简体中文"
-          ]
-        }
-      },
-      "disabledStates": [],
-      "destinations": {
-        "ko": {
-          "guest": "index.html?lang=zh-CN#account"
-        },
-        "en": {
-          "guest": "index.html?lang=zh-CN#account"
-        }
-      },
-      "trigger": "简体中文",
-      "condition": "노출 상태: 비회원 마이"
-    },
-    {
-      "kind": "언어 전환",
-      "target": null,
-      "state": null,
-      "destination": "index.html?lang=ja#account",
-      "effect": "선택 언어의 같은 route로 이동; 정상 앱 저장 데이터 유지. IA 미리보기는 독립 예시를 다시 로드",
-      "source": "locale:ja",
-      "common": false,
-      "sourceStates": [
-        "guest"
-      ],
-      "labels": {
-        "ko": {
-          "guest": [
-            "日本語"
-          ]
-        },
-        "en": {
-          "guest": [
-            "日本語"
-          ]
-        }
-      },
-      "disabledStates": [],
-      "destinations": {
-        "ko": {
-          "guest": "index.html?lang=ja#account"
-        },
-        "en": {
-          "guest": "index.html?lang=ja#account"
-        }
-      },
-      "trigger": "日本語",
       "condition": "노출 상태: 비회원 마이"
     },
     {
@@ -9031,12 +9065,12 @@
       "labels": {
         "ko": {
           "form": [
-            "한글 이름을 몰라도 장소를 찾을 수 있나요?"
+            "현지어 이름을 몰라도 장소를 찾을 수 있나요?"
           ]
         },
         "en": {
           "form": [
-            "Can I find a place without knowing its Korean name?"
+            "Can I find a place without knowing its local name?"
           ]
         }
       },
@@ -9049,7 +9083,7 @@
           "form": ""
         }
       },
-      "trigger": "한글 이름을 몰라도 장소를 찾을 수 있나요?",
+      "trigger": "현지어 이름을 몰라도 장소를 찾을 수 있나요?",
       "condition": "노출 상태: 문의 작성"
     },
     {
@@ -16787,6 +16821,44 @@
     },
     {
       "kind": "이동",
+      "target": "trips",
+      "state": "upcoming",
+      "destination": "#trips",
+      "effect": "현재 데이터를 유지하고 표시된 주소로 이동; 상태를 새로 생성하거나 완료 처리하지 않음",
+      "source": "link:#trips",
+      "common": false,
+      "sourceStates": [
+        "empty"
+      ],
+      "labels": {
+        "ko": {
+          "empty": [
+            "내 여행 보기"
+          ]
+        },
+        "en": {
+          "empty": [
+            "View my trips"
+          ]
+        }
+      },
+      "disabledStates": [],
+      "destinations": {
+        "ko": {
+          "empty": "#trips"
+        },
+        "en": {
+          "empty": "#trips"
+        }
+      },
+      "previewStates": {
+        "empty": "upcoming"
+      },
+      "trigger": "내 여행 보기",
+      "condition": "노출 상태: 알림 없음"
+    },
+    {
+      "kind": "이동",
       "target": "signup",
       "state": "guest",
       "destination": "#signup",
@@ -17015,94 +17087,6 @@
       "condition": "노출 상태: 여행자 설정, 메이트 설정"
     },
     {
-      "kind": "언어 전환",
-      "target": null,
-      "state": null,
-      "destination": "index.html?lang=zh-CN#settings",
-      "effect": "선택 언어의 같은 route로 이동; 정상 앱 저장 데이터 유지. IA 미리보기는 독립 예시를 다시 로드",
-      "source": "locale:zh-CN",
-      "common": false,
-      "sourceStates": [
-        "customer",
-        "mate"
-      ],
-      "labels": {
-        "ko": {
-          "customer": [
-            "简体中文"
-          ],
-          "mate": [
-            "简体中文"
-          ]
-        },
-        "en": {
-          "customer": [
-            "简体中文"
-          ],
-          "mate": [
-            "简体中文"
-          ]
-        }
-      },
-      "disabledStates": [],
-      "destinations": {
-        "ko": {
-          "customer": "index.html?lang=zh-CN#settings",
-          "mate": "index.html?lang=zh-CN#settings"
-        },
-        "en": {
-          "customer": "index.html?lang=zh-CN#settings",
-          "mate": "index.html?lang=zh-CN#settings"
-        }
-      },
-      "trigger": "简体中文",
-      "condition": "노출 상태: 여행자 설정, 메이트 설정"
-    },
-    {
-      "kind": "언어 전환",
-      "target": null,
-      "state": null,
-      "destination": "index.html?lang=ja#settings",
-      "effect": "선택 언어의 같은 route로 이동; 정상 앱 저장 데이터 유지. IA 미리보기는 독립 예시를 다시 로드",
-      "source": "locale:ja",
-      "common": false,
-      "sourceStates": [
-        "customer",
-        "mate"
-      ],
-      "labels": {
-        "ko": {
-          "customer": [
-            "日本語"
-          ],
-          "mate": [
-            "日本語"
-          ]
-        },
-        "en": {
-          "customer": [
-            "日本語"
-          ],
-          "mate": [
-            "日本語"
-          ]
-        }
-      },
-      "disabledStates": [],
-      "destinations": {
-        "ko": {
-          "customer": "index.html?lang=ja#settings",
-          "mate": "index.html?lang=ja#settings"
-        },
-        "en": {
-          "customer": "index.html?lang=ja#settings",
-          "mate": "index.html?lang=ja#settings"
-        }
-      },
-      "trigger": "日本語",
-      "condition": "노출 상태: 여행자 설정, 메이트 설정"
-    },
-    {
       "kind": "이동",
       "target": "guide-desk",
       "state": "none",
@@ -17271,6 +17255,54 @@
         "mate": "form"
       },
       "trigger": "도움말·문의",
+      "condition": "노출 상태: 여행자 설정, 메이트 설정"
+    },
+    {
+      "kind": "이동",
+      "target": "policies",
+      "state": "member",
+      "destination": "#policies?section=privacy",
+      "effect": "현재 데이터를 유지하고 표시된 주소로 이동; 상태를 새로 생성하거나 완료 처리하지 않음",
+      "source": "link:#policies?section=privacy",
+      "common": false,
+      "sourceStates": [
+        "customer",
+        "mate"
+      ],
+      "labels": {
+        "ko": {
+          "customer": [
+            "개인정보처리방침"
+          ],
+          "mate": [
+            "개인정보처리방침"
+          ]
+        },
+        "en": {
+          "customer": [
+            "Privacy Policy"
+          ],
+          "mate": [
+            "Privacy Policy"
+          ]
+        }
+      },
+      "disabledStates": [],
+      "destinations": {
+        "ko": {
+          "customer": "#policies?section=privacy",
+          "mate": "#policies?section=privacy"
+        },
+        "en": {
+          "customer": "#policies?section=privacy",
+          "mate": "#policies?section=privacy"
+        }
+      },
+      "previewStates": {
+        "customer": "member",
+        "mate": "member"
+      },
+      "trigger": "개인정보처리방침",
       "condition": "노출 상태: 여행자 설정, 메이트 설정"
     },
     {
@@ -18053,112 +18085,6 @@
       "condition": "노출 상태: 가입 시작, 이미 가입한 체험 계정, 로그인 시작"
     },
     {
-      "kind": "언어 전환",
-      "target": null,
-      "state": null,
-      "destination": "index.html?lang=zh-CN#signup",
-      "effect": "선택 언어의 같은 route로 이동; 정상 앱 저장 데이터 유지. IA 미리보기는 독립 예시를 다시 로드",
-      "source": "locale:zh-CN",
-      "common": false,
-      "sourceStates": [
-        "guest",
-        "member",
-        "signin"
-      ],
-      "labels": {
-        "ko": {
-          "guest": [
-            "简体中文"
-          ],
-          "member": [
-            "简体中文"
-          ],
-          "signin": [
-            "简体中文"
-          ]
-        },
-        "en": {
-          "guest": [
-            "简体中文"
-          ],
-          "member": [
-            "简体中文"
-          ],
-          "signin": [
-            "简体中文"
-          ]
-        }
-      },
-      "disabledStates": [],
-      "destinations": {
-        "ko": {
-          "guest": "index.html?lang=zh-CN#signup",
-          "member": "index.html?lang=zh-CN#signup",
-          "signin": "index.html?lang=zh-CN#signup?mode=signin"
-        },
-        "en": {
-          "guest": "index.html?lang=zh-CN#signup",
-          "member": "index.html?lang=zh-CN#signup",
-          "signin": "index.html?lang=zh-CN#signup?mode=signin"
-        }
-      },
-      "trigger": "简体中文",
-      "condition": "노출 상태: 가입 시작, 이미 가입한 체험 계정, 로그인 시작"
-    },
-    {
-      "kind": "언어 전환",
-      "target": null,
-      "state": null,
-      "destination": "index.html?lang=ja#signup",
-      "effect": "선택 언어의 같은 route로 이동; 정상 앱 저장 데이터 유지. IA 미리보기는 독립 예시를 다시 로드",
-      "source": "locale:ja",
-      "common": false,
-      "sourceStates": [
-        "guest",
-        "member",
-        "signin"
-      ],
-      "labels": {
-        "ko": {
-          "guest": [
-            "日本語"
-          ],
-          "member": [
-            "日本語"
-          ],
-          "signin": [
-            "日本語"
-          ]
-        },
-        "en": {
-          "guest": [
-            "日本語"
-          ],
-          "member": [
-            "日本語"
-          ],
-          "signin": [
-            "日本語"
-          ]
-        }
-      },
-      "disabledStates": [],
-      "destinations": {
-        "ko": {
-          "guest": "index.html?lang=ja#signup",
-          "member": "index.html?lang=ja#signup",
-          "signin": "index.html?lang=ja#signup?mode=signin"
-        },
-        "en": {
-          "guest": "index.html?lang=ja#signup",
-          "member": "index.html?lang=ja#signup",
-          "signin": "index.html?lang=ja#signup?mode=signin"
-        }
-      },
-      "trigger": "日本語",
-      "condition": "노출 상태: 가입 시작, 이미 가입한 체험 계정, 로그인 시작"
-    },
-    {
       "kind": "이동",
       "target": "signup-email",
       "state": "address",
@@ -18764,128 +18690,72 @@
       "condition": "노출 상태: 이메일 입력, 인증번호 입력, 로그인 이메일 입력, 로그인 인증번호 입력"
     },
     {
-      "kind": "언어 전환",
+      "kind": "펼침",
       "target": null,
       "state": null,
-      "destination": "index.html?lang=zh-CN#signup-email",
-      "effect": "선택 언어의 같은 route로 이동; 정상 앱 저장 데이터 유지. IA 미리보기는 독립 예시를 다시 로드",
-      "source": "locale:zh-CN",
+      "effect": "현재 화면의 상세 설명·메뉴를 펼치거나 접기; 데이터 변경 없음",
+      "source": "disclosure:6",
       "common": false,
       "sourceStates": [
-        "address",
-        "code",
-        "signin-address",
-        "signin-code"
+        "address"
       ],
       "labels": {
         "ko": {
           "address": [
-            "简体中文"
-          ],
-          "code": [
-            "简体中文"
-          ],
-          "signin-address": [
-            "简体中文"
-          ],
-          "signin-code": [
-            "简体中文"
+            "서비스 이용약관 보기"
           ]
         },
         "en": {
           "address": [
-            "简体中文"
-          ],
-          "code": [
-            "简体中文"
-          ],
-          "signin-address": [
-            "简体中文"
-          ],
-          "signin-code": [
-            "简体中文"
+            "Read the Terms of Service"
           ]
         }
       },
       "disabledStates": [],
       "destinations": {
         "ko": {
-          "address": "index.html?lang=zh-CN#signup-email",
-          "code": "index.html?lang=zh-CN#signup-email",
-          "signin-address": "index.html?lang=zh-CN#signup-email?mode=signin",
-          "signin-code": "index.html?lang=zh-CN#signup-email?mode=signin"
+          "address": ""
         },
         "en": {
-          "address": "index.html?lang=zh-CN#signup-email",
-          "code": "index.html?lang=zh-CN#signup-email",
-          "signin-address": "index.html?lang=zh-CN#signup-email?mode=signin",
-          "signin-code": "index.html?lang=zh-CN#signup-email?mode=signin"
+          "address": ""
         }
       },
-      "trigger": "简体中文",
-      "condition": "노출 상태: 이메일 입력, 인증번호 입력, 로그인 이메일 입력, 로그인 인증번호 입력"
+      "trigger": "서비스 이용약관 보기",
+      "condition": "노출 상태: 이메일 입력"
     },
     {
-      "kind": "언어 전환",
+      "kind": "펼침",
       "target": null,
       "state": null,
-      "destination": "index.html?lang=ja#signup-email",
-      "effect": "선택 언어의 같은 route로 이동; 정상 앱 저장 데이터 유지. IA 미리보기는 독립 예시를 다시 로드",
-      "source": "locale:ja",
+      "effect": "현재 화면의 상세 설명·메뉴를 펼치거나 접기; 데이터 변경 없음",
+      "source": "disclosure:8",
       "common": false,
       "sourceStates": [
-        "address",
-        "code",
-        "signin-address",
-        "signin-code"
+        "address"
       ],
       "labels": {
         "ko": {
           "address": [
-            "日本語"
-          ],
-          "code": [
-            "日本語"
-          ],
-          "signin-address": [
-            "日本語"
-          ],
-          "signin-code": [
-            "日本語"
+            "개인정보 수집·이용 및 처리방침 보기"
           ]
         },
         "en": {
           "address": [
-            "日本語"
-          ],
-          "code": [
-            "日本語"
-          ],
-          "signin-address": [
-            "日本語"
-          ],
-          "signin-code": [
-            "日本語"
+            "Read the data collection notice and Privacy Policy"
           ]
         }
       },
       "disabledStates": [],
       "destinations": {
         "ko": {
-          "address": "index.html?lang=ja#signup-email",
-          "code": "index.html?lang=ja#signup-email",
-          "signin-address": "index.html?lang=ja#signup-email?mode=signin",
-          "signin-code": "index.html?lang=ja#signup-email?mode=signin"
+          "address": ""
         },
         "en": {
-          "address": "index.html?lang=ja#signup-email",
-          "code": "index.html?lang=ja#signup-email",
-          "signin-address": "index.html?lang=ja#signup-email?mode=signin",
-          "signin-code": "index.html?lang=ja#signup-email?mode=signin"
+          "address": ""
         }
       },
-      "trigger": "日本語",
-      "condition": "노출 상태: 이메일 입력, 인증번호 입력, 로그인 이메일 입력, 로그인 인증번호 입력"
+      "trigger": "개인정보 수집·이용 및 처리방침 보기",
+      "condition": "노출 상태: 이메일 입력"
     },
     {
       "target": "signup-email",

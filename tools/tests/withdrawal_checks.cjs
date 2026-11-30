@@ -7,6 +7,7 @@ for(const lang of ['ko','en'])for(const mode of ['customer','guide']){
  for(const k of keys)values.set(k,JSON.stringify({places:[],board:[],profile:{nickname:'Tester'}}));
  values.set('reeltrip-mate-application-v1',JSON.stringify({status:'approved',fields:{name:'Mate Tester'}}));
  values.set('reeltrip-prototype-access-v1',JSON.stringify({profile:'guide',mode}));
+ for(const k of ['reeltrip-signup-consent-v1','reeltrip-push-preferences-v1'])values.set(k,JSON.stringify({enabled:true}));
  values.set('unrelated','preserve');
  const app={innerHTML:''},error={textContent:''},toast={textContent:'',classList:{add(){},remove(){}}};
  const dialog={open:false,dataset:{},innerHTML:'',setAttribute(){},removeAttribute(){},showModal(){this.open=true},close(){this.open=false}};
@@ -34,7 +35,7 @@ for(const lang of ['ko','en'])for(const mode of ['customer','guide']){
  fail=true;submit(true);assert(error.textContent);assert(sessions.has('reeltrip-signup-preview-member'));fail=false;
  values.set('reeltrip-prototype-nicknames-v1',JSON.stringify({tester:'traveler-demo',mate:'mate-demo',other:'another-member'}));
  submit(true);
- for(const k of [...keys,'reeltrip-preview-nickname-v1','reeltrip-mate-application-v1','reeltrip-prototype-access-v1'])assert(!values.has(k),k);
+ for(const k of [...keys,'reeltrip-signup-consent-v1','reeltrip-push-preferences-v1','reeltrip-preview-nickname-v1','reeltrip-mate-application-v1','reeltrip-prototype-access-v1'])assert(!values.has(k),k);
  assert(!sessions.has('reeltrip-signup-preview-member'));assert.equal(ctx.location.hash,'home');assert.equal(ctx.window.ReelAccess.mode(),'customer');assert(!dialog.open);
  assert.equal(values.get('unrelated'),'preserve');assert.equal(values.get('reeltrip-interface-language'),lang);
  const directory=JSON.parse(values.get('reeltrip-prototype-nicknames-v1'));assert.equal(directory.other,'another-member');assert(!Object.values(directory).includes('traveler-demo'));assert(!Object.values(directory).includes('mate-demo'));

@@ -4,14 +4,10 @@
  const copy={
   ko:{brand:'릴트립',subject:'[릴트립] 이메일 인증 코드',hello:'안녕하세요.',title:'이메일을 인증해 주세요',intro:'릴트립에서 요청하신 이메일 인증 코드입니다.',instruction:'가입 중인 화면에 아래 6자리 코드를 입력해 주세요.',label:'이메일 인증 코드',created:'발급 시간',expires:'만료 시간',footer:'본 메일은 발신전용 입니다.',tagline:'마음에 든 순간을, 나만의 여행으로.'},
   en:{brand:'Reeltrip',subject:'[Reeltrip] Your email verification code',hello:'Hello,',title:'Verify your email',intro:'Here is the email verification code you requested for Reeltrip.',instruction:'Enter the 6-digit code below on the sign-up screen.',label:'Email verification code',created:'Issued at',expires:'Expires at',footer:'This is a send-only email. Replies are not monitored.',tagline:'Turn moments you love into your next trip.'},
-  'zh-CN':{brand:'映旅',subject:'[Reeltrip] 邮箱验证码',hello:'您好！',title:'请验证您的邮箱',intro:'这是您在 Reeltrip 申请的邮箱验证码。',instruction:'请在注册页面输入以下 6 位验证码。',label:'邮箱验证码',created:'发送时间',expires:'失效时间',footer:'此邮箱仅用于发送邮件，请勿回复。',tagline:'把心动的瞬间，变成自己的旅行。'},
-  ja:{brand:'リールトリップ',subject:'[Reeltrip] メールアドレス認証コード',hello:'こんにちは。',title:'メールアドレスを認証してください',intro:'Reeltripでリクエストされたメールアドレス認証コードです。',instruction:'登録画面に以下の6桁のコードを入力してください。',label:'メールアドレス認証コード',created:'発行日時',expires:'有効期限',footer:'本メールは送信専用です。',tagline:'心が動いた瞬間を、自分だけの旅に。'}
  };
  function normalizeLocale(value){
   const locale=String(value||'').replace(/_/g,'-').toLowerCase();
-  if(locale==='zh'||locale==='zh-cn'||locale==='zh-hans'||locale.startsWith('zh-hans-'))return 'zh-CN';
   if(/^en(?:-|$)/.test(locale))return 'en';
-  if(/^ja(?:-|$)/.test(locale))return 'ja';
   return 'ko';
  }
  function escape(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -24,13 +20,13 @@
   const logoFile=`reeltrip-logo-${locale}-charcoal-transparent.png`;
   const logoCid='reeltrip-email-logo';
   const logoSrc=preview?`../assets/brand/${logoFile}`:`cid:${logoCid}`;
-  const logoHeight=({ko:81,en:69,'zh-CN':81,ja:60})[locale];
+  const logoHeight=({ko:81,en:69})[locale];
   const format=date=>new Intl.DateTimeFormat(locale,{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(date)+' (UTC+09:00)';
   const issuedText=format(issued),expiresText=format(expires);
   const text=[c.brand,c.hello,c.title,c.intro,c.instruction,`${c.label}: ${code}`,`${c.created}: ${issuedText}`,`${c.expires}: ${expiresText}`,c.footer].join('\n\n');
   const html=`<!doctype html>
 <html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>${escape(c.subject)}</title></head>
-<body style="margin:0;padding:0;background-color:#f5f8fb;color:#19364e;font-family:Arial,'Apple SD Gothic Neo','Malgun Gothic','Microsoft YaHei',sans-serif;">
+<body style="margin:0;padding:0;background-color:#f5f8fb;color:#19364e;font-family:Arial,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;">
 <div style="display:none;font-size:1px;line-height:1px;color:#f5f8fb;max-height:0;max-width:0;opacity:0;overflow:hidden;mso-hide:all;">${escape(c.instruction)}</div>
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#f5f8fb;"><tr><td align="center" style="padding:32px 12px;">
 <!--[if mso]><table role="presentation" width="640" cellspacing="0" cellpadding="0" border="0"><tr><td><![endif]-->

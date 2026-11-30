@@ -2,7 +2,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const {render,normalizeLocale}=require('../../src/assets/verification-email.js');
 const sample={code:'482916',issuedAt:'2026-11-23T02:13:00Z'};
 const subjects=new Set();
-for(const locale of ['ko','en','zh-CN','ja']){
+for(const locale of ['ko','en']){
  const result=render({...sample,locale,preview:true});subjects.add(result.subject);
  assert(result.html.includes(`lang="${locale}"`));
  assert(result.html.includes(sample.code)&&result.text.includes(sample.code));
@@ -15,12 +15,12 @@ for(const locale of ['ko','en','zh-CN','ja']){
  assert.equal(fs.readFileSync(path.join(__dirname,`../../src/emails/verification-${locale}.html`),'utf8'),result.html+'\n');
  const zero=render({...sample,locale,code:'012345'});assert(zero.text.includes('012345'));
 }
-assert.equal(subjects.size,4);
-for(const [input,output] of [['en-US','en'],['ja-JP','ja'],['zh-Hans','zh-CN'],['ko-KR','ko'],['<script>','ko'],[undefined,'ko']])assert.equal(normalizeLocale(input),output);
+assert.equal(subjects.size,2);
+for(const [input,output] of [['en-US','en'],['ja-JP','ko'],['zh-Hans','ko'],['ko-KR','ko'],['<script>','ko'],[undefined,'ko']])assert.equal(normalizeLocale(input),output);
 for(const code of ['<img>',123456,'12345','1234567','１２３４５６'])assert.throws(()=>render({...sample,code}));
 assert.throws(()=>render({...sample,issuedAt:'bad'}));
 assert.equal(render(sample).expiresAt,'2026-11-23T02:43:00.000Z');
 assert(render(sample).html.includes('본 메일은 발신전용 입니다.'));
 assert(!render(sample).text.includes('다른 사람에게 공유'));
 assert(!render(sample).html.includes('<br>Reeltrip'));
-console.log('PASS: four localized email bodies/subjects, script-free generated HTML, leading zeros, locale fallback, code and timestamp validation.');
+console.log('PASS: two localized email bodies/subjects, script-free generated HTML, leading zeros, locale fallback, code and timestamp validation.');

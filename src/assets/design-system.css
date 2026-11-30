@@ -75,13 +75,13 @@ body[data-surface=admin] #toast{bottom:24px}
  --rt-warning:var(--rt-red-800);--rt-warning-bg:var(--rt-red-50);
  --rt-feature:linear-gradient(135deg,var(--rt-blue-500),var(--rt-blue-600));
 }
-:is(#app,#dialog,.ds-preview) :is(.card,.place,.stop-card,.overview-day,.route-stop,.recommendation-card,.my-trip-card,.request-inbox-card,.meeting-card,.journey-summary,.mate-request-summary,.import-card,.metric,.mini-itinerary,.guide-callout,.trip-settings,.map-workspace,.empty,.inbox-empty,.library-empty,.library-filter-empty,.notification-empty,.place-picker-empty,.recommendation-empty,.trip-day-empty,.trip-empty,.trip-map-empty,.trip-upcoming-empty,.my-signup,.sample-start-card,.my-current,.guest-invite,.guest-account-intro,.mate-profile,.trip-feature,.trip-mate-card,.free-quote-intro,:where(.mate-intro-list article),:where(.mate-intro footer),.saved-places-entry,.resume-action,.trip-create-banner){
+:is(#app,#dialog,.ds-preview) :is(.card,.place,.stop-card,.overview-day,.route-stop,.recommendation-card,.my-trip-card,.request-inbox-card,.meeting-card,.journey-summary,.mate-request-summary,.import-card,.metric,.mini-itinerary,.guide-callout,.trip-settings,.map-workspace,.empty,.inbox-empty,.library-empty,.library-filter-empty,.notification-empty,.place-picker-empty,.recommendation-empty,.trip-day-empty,.trip-empty,.trip-map-empty,.trip-upcoming-empty,.my-signup,.sample-start-card,.my-current,.guest-invite,.guest-account-intro,.mate-profile,.trip-feature,.trip-mate-card,.free-quote-intro,:where(.mate-intro-list article),.saved-places-entry,.resume-action,.trip-create-banner){
  border:1px solid var(--rt-border);border-radius:var(--rt-radius-card);background:var(--rt-surface);
  color:var(--rt-ink);box-shadow:var(--rt-shadow);min-width:0;gap:var(--rt-card-gap);
  backdrop-filter:none;-webkit-backdrop-filter:none;
 }
 /* Information and compact list cards share one spacing contract. */
-:is(#app,#dialog,.ds-preview) :is(.card.pad,.guest-place-card,.place,.stop-card,.overview-day,.route-stop,.my-trip-card,.request-inbox-card,.meeting-card,.journey-summary,.mate-request-summary,.metric,.mini-itinerary,.guide-callout,.trip-settings,.my-signup,.sample-start-card,.my-current,.guest-invite,.guest-account-intro,.mate-profile,.trip-feature,.trip-mate-card,.free-quote-intro,:where(.mate-intro-list article),:where(.mate-intro footer),.saved-places-entry,.resume-action,.trip-create-banner){padding:var(--rt-card-padding)}
+:is(#app,#dialog,.ds-preview) :is(.card.pad,.guest-place-card,.place,.stop-card,.overview-day,.route-stop,.my-trip-card,.request-inbox-card,.meeting-card,.journey-summary,.mate-request-summary,.metric,.mini-itinerary,.guide-callout,.trip-settings,.my-signup,.sample-start-card,.my-current,.guest-invite,.guest-account-intro,.mate-profile,.trip-feature,.trip-mate-card,.free-quote-intro,:where(.mate-intro-list article),.saved-places-entry,.resume-action,.trip-create-banner){padding:var(--rt-card-padding)}
 :is(#app,#dialog,.ds-preview) :is(.card,.place,.stop-card,.overview-day,.route-stop,.recommendation-card,.my-trip-card,.request-inbox-card,.meeting-card,.journey-summary,.mate-request-summary,.metric) :is(h2,h3,h4){font-size:var(--rt-title-size);line-height:1.5;color:var(--rt-ink);letter-spacing:-.3px}
 :is(#app,#dialog,.ds-preview) :is(.card,.place,.stop-card,.overview-day,.route-stop,.recommendation-card,.my-trip-card,.request-inbox-card,.meeting-card,.journey-summary,.mate-request-summary) p{font-size:var(--rt-body-size);line-height:1.7;color:var(--rt-muted);overflow-wrap:anywhere}
 :is(#app,#dialog,.ds-preview) .my-trip-summary strong{font-size:var(--rt-title-size);line-height:1.5;color:var(--rt-ink)}
@@ -272,6 +272,9 @@ body:is([data-route=signup],[data-route=signup-email]){background:radial-gradien
 :is(#app,.ds-preview) .rt-empty-card h2{margin:0 0 var(--rt-space-2);font-size:var(--rt-title-size);line-height:1.5}
 :is(#app,.ds-preview) .rt-empty-card p{margin:0;color:var(--rt-muted);line-height:1.8}
 :is(#app,.ds-preview) .rt-empty-card .rt-card-actions{margin-top:var(--rt-space-5)}
+/* Empty-state explanations keep the same breathing room before any action layout. */
+:is(#app,#dialog,.ds-preview) :is(.rt-empty-card,.empty,.chat-empty,.inbox-empty,.library-empty,.library-filter-empty,.notification-empty,.place-picker-empty,.recommendation-empty,.trip-day-empty,.trip-empty,.trip-map-empty,.trip-upcoming-empty,.trip-unavailable) > p:has(+ :is(.btn,.buttons,.rt-card-actions)){margin-bottom:0}
+:is(#app,#dialog,.ds-preview) :is(.rt-empty-card,.empty,.chat-empty,.inbox-empty,.library-empty,.library-filter-empty,.notification-empty,.place-picker-empty,.recommendation-empty,.trip-day-empty,.trip-empty,.trip-map-empty,.trip-upcoming-empty,.trip-unavailable) > p + :is(.btn,.buttons,.rt-card-actions){margin-top:var(--rt-space-5)}
 
 /* Empty states override ordinary cards: center all content and action groups. */
 :is(#app,#dialog,.ds-preview) :is(.rt-empty-card,.empty,.chat-empty,.inbox-empty,.library-empty,.library-filter-empty,.notification-empty,.place-picker-empty,.recommendation-empty,.trip-day-empty,.trip-empty,.trip-map-empty,.trip-upcoming-empty,.trip-unavailable){text-align:center;align-items:center;justify-items:center}
@@ -338,7 +341,7 @@ body:is([data-route=signup],[data-route=signup-email]){background:radial-gradien
 #dialog .rt-choice-grid,.ds-preview .rt-choice-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:0}
 #dialog .rt-choice-grid button,.ds-preview .rt-choice-grid button{min-width:0;min-height:40px;padding:7px 4px;font-size:12px;line-height:1.35;overflow-wrap:anywhere;border-radius:var(--rt-radius-control)}
 :where(#dialog,.ds-preview) .rt-sheet-footer{flex:none;padding:9px 18px max(14px,env(safe-area-inset-bottom));border-top:1px solid var(--rt-border);background:var(--rt-surface)}
-#dialog .rt-sheet-footer .mate-region-selection{margin:0 0 7px;max-height:36px;overflow-y:auto;overscroll-behavior:contain;font-size:11px;line-height:18px;color:var(--rt-muted)}
+#dialog .rt-sheet-footer .mate-region-selection{margin:0 0 var(--rt-space-4);max-height:36px;overflow-y:auto;overscroll-behavior:contain;font-size:11px;line-height:18px;color:var(--rt-muted)}
 #dialog .rt-sheet-footer .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:43px;margin:0;padding:11px 14px;font-size:14px;line-height:1.4}
 #dialog .rt-sheet-footer .btn:disabled{opacity:.45}
 body:has(#dialog.rt-bottom-sheet[open]){overflow:hidden}
@@ -398,14 +401,16 @@ body:has(#dialog.rt-bottom-sheet[open]){overflow:hidden}
 :is(#app,.ds-preview) .rt-mate-invite-moments{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--rt-space-2);list-style:none;margin:var(--rt-space-5) 0;padding:0}
 :is(#app,.ds-preview) .rt-mate-invite-moments li{display:flex;flex-direction:column;align-items:center;gap:var(--rt-space-3);padding:var(--rt-space-4) var(--rt-space-1);border-radius:var(--rt-radius-media);background:var(--rt-surface);color:var(--rt-blue-600);text-align:center}
 :is(#app,.ds-preview) .rt-mate-invite-moments span{font-size:12px;line-height:1.5;color:var(--rt-ink);word-break:keep-all}
-:is(#app,.ds-preview) .rt-mate-invite-footer{display:flex;flex-direction:column;gap:var(--rt-space-3);border-top:1px solid var(--rt-blue-100);padding-top:var(--rt-space-4)}
+:is(#app,.ds-preview) .rt-mate-invite-footer{display:flex;flex-direction:column;gap:var(--rt-space-5);border-top:1px solid var(--rt-blue-100);padding-top:var(--rt-space-4)}
 :is(#app,.ds-preview) .rt-mate-invite-footer p{font-size:var(--rt-caption-size)}
 :is(#app,.ds-preview) .rt-mate-invite-footer .btn{width:100%;box-sizing:border-box}
 
 /* Inline itinerary actions use the common icon button and spacing tokens. */
-:is(#app,.ds-preview) .rt-stop-row{display:flex;align-items:center;gap:var(--rt-space-2)}
-:is(#app,.ds-preview) .rt-stop-row>.trip-stop-content{flex:1;min-width:0;width:auto}
-:is(#app,.ds-preview) .rt-stop-row>.iconbtn{flex:none;width:44px;min-height:44px}
+:is(#app,.ds-preview) .rt-stop-row{position:relative;display:block}
+:is(#app,.ds-preview) .rt-stop-row>.trip-stop-content{min-width:0;width:100%;padding-right:52px}
+:is(#app,.ds-preview) .rt-stop-row>.iconbtn{position:absolute;top:var(--rt-space-1);right:var(--rt-space-1);display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-height:44px;padding:0;border:0;background:transparent;box-shadow:none;color:var(--rt-muted)}
+:is(#app,.ds-preview) .rt-stop-row>.iconbtn:hover{background:transparent;box-shadow:none;color:var(--rt-ink)}
+:is(#app,.ds-preview) .rt-stop-row>.iconbtn:focus-visible{outline:2px solid var(--rt-primary);outline-offset:-2px}
 
 /* Compact vertical cards use one gap instead of stacking margins and gaps. */
 :is(#app,#dialog,.ds-preview) .rt-card-compact{display:flex;flex-direction:column;gap:var(--rt-space-3);padding:var(--rt-space-5)}
@@ -791,3 +796,37 @@ body[data-surface=admin] #dialog.rt-admin-dialog .buttons{justify-content:flex-e
 body[data-surface=admin] #dialog.rt-admin-dialog .buttons>.btn{flex:0 0 auto;min-width:80px;min-height:38px;padding:8px 18px;font-size:13px;font-weight:500;border:1px solid transparent!important;border-radius:var(--rt-radius-control)!important;background:var(--rt-primary)!important;color:var(--rt-surface)!important;box-shadow:none!important;backdrop-filter:none!important}
 body[data-surface=admin] #dialog.rt-admin-dialog .buttons>.btn.secondary{background:var(--rt-surface)!important;color:var(--rt-ink)!important;border-color:var(--rt-border)!important}
 body[data-surface=admin] #dialog.rt-admin-dialog .error:empty{display:none}
+
+/* Decorative raster artwork for shared empty states. */
+:is(#app,#dialog,.ds-preview) .rt-empty-card-illustration{display:block;width:180px;height:180px;max-width:100%;object-fit:contain;flex-shrink:0;margin:var(--rt-space-4) auto var(--rt-space-5)}
+
+/* Split-action cards: primary navigation and an independent management menu. */
+:is(#app,.ds-preview) .rt-card-with-menu{display:flex;align-items:center;cursor:default}
+:is(#app,.ds-preview) .rt-card-primary-action{display:flex;align-items:center;gap:var(--rt-card-gap);flex:1;min-width:0;padding:0;border:0;background:transparent;box-shadow:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+:is(#app,.ds-preview) .rt-card-with-menu>.iconbtn{flex:none;width:44px;min-height:44px}
+:is(#app,.ds-preview) .rt-card-primary-action:focus-visible{outline:2px solid var(--rt-primary);outline-offset:4px;border-radius:var(--rt-radius-control)}
+
+/* Shared anchored management menu: same action rows as saved places. */
+:is(#app,.ds-preview) .rt-context-menu{position:relative;flex:none;margin:0;padding:0;border:0;background:transparent;text-align:left}
+.rt-context-menu>summary{display:flex;align-items:center;justify-content:center;list-style:none;width:44px;height:44px;border-radius:50%;cursor:pointer;color:var(--rt-primary);background:transparent}
+.rt-context-menu>summary::-webkit-details-marker{display:none}
+.rt-context-menu>summary:hover,.rt-context-menu[open]>summary{background:var(--rt-blue-100)}
+.rt-context-menu>summary:focus-visible{outline:2px solid var(--rt-primary);outline-offset:2px}
+.rt-context-menu-panel{position:absolute;right:0;top:calc(100% + var(--rt-space-2));z-index:20}
+:is(#app,.ds-preview) .rt-card-with-menu:has(.rt-context-menu[open]){position:relative;z-index:21}
+:is(#app,.ds-preview) .rt-illustrated-prompt{margin-top:var(--rt-space-6);gap:0}
+.rt-prompt-illustration{display:block;width:240px;max-width:100%;height:auto;object-fit:contain;margin:0 auto var(--rt-space-2)}
+
+:is(#app,#dialog,.ds-preview) .rt-empty-card-illustration--compact{width:120px;height:120px;margin:0 auto var(--rt-space-3)}
+
+/* Standalone invitation copy uses the same 24px action spacing as empty states. */
+:is(#app,.ds-preview) .mate-intro footer > p{margin-bottom:0}
+:is(#app,.ds-preview) .mate-intro footer > p + :is(.btn,.buttons){margin-top:var(--rt-space-5)}
+/* Compact selection sheets retain 16px between selection feedback and confirmation. */
+:is(#dialog,.ds-preview) .trip-calendar-footer > .hint{margin-bottom:var(--rt-space-4)}
+
+/* Unboxed illustrated invitation, with the primary action as the color focus. */
+:is(#app,.ds-preview) .rt-mate-prompt{border:0;border-radius:0;background:transparent;box-shadow:none;text-align:center}
+:is(#app,.ds-preview) .rt-mate-prompt>strong{display:block;color:var(--rt-ink);font-size:var(--rt-title-size);line-height:1.6;word-break:keep-all}
+:is(#app,.ds-preview) .rt-mate-prompt>p{color:var(--rt-muted)}
+:is(#app,.ds-preview) .rt-mate-prompt>.mate-intro-note{color:var(--rt-muted)}

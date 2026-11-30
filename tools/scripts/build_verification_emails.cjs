@@ -3,8 +3,8 @@ const fs=require('node:fs'),path=require('node:path');
 const {render}=require('../../src/assets/verification-email.js');
 const out=path.join(__dirname,'../../src/emails');
 fs.mkdirSync(out,{recursive:true});
-for(const locale of ['ko','en','zh-CN','ja']){
+for(const locale of ['ko','en']){
  const email=render({locale,preview:true,code:'482916',issuedAt:'2026-11-23T02:13:00Z'});
  fs.writeFileSync(path.join(out,`verification-${locale}.html`),email.html+'\n');
 }
-console.log('Generated four verification email HTML examples. No email sent.');
+console.log('Generated two verification email HTML examples. No email sent.');

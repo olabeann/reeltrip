@@ -79,8 +79,6 @@
   "선택한 지역이 없어요.": "No areas selected.",
   "선택 완료": "Done",
   "활동 지역과 언어를 선택해 주세요.": "Select your activity areas and language.",
-  "일본어": "Japanese",
-  "중국어": "Chinese",
   "전체": "All",
   "공개 프로필 미리보기": "Public profile preview",
   "본인 작성 · 미검증": "Self-reported · Unverified",
@@ -378,5 +376,13 @@
   "인증번호가 일치하지 않아요.": "The verification code does not match.",
   "휴대폰 인증을 완료해 주세요.": "Please complete phone verification.",
   "메이트 프로필": "Mate profile",
-  "비공개": "Private"
+  "비공개": "Private",
+  "여행 삭제": "Delete trip",
+  "여행을 삭제할까요?": "Delete this trip?",
+  "이 여행의 일정은 삭제되며 되돌릴 수 없어요. 저장한 장소와 메이트 요청·예약 기록은 유지돼요. 예약 취소는 예약 상세에서 진행해 주세요.": "This itinerary will be permanently deleted. Saved places, mate requests and booking records will remain. To cancel a booking, go to booking details.",
+  "여행을 삭제했어요.": "Trip deleted.",
+  "여행 관리 메뉴": "Trip options",
+  "여행 관리": "Manage trip",
+  "한국에서, 함께 걸을 메이트를 만나세요": "Meet a mate to explore Korea with",
+  "내 일정과 취향에 맞는 제안을 받아보세요.": "Get proposals tailored to your plans and interests."
 }

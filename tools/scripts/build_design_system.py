@@ -55,6 +55,9 @@ def build_design_system():
     token_rows.append(f'<tr><td><code>{name}</code></td><td>{swatch}<code>{escape(value.strip())}</code></td><td><code>{escape(scope)}</code></td></tr>')
    if stack:
     stack.pop()
+ # Action spacing contract: empty states and standalone invitations use --rt-space-5 (24px).
+ # Compact region/date selection sheets use --rt-space-4 (16px).
+ # Cover direct buttons and action groups without stacking paragraph bottom margins.
  # List shared classes only when production code actually refers to them.
  production = source + (ROOT / 'src/assets/access.js').read_text()
  components = sorted(name for name in set(re.findall(r'\.(rt-[\w-]+)', styles)) if re.search(r'(?<![\w-])' + re.escape(name) + r'(?![\w-])', production))
@@ -68,7 +71,7 @@ def build_design_system():
  # Operations web: subtle gray sidebar and white content surface with shared tokens.
  # Register the compact panel, filter and navigation variants.
  # rt-admin-filter shares a 44px control height and 80px action width via tokens.
- components = sorted(set(components) | {'rt-admin-panel', 'rt-admin-filter', 'rt-admin-sidebar', 'rt-admin-content', 'rt-admin-detail', 'rt-admin-info', 'rt-admin-review-form', 'rt-status-badge', 'rt-admin-dialog', 'rt-admin-row-actions'})
+ components = sorted(set(components) | {'rt-mate-prompt', 'rt-stop-row', 'rt-context-menu', 'rt-context-menu-panel', 'rt-illustrated-prompt', 'rt-prompt-illustration', 'rt-card-with-menu', 'rt-card-primary-action', 'rt-empty-card-illustration', 'rt-admin-panel', 'rt-admin-filter', 'rt-admin-sidebar', 'rt-admin-content', 'rt-admin-detail', 'rt-admin-info', 'rt-admin-review-form', 'rt-status-badge', 'rt-admin-dialog', 'rt-admin-row-actions'})
  html = html.replace('COMPONENT_LIST', ''.join(f'<li><code>{name}</code></li>' for name in components))
  html = html.replace('ICON_SAMPLES', ''.join(f'<div class="icon-sample">{icon(name)}<code>{name}</code></div>' for name in shapes))
  # Native form fields reuse the icon registry, without changing form semantics.

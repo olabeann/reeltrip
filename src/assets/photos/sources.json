@@ -116,5 +116,23 @@
     "source": "OpenAI image generation",
     "date": "2026-11-24",
     "type": "AI-generated 3D clay illustration"
+  },
+  {
+    "key": "global-mate-travel-v1",
+    "file": "global-mate-travel-v1.png",
+    "title": "여행자와 현지 메이트의 여행",
+    "source": "OpenAI image generation",
+    "date": "2026-11-27",
+    "type": "AI-generated travel artwork",
+    "notes": "특정 국가 랜드마크 없는 글로벌 서비스 대표 이미지. 실제 회원이나 실제 여행 후기 사진이 아님."
+  },
+  {
+    "key": "global-mate-walk",
+    "file": "../illustrations/global-mate-walk.png",
+    "title": "여행자와 현지 메이트의 동행",
+    "source": "OpenAI image generation",
+    "date": "2026-11-27",
+    "type": "AI-generated 3D clay illustration",
+    "notes": "특정 국가의 전통 건축이나 랜드마크 없이 동행을 표현한 투명 배경 일러스트."
   }
 ]
