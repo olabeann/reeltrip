@@ -18,7 +18,7 @@ for(const lang of ['ko','en'])for(const [route,variants] of Object.entries(regis
  const fixture=variant.fixture||{};
  let realStorageTouches=0;
  const forbidden={getItem(){realStorageTouches++;throw new Error('Real storage read');},setItem(){realStorageTouches++;throw new Error('Real storage write');}};
- const ctx={Date:ReviewDate,console,URL,URLSearchParams,location:{hash:'#'+(fixture.hash||route),search:'?lang='+lang+'&state='+variant.id},localStorage:forbidden,sessionStorage:forbidden,
+ const ctx={Date:ReviewDate,console,URL,URLSearchParams,location:{hash:'#'+(fixture.hash||route),search:'?lang='+lang+'&screen='+route+'&state='+variant.id},localStorage:forbidden,sessionStorage:forbidden,
   setTimeout:()=>0,clearTimeout(){},scrollTo(){},addEventListener:(name,fn)=>sessionHandlers[name]=fn,dispatchEvent(){},
   document:{documentElement:{lang},body:{dataset:admin?{surface:'admin'}:{},classList:{add(){}}},querySelector:s=>s==='#app'?app:s==='#dialog'?dialog:null,querySelectorAll:()=>[],addEventListener:(name,fn)=>handlers[name]=fn}};
  ctx.window=ctx;vm.createContext(ctx);

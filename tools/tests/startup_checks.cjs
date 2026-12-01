@@ -19,6 +19,21 @@ for(const stored of [false,true])for(const requestedLanguage of ['ko','en','ja',
  const scripts=[...html.matchAll(/<script src="([^"?]+)[^"]*"/g)].map(m=>path.resolve(root,'app',m[1]));
  for(const file of scripts)vm.runInContext(fs.readFileSync(file,'utf8'),ctx,{filename:file});
  assert(app.innerHTML.includes('<main'),`${lang}/${mode}/${route}: blank startup`);
+ if(stored&&mode==='customer'&&route==='trips'&&['ko','en'].includes(lang)){
+  const dialog={open:false,dataset:{},innerHTML:'',setAttribute(){},removeAttribute(){},showModal(){this.open=true},close(){this.open=false}};
+  const query=ctx.document.querySelector;
+  ctx.document.querySelector=s=>s==='#dialog'?dialog:s==='#trip-calendar-scroll'?{scrollTop:0}:query(s);
+  const click=action=>handlers.click({target:{closest:s=>s==='[data-action]'?{dataset:{action}}:null},preventDefault(){}});
+  assert(app.innerHTML.includes('data-action="trip-actions"'));
+  assert(!app.innerHTML.includes('trip-create-banner'));
+  click('trip-actions');assert(dialog.open);assert.equal(dialog.dataset.kind,'floating-menu');
+  assert(dialog.innerHTML.includes('data-action="new-trip"')&&dialog.innerHTML.includes('data-action="trip-saved-places"'));
+  click('new-trip');assert.equal(dialog.dataset.kind,'trip-calendar');
+  click('close');assert(!dialog.open);
+  click('trip-actions');handlers.click({target:dialog});assert(!dialog.open);
+  click('trip-actions');click('trip-saved-places');assert(!dialog.open);assert.equal(ctx.location.hash,'board');
+  ctx.location.hash='#trips';ctx.document.querySelector=query;
+ }
  if(stored&&mode==='customer'&&route==='board'&&['ko','en'].includes(lang)){
   const dialog={open:false,dataset:{},innerHTML:'',setAttribute(){},removeAttribute(){},showModal(){this.open=true},close(){this.open=false}};
   const error={textContent:''},toast={textContent:'',classList:{add(){},remove(){}}};

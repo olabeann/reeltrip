@@ -24,23 +24,29 @@ for(const screen of screens.filter(s=>s.role==='customer')){
 let cases=0;
 for(const lang of ['ko','en'])for(const [route,variants] of Object.entries(registry))for(const variant of variants){
  if(process.env.REEL_SCREEN && route!==process.env.REEL_SCREEN)continue;
- const app={innerHTML:''},handlers={},sessionHandlers={};
+ const app={innerHTML:''},dialog={innerHTML:'',dataset:{},setAttribute(){},removeAttribute(){},showModal(){this.open=true},close(){this.open=false}},handlers={},sessionHandlers={};
  const admin=screens.find(s=>s.route===route).role==='admin';
  const description=`${lang}/${route}/${variant.id}`;
  const fixture=variant.fixture||{};
  let realStorageTouches=0;
  const forbidden={getItem(){realStorageTouches++;throw new Error('Real storage read');},setItem(){realStorageTouches++;throw new Error('Real storage write');}};
- const ctx={console,URL,URLSearchParams,location:{hash:'#'+(fixture.hash||route),search:'?lang='+lang+'&state='+variant.id},localStorage:forbidden,sessionStorage:forbidden,
+ const ctx={console,URL,URLSearchParams,location:{hash:'#'+(fixture.hash||route),search:'?lang='+lang+'&screen='+route+'&state='+variant.id},localStorage:forbidden,sessionStorage:forbidden,
   setTimeout:()=>0,clearTimeout(){},scrollTo(){},addEventListener:(name,fn)=>sessionHandlers[name]=fn,dispatchEvent(){},
-  document:{documentElement:{lang},body:{dataset:admin?{surface:'admin'}:{},classList:{add(){}}},querySelector:s=>s==='#app'?app:null,querySelectorAll:()=>[],addEventListener:(name,fn)=>handlers[name]=fn}};
+  document:{documentElement:{lang},body:{dataset:admin?{surface:'admin'}:{},classList:{add(){}}},querySelector:s=>s==='#app'?app:s==='#dialog'?dialog:null,querySelectorAll:()=>[],addEventListener:(name,fn)=>handlers[name]=fn}};
  ctx.window=ctx;vm.createContext(ctx);
  const file=`preview${admin?'-admin':''}${lang==='en'?'-en':''}.html`;
  const html=fs.readFileSync(path.join(root,'src/frontend',file),'utf8');
  for(const match of html.matchAll(/<script src="([^"?]+)[^"]*"/g)){
-  const script=path.resolve(root,'src/frontend',match[1]);vm.runInContext(fs.readFileSync(script,'utf8'),ctx,{filename:script});
+  const script=path.resolve(root,'src/frontend',match[1]);let source=fs.readFileSync(script,'utf8');if(fixture.globalTrips&&/app(?:\.en)?\.js$/.test(script))source=source.replace('migrateBookingNotices();\nif(window.ReelAccess.isAdmin', 'globalThis.previewTrips={state,selectTrip,trips,mapPanel,reviewPosition,pinEligible,mapPinEligible};\nmigrateBookingNotices();\nif(window.ReelAccess.isAdmin');vm.runInContext(source,ctx,{filename:script});
  }
  assert(app.innerHTML.includes('<main'),`${lang}/${route}/${variant.id} blank`);
+ if(app.innerHTML.includes('aria-labelledby="guest-invite-title"')){
+  assert.match(app.innerHTML,/<main[^>]*class="[^"]*rt-guest-gate-page/,description+' membership gate must use the shared page spacing');
+  assert.match(app.innerHTML,/class="guest-invite rt-card-actions-centered rt-card-inset"/,description+' membership gate must use the shared inset card');
+ }
  assert.equal(ctx.ReelStatePreview.state,variant.id);
+ if(fixture.dialog){assert(dialog.open,description+' opens its actual dialog');assert(dialog.innerHTML.includes('<h2>'),description+' dialog title');}
+ if(fixture.destination){const code={seoul:'KRW',tokyo:'JPY',bangkok:'THB',paris:'EUR'}[fixture.destination];if(['quote','booking','guide-fee','guide-quote'].includes(route))assert(app.innerHTML.includes(code),description+' destination currency');}
  assert.equal(ctx.ReelAccess.isAdmin,admin,description+' surface');
  if(admin&&app.innerHTML.includes('<tbody>')){
   assert.match(app.innerHTML,/<section class="card rt-admin-panel rt-admin-list"><div class="rt-admin-panel-head"><h2>[^<>]+<\/h2><\/div>/,description+' shared list title');
@@ -102,7 +108,7 @@ for(const lang of ['ko','en'])for(const [route,variants] of Object.entries(regis
   assert(!cards[1].includes('chat-unread'),description+' no closed unread badge');
   assert(cards[1].includes('href="#chat?thread='),description+' closed history accessible');
  }
- if(route==='guide-fee'&&fixture.flow)assert.equal(app.innerHTML.includes('id="mate-fee-form"'),['fee','failed'].includes(fixture.flow),description+' payment gating');
+ if(route==='guide-fee'&&fixture.flow)assert.equal(app.innerHTML.includes('id="mate-fee-form"'),['fee','failed'].includes(fixture.flow)&&!fixture.paymentCheck,description+' payment gating');
  assert.notEqual(ctx.localStorage,forbidden);assert.notEqual(ctx.sessionStorage,forbidden);
  assert(!ctx.location.search.includes('tools=1'));
  if(lang==='ko'&&route==='guides'){
@@ -111,6 +117,31 @@ for(const lang of ['ko','en'])for(const [route,variants] of Object.entries(regis
  }
  if(route==='quote'&&variant.id==='expired')assert(!app.innerHTML.includes('href="#checkout"'));
  if(route==='booking'&&variant.id==='fee')assert(app.innerHTML.includes(lang==='ko'?'수수료':'fee'));
+ if(fixture.globalTrips){
+  const api=ctx.previewTrips;
+  assert.equal(api.state.trips.length,4,description+' four trips');
+  assert.equal((app.innerHTML.match(/class="my-trip-card"/g)||[]).length,4,description+' four cards');
+  for(const trip of [...api.state.trips]){
+   assert(api.selectTrip(trip.id));ctx.location.hash='#trips?view=detail&id='+trip.id;
+   const detail=api.trips();assert(detail.includes('trip-timeline'),description+' itinerary opens');
+   const clickAction=action=>handlers.click({target:{closest:selector=>selector==='[data-action]'?{dataset:{action,id:trip.id}}:null},preventDefault(){}});
+   clickAction('edit-trip');assert(dialog.open,description+' edit opens without creating a trip first');
+   assert(dialog.innerHTML.includes('id="edit-trip-form"'));assert(dialog.innerHTML.includes(trip.title));assert(dialog.innerHTML.includes(trip.timeZone));
+   assert(!dialog.innerHTML.includes('name="destinationId"'),'Existing itinerary destination stays fixed');
+   dialog.close();clickAction('delete-trip');assert(dialog.open,description+' delete confirmation opens');
+   assert(dialog.innerHTML.includes('data-action="confirm-delete-trip"'));assert(dialog.innerHTML.includes(trip.title));
+   assert.equal(api.state.trips.length,4,'Opening confirmation does not delete a trip');dialog.close();
+
+   assert.equal(api.state.board.length,3);assert.equal(api.state.days[0].ids.length,3);
+   const places=api.state.board.map(id=>api.state.places.find(p=>p.id===id));
+   for(const p of places){assert(p.address&&p.duration>0&&detail.includes(p.name));assert(!api.pinEligible(p),'Manual coordinates are not Google Places results');assert(api.mapPinEligible(p));}
+   ctx.REEL_MAPS_CONFIG={...ctx.REEL_MAPS_CONFIG,apiKey:'',mode:'review'};
+   const map=api.mapPanel();assert(map.includes('class="rt-google-map-embed"'));assert(map.includes('output=embed'));
+   assert(!map.includes('google-seongsu-review.png'));assert(map.includes('www.google.com/maps/search/'));
+   for(const p of places){const pos=api.reviewPosition(p);assert(pos.x>0&&pos.x<100&&pos.y>0&&pos.y<100);}
+   api.state.focus=places[1].id;assert(api.mapPanel().includes(encodeURIComponent(places[1].name+' '+places[1].address)));
+  }
+ }
  assert.equal(realStorageTouches,0,'Preview must never access normal browser storage');
  cases++;
 }

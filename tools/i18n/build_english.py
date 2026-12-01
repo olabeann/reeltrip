@@ -59,7 +59,7 @@ mapping.update(json.loads((Path(__file__).resolve().parent/'admin-translations.j
 mapping.update(json.loads((Path(__file__).resolve().parent/'global-translations.json').read_text()))
 pattern=re.compile('|'.join(re.escape(s) for s in sorted(mapping,key=len,reverse=True)))
 s=pattern.sub(lambda m:mapping[m.group()],(root/'assets/app.js').read_text().replace('영어로 보기','Switch to English'))
-s=s.replace('reeltrip-demo-ko-map-v2','reeltrip-demo-en-map-v2').replace("toLocaleString('ko-KR')","toLocaleString('en-US')")
+s=s.replace("toLocaleString('ko-KR')","toLocaleString('en-US')")
 # English word order for dynamic counts and headings.
 s=s.replace('${i+1} day','Day ${i+1}').replace('${state.day+1} day','Day ${state.day+1}').replace('${(state.day||0)+1} day','Day ${(state.day||0)+1}').replace('${state.day+1} day','Day ${state.day+1}').replace('${state.day+1} day','Day ${state.day+1}')
 s=s.replace('${esc(q.guide)} Guides','${esc(q.guide)} · Your guide').replace('${esc(q.guide)} guide','${esc(q.guide)} · Your guide')

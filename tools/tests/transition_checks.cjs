@@ -25,7 +25,7 @@ for(const lang of ['ko','en'])for(const [route,variants] of Object.entries(regis
  const fixture=variant.fixture||{};
  let realStorageTouches=0;
  const forbidden={getItem(){realStorageTouches++;throw new Error('Real storage read');},setItem(){realStorageTouches++;throw new Error('Real storage write');}};
- const ctx={console,URL,URLSearchParams,Event:class{constructor(type){this.type=type;}},location:{hash:'#'+(fixture.hash||route),search:'?lang='+lang+'&state='+variant.id},localStorage:forbidden,sessionStorage:forbidden,
+ const ctx={console,URL,URLSearchParams,Event:class{constructor(type){this.type=type;}},location:{hash:'#'+(fixture.hash||route),search:'?lang='+lang+'&screen='+route+'&state='+variant.id},localStorage:forbidden,sessionStorage:forbidden,
   setTimeout:(fn,ms)=>{timers.push({fn,ms});return timers.length;},clearTimeout(){},scrollTo(){},addEventListener:(name,fn)=>sessionHandlers[name]=fn,dispatchEvent(){},
   document:{documentElement:{lang},body:{dataset:admin?{surface:'admin'}:{},classList:{add(){}}},querySelector:s=>s==='#dialog'?dialog:s==='#app'?app:s==='#main'?{focus(){}}:s==='#toast'?toast:null,querySelectorAll:()=>[],addEventListener:(name,fn)=>{const previous=handlers[name];handlers[name]=previous?e=>{previous(e);fn(e);}:fn;}}};
  ctx.window=ctx;vm.createContext(ctx);
@@ -50,7 +50,7 @@ for(const lang of ['ko','en'])for(const [route,variants] of Object.entries(regis
  if(fixture.guest)assert.notEqual(ctx.sessionStorage.getItem('reeltrip-signup-preview-member'),'yes');
  if(fixture.emailStep)assert(app.innerHTML.includes('id="signup-code-form"'),description);
  if(route==='chat'&&fixture.chat)assert.equal(app.innerHTML.includes('id="chat-form"'),fixture.flow!=='cancelled'&&!fixture.ended,description+' composer gating');
- if(route==='guide-fee'&&fixture.flow)assert.equal(app.innerHTML.includes('id="mate-fee-form"'),['fee','failed'].includes(fixture.flow),description+' payment gating');
+ if(route==='guide-fee'&&fixture.flow)assert.equal(app.innerHTML.includes('id="mate-fee-form"'),['fee','failed'].includes(fixture.flow)&&!fixture.paymentCheck,description+' payment gating');
  assert.notEqual(ctx.localStorage,forbidden);assert.notEqual(ctx.sessionStorage,forbidden);
  assert(!ctx.location.search.includes('tools=1'));
  if(lang==='ko'&&route==='guides'){

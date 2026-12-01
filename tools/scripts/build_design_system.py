@@ -58,6 +58,8 @@ def build_design_system():
  # Action spacing contract: empty states and standalone invitations use --rt-space-5 (24px).
  # Compact region/date selection sheets use --rt-space-4 (16px).
  # Cover direct buttons and action groups without stacking paragraph bottom margins.
+ # Campaign poster/type are registered below from production markup; keep text in
+ # the upper sky (10% inset, responsive 63.8px maximum), clear of traveler faces.
  # List shared classes only when production code actually refers to them.
  production = source + (ROOT / 'src/assets/access.js').read_text()
  components = sorted(name for name in set(re.findall(r'\.(rt-[\w-]+)', styles)) if re.search(r'(?<![\w-])' + re.escape(name) + r'(?![\w-])', production))
@@ -71,8 +73,14 @@ def build_design_system():
  # Operations web: subtle gray sidebar and white content surface with shared tokens.
  # Register the compact panel, filter and navigation variants.
  # rt-admin-filter shares a 44px control height and 80px action width via tokens.
- components = sorted(set(components) | {'rt-mate-prompt', 'rt-stop-row', 'rt-context-menu', 'rt-context-menu-panel', 'rt-illustrated-prompt', 'rt-prompt-illustration', 'rt-card-with-menu', 'rt-card-primary-action', 'rt-empty-card-illustration', 'rt-admin-panel', 'rt-admin-filter', 'rt-admin-sidebar', 'rt-admin-content', 'rt-admin-detail', 'rt-admin-info', 'rt-admin-review-form', 'rt-status-badge', 'rt-admin-dialog', 'rt-admin-row-actions'})
- components = sorted(set(components) | {'rt-admin-panel', 'rt-admin-filter', 'rt-admin-sidebar', 'rt-admin-content', 'rt-admin-detail', 'rt-admin-info', 'rt-admin-review-form', 'rt-status-badge', 'rt-admin-dialog', 'rt-admin-row-actions', 'rt-danger-outline', 'rt-admin-detail-toolbar', 'rt-report-choices', 'rt-admin-disclosure', 'rt-admin-action-form', 'rt-admin-history', 'rt-admin-narrative', 'rt-admin-attachments', 'rt-admin-amount', 'rt-admin-manage', 'rt-admin-detail-link', 'rt-admin-list'})
+ # rt-map-number-pin: teardrop silhouette, inset number, 44px hit area and tip anchored to location.
+ # rt-stop-row: text-only itinerary card, with one vertically centered 44px menu action.
+ # Text-button hover/pressed states stay transparent and shadowless; only text color changes.
+ # rt-state-page / rt-state-secondary: shared empty illustration, full-width page action, quiet secondary link.
+ components = sorted(set(components) | {'rt-floating-menu-item', 'rt-floating-action', 'rt-floating-action--close', 'rt-floating-menu-panel', 'rt-empty-card--compact', 'rt-card-borderless', 'rt-guest-gate-page', 'rt-card-inset', 'rt-google-map-embed', 'rt-map-photo-credits', 'rt-state-page', 'rt-state-secondary', 'signup-provider--kakao', 'signup-provider--google', 'signup-provider--apple', 'rt-mate-prompt', 'rt-stop-row', 'rt-map-number-pin', 'rt-context-menu', 'rt-context-menu-panel', 'rt-illustrated-prompt', 'rt-prompt-illustration', 'rt-card-with-menu', 'rt-card-primary-action', 'rt-empty-card-illustration', 'rt-empty-card--inline', 'rt-admin-panel', 'rt-admin-filter', 'rt-admin-sidebar', 'rt-admin-content', 'rt-admin-detail', 'rt-admin-info', 'rt-admin-review-form', 'rt-status-badge', 'rt-admin-dialog', 'rt-admin-row-actions'})
+ # Text-button hover/pressed states stay transparent and shadowless; only text color changes.
+ # rt-state-page / rt-state-secondary: shared empty illustration, full-width page action, quiet secondary link.
+ components = sorted(set(components) | {'rt-state-page', 'rt-state-secondary', 'rt-admin-panel', 'rt-admin-filter', 'rt-admin-sidebar', 'rt-admin-content', 'rt-admin-detail', 'rt-admin-info', 'rt-admin-review-form', 'rt-status-badge', 'rt-admin-dialog', 'rt-admin-row-actions', 'rt-danger-outline', 'rt-admin-detail-toolbar', 'rt-report-choices', 'rt-admin-disclosure', 'rt-admin-action-form', 'rt-admin-history', 'rt-admin-narrative', 'rt-admin-attachments', 'rt-admin-amount', 'rt-admin-manage', 'rt-admin-detail-link', 'rt-admin-list'})
  html = html.replace('COMPONENT_LIST', ''.join(f'<li><code>{name}</code></li>' for name in components))
  html = html.replace('ICON_SAMPLES', ''.join(f'<div class="icon-sample">{icon(name)}<code>{name}</code></div>' for name in shapes))
  # Native form fields reuse the icon registry, without changing form semantics.

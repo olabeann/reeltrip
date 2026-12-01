@@ -1,6 +1,8 @@
 // Render-template checks; does not replace browser layout/accessibility verification.
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const root=__dirname+'/../../src/';
+const futureDate=new Date(Date.now()+30*86400000).toISOString().slice(0,10);
+const laterDate=new Date(Date.now()+39*86400000).toISOString().slice(0,10);
 function setup(lang,mode='customer',admin=false){
  const ctx={sessionStorage:{getItem:()=>"yes"},URLSearchParams,Event:class{},location:{search:'?tools=1',hash:'#home'},document:{documentElement:{lang},body:{dataset:{surface:admin?'admin':''},classList:{add(){}}},addEventListener(){}},window:{ReelGoogleMap:{valid:p=>Number.isFinite(p.lat)&&Number.isFinite(p.lng)},addEventListener(){},dispatchEvent(){}},localStorage:{getItem(k){return k==='reeltrip-prototype-access-v1'?JSON.stringify({profile:'guide',mode}):null},setItem(){}},setTimeout,clearTimeout};
  vm.createContext(ctx);
@@ -46,11 +48,11 @@ for(const lang of ['ko','en']){
  ux.nav.state.trips=[{id:'saved-trip'}];
  assert(ux.nav.guideDiscovery().includes('href="#request"'),'Existing trips open request trip selection');
  assert(!ux.nav.guideDiscovery().includes('data-action="new-trip"'));
- ux.nav.state.request={id:'UX-REQUEST',status:'requested',tripTitle:'Original request',date:'2026-12-01',time:'10:00',stops:[],party:2};
- ux.nav.state.title='Edited itinerary';ux.nav.state.date='2026-12-10';
+ ux.nav.state.request={id:'UX-REQUEST',status:'requested',tripTitle:'Original request',date:futureDate,time:'10:00',stops:[],party:2};
+ ux.nav.state.title='Edited itinerary';ux.nav.state.date=laterDate;
  const ongoing=ux.nav.guideDiscovery();assert(ongoing.includes('href="#request?mode=free"'),'Different-date requests may be created; submit validates date overlap');
  for(const status of ['awaiting_mate_fee','confirmed','completed','cancelled']){
-  ux.nav.state.booking={id:'UX-BOOKING',status,guide:'Mina',date:'2026-12-01',time:'10:00',party:2,amount:240000,plan:'A walk'};
+  ux.nav.state.booking={id:'UX-BOOKING',status,guide:'Mina',date:futureDate,time:'10:00',party:2,amount:240000,plan:'A walk'};
   const rendered=ux.nav.booking();assert.equal((rendered.match(/href="#chat"/g)||[]).length,0,'Booking cannot offer chat before the paid mate starts it');
   assert(!rendered.includes('href="#review"'));
   assert.equal(rendered.includes('rt-booking-actions'),['awaiting_mate_fee','confirmed'].includes(status));
@@ -78,7 +80,7 @@ for(const lang of ['ko','en']){
  assert.equal(c.nav.notificationItems().length,0);
  assert(c.nav.notifications().includes('notification-empty'));
  assert(!c.nav.notificationBell().includes('notification-dot'));
- c.nav.state.request={id:'RQ-1',status:'requested',guide:'Mina',date:'2026-12-01',createdAt:1794900000000};
+ c.nav.state.request={id:'RQ-1',status:'requested',guide:'Mina',date:futureDate,createdAt:1794900000000};
  assert.equal(c.nav.notificationItems().length,0,'Publishing a request does not send the author a notice');
  c.nav.state.request.date=new Date(Date.now()+7*86400000).toISOString().slice(0,10);
  Object.assign(c.nav.state.request,{time:'12:00',party:2,stops:[]});
@@ -100,7 +102,7 @@ for(const lang of ['ko','en']){
  const market=setup(lang);
  market.nav.state.board=['forest'];assert(market.nav.libraryIds().includes('forest'));
  market.nav.state.board=[];assert(market.nav.libraryIds().includes('forest'),'Removing an itinerary stop must preserve the library');
- market.nav.state.request={id:'RQ-MARKET',status:'requested',guide:'Pending',date:'2026-12-01',time:'10:00',party:2,stops:[{name:'Seoul Forest',duration:45}],must:[]};
+ market.nav.state.request={id:'RQ-MARKET',status:'requested',guide:'Pending',date:futureDate,time:'10:00',party:2,stops:[{name:'Seoul Forest',duration:45}],must:[]};
  assert(market.nav.makeQuote(240000,'Walk and cafe','Relaxed walk',undefined,'mina'));
  assert(market.nav.makeQuote(210000,'Local shops','Less walking',undefined,'jun'));
  assert.equal(market.nav.proposals().length,2);
@@ -123,7 +125,7 @@ for(const lang of ['ko','en']){
  assert(c.nav.account().includes('data-action="edit-profile"'));
  c.nav.state.profile={nickname:'<Jamie>',photo:''};
  assert(c.nav.account().includes('&lt;Jamie&gt;'));
- c.nav.state.request={status:'requested',tripTitle:'Weekend',date:'2026-12-01'};
+ c.nav.state.request={status:'requested',tripTitle:'Weekend',date:futureDate};
  assert(!c.nav.account().includes('class="my-current"'));
  c.nav.state.request.status='withdrawn';
  assert(!c.nav.account().includes('class="my-current"'));
@@ -136,8 +138,8 @@ for(const lang of ['ko','en']){
  }
  c.nav.state.booking=null;c.nav.state.request=null;
  const match=setup(lang),payingMate=setup(lang,'guide');
- match.nav.state.request={id:'RQ-CASH',status:'quoted',stops:[],guide:'Pending',date:'2026-12-01'};
- match.nav.state.quote={id:'QT-CASH',version:1,guide:'Mina',guideId:'mina',amount:240000,expires:Date.now()+3600000,date:'2026-12-01',party:2};
+ match.nav.state.request={id:'RQ-CASH',status:'quoted',stops:[],guide:'Pending',date:futureDate};
+ match.nav.state.quote={id:'QT-CASH',version:1,guide:'Mina',guideId:'mina',amount:240000,expires:Date.now()+3600000,date:futureDate,party:2};
  assert(match.nav.requestBooking('Traveler','guest@example.com'));
  const cashBooking=match.nav.state.booking;
  assert.equal(cashBooking.status,'awaiting_mate_fee');assert.equal(cashBooking.feeAmount,24000);assert.equal(cashBooking.cashStatus,'uncollected');
@@ -160,19 +162,19 @@ for(const lang of ['ko','en']){
  for(const target of ['manual'])assert(!entry.includes(`href="#${target}"`));
  assert(!entry.includes('id="discover-search-form"'));assert(!entry.includes('id="recommendation-results"'));assert(entry.includes('id="mate-intro-title"'));assert(entry.includes('data-action="home-mate-start"'));assert(!entry.includes('data-action="save-restaurant"'));
  c.nav.state.saved=true;assert.equal(c.nav.home(),entry,'Home stays the same regardless of saved trips, requests or bookings');
- c.nav.state.request={status:'requested',guide:'Mina',date:'2026-12-01',party:2};
+ c.nav.state.request={status:'requested',guide:'Mina',date:futureDate,party:2};
  assert.equal(c.nav.home(),entry,'Home stays the same regardless of saved trips, requests or bookings');
  c.nav.state.request.status='quoted';assert.equal(c.nav.home(),entry,'Home stays the same regardless of saved trips, requests or bookings');
- c.nav.state.booking={status:'confirmed',guide:'Mina',date:'2026-12-01',party:2};
+ c.nav.state.booking={status:'confirmed',guide:'Mina',date:futureDate,party:2};
  assert.equal(c.nav.home(),entry,'Home stays the same regardless of saved trips, requests or bookings');
- const trips=c.nav.trips();assert(trips.includes('href="#board"'));assert(trips.includes('data-action="open-trip"'));assert(!trips.includes('class="day-tabs"'));assert(!trips.includes('href="#request"'));assert(!trips.includes('href="#planner"'));
+ const trips=c.nav.trips();assert(trips.includes('data-action="trip-actions"'),'Trip actions open the menu for creating trips and saved places');assert(trips.includes('data-action="open-trip"'));assert(!trips.includes('class="day-tabs"'));assert(!trips.includes('href="#request"'));assert(!trips.includes('href="#planner"'));
  c.location.hash='#trips?view=detail';const detail=c.nav.trips();assert(detail.includes('class="day-tabs rt-filter-chips"'));assert(!detail.includes('href="#planner"'));assert(!detail.includes('data-action="trip-day-settings"'));assert(detail.includes(`<time datetime="${c.nav.state.date}">${c.nav.state.date.slice(5).replace('-','.')}</time>`));assert(detail.includes('href="#booking"'));assert(c.nav.layout(detail).includes('class="app-back" href="#trips"'));
  c.location.hash='#board';assert(c.nav.layout('').includes('href="#trips" class="active"'));c.location.hash='#chat';assert(c.nav.layout('').includes('href="#messages" class="active"'));c.nav.setGuidesTab('requests');assert(c.nav.guides().includes('data-action="open-matching"'));assert(c.nav.guides().includes('rt-booking-card'));assert(!c.nav.guides().includes('href="#planner"'));c.nav.setGuidesTab('discover');
  c.nav.state.conversations=[];c.nav.state.request.id='RQ-NAV';c.nav.state.booking.id='BK-NAV';c.nav.state.messages=[{text:'<hello>',sender:'guide'}];assert(c.nav.messages().includes('href="#chat?thread='));assert(c.nav.messages().includes('&lt;hello&gt;'));assert(c.nav.chat().includes('&lt;hello&gt;'));c.nav.state.messages=[];c.nav.state.request=null;c.nav.state.booking=null;assert(!c.nav.messages().includes('href="#chat?sample=1"'),'Real conversation history must not be mixed with samples');c.nav.state.conversations=[];assert(!c.nav.messages().includes('href="#chat?sample=1"'));assert(c.nav.messages().includes('href="#guides"'));assert.equal(c.nav.state.booking,null);c.location.hash='#chat?sample=1';assert(!c.nav.chat().includes('bubble mine'));c.location.hash='#home';
 
  for(const route of ['home','trips','guides','messages','account']){
   c.location.hash='#'+route;const h=c.nav.layout(route==='account'?c.nav.account():'content');
-  assert.equal(h.includes('<header'),route==='messages',`${lang}/${route}: top bar visibility`);
+  assert.equal(h.includes('<header'),false,`${lang}/${route}: top bar visibility`);
   assert.equal(h.includes('class="home-brand"'),route==='home');
   if(route!=='account')assert(!h.includes('data-access-mode='));
   else {assert(h.includes('href="#settings"'));assert(!h.includes('data-access-mode='));assert(!h.includes('data-action="reset"'));}
@@ -182,7 +184,7 @@ for(const lang of ['ko','en']){
  }
  const g=setup(lang,'guide');
  assert(g.window.ReelAccess.allowed('customer','notifications'));
- g.nav.state.request={id:'RQ-G',status:'requested',date:'2026-12-01'};
+ g.nav.state.request={id:'RQ-G',status:'requested',date:futureDate};
  assert.equal(g.nav.notificationItems().length,0,'No broadcast for a new public request');
  g.location.hash='#notifications';assert(g.nav.layout(g.nav.notifications()).includes('class="app-back" href="#guide-desk"'));
 

@@ -320,10 +320,10 @@ body:is([data-route=signup],[data-route=signup-email]){background:radial-gradien
 :is(#app,.ds-preview) .rt-card-actions.rt-card-actions-equal > .btn{width:100%;min-width:0;min-height:48px;height:auto;margin:0;padding:var(--rt-space-3) var(--rt-space-4);font-size:14px;line-height:1.5;align-self:stretch;box-sizing:border-box}
 
 /* Provider identity must remain legible over shared surface treatments. */
-:root{--rt-provider-kakao:#FEE500;--rt-provider-naver:#03C75A}
+:root{--rt-provider-kakao:#FEE500;--rt-provider-apple:#000000}
 :is(#app,.ds-preview) .signup-provider{background:var(--provider-bg);color:var(--provider-text);box-shadow:var(--rt-field-shadow)}
 :is(#app,.ds-preview) .signup-provider--kakao{--provider-bg:var(--rt-provider-kakao)}
-:is(#app,.ds-preview) .signup-provider--naver{--provider-bg:var(--rt-provider-naver)}
+:is(#app,.ds-preview) .signup-provider--apple{--provider-bg:var(--rt-provider-apple);--provider-text:var(--rt-gray-0)}
 
 /* Shared bottom sheet: fixed head/footer, independently scrolling choices. */
 #dialog.rt-bottom-sheet{position:fixed;inset:auto 0 0;margin:0 auto;width:100%;max-width:560px;height:auto;max-height:calc(100dvh - 12px);padding:0;overflow:hidden;border-radius:var(--rt-radius-dialog) var(--rt-radius-dialog) 0 0;background:var(--rt-surface)}
@@ -405,10 +405,10 @@ body:has(#dialog.rt-bottom-sheet[open]){overflow:hidden}
 :is(#app,.ds-preview) .rt-mate-invite-footer p{font-size:var(--rt-caption-size)}
 :is(#app,.ds-preview) .rt-mate-invite-footer .btn{width:100%;box-sizing:border-box}
 
-/* Inline itinerary actions use the common icon button and spacing tokens. */
+/* Text-only itinerary cards keep a single, vertically centered 44px menu action. */
 :is(#app,.ds-preview) .rt-stop-row{position:relative;display:block}
 :is(#app,.ds-preview) .rt-stop-row>.trip-stop-content{min-width:0;width:100%;padding-right:52px}
-:is(#app,.ds-preview) .rt-stop-row>.iconbtn{position:absolute;top:var(--rt-space-1);right:var(--rt-space-1);display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-height:44px;padding:0;border:0;background:transparent;box-shadow:none;color:var(--rt-muted)}
+:is(#app,.ds-preview) .rt-stop-row>.iconbtn{position:absolute;top:50%;transform:translateY(-50%);right:var(--rt-space-1);display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-height:44px;padding:0;border:0;background:transparent;box-shadow:none;color:var(--rt-muted)}
 :is(#app,.ds-preview) .rt-stop-row>.iconbtn:hover{background:transparent;box-shadow:none;color:var(--rt-ink)}
 :is(#app,.ds-preview) .rt-stop-row>.iconbtn:focus-visible{outline:2px solid var(--rt-primary);outline-offset:-2px}
 
@@ -495,19 +495,19 @@ body:not([data-surface="admin"]) #dialog.rt-bottom-sheet{max-width:var(--rt-app-
 html:has(body:not([data-surface="admin"])>#app){scrollbar-width:none}
 html:has(body:not([data-surface="admin"])>#app)::-webkit-scrollbar{display:none}
 
-/* Editorial travel poster: full photograph and oversized campaign type. */
+/* Editorial travel poster: campaign type stays in the sky above both travelers. */
 :root{--rt-campaign-sun:#FFB600}
 .rt-campaign-poster{height:330px;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--rt-radius-card);background:var(--rt-blue-400)}
 .rt-campaign-background{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 65%}
-.rt-campaign-type{position:absolute;top:58px;inset-inline:0;text-align:center;color:var(--rt-campaign-sun)}
-.rt-campaign-type>span{display:block;font-size:18px;font-weight:500;line-height:1.1;letter-spacing:-.5px}
-.rt-campaign-type>strong{display:block;font-family:Impact,'Arial Narrow',sans-serif;font-stretch:condensed;font-size:96px;line-height:.95;letter-spacing:-3px;font-weight:900}
+.rt-campaign-type{position:absolute;top:10%;inset-inline:0;text-align:center;color:var(--rt-campaign-sun)}
+.rt-campaign-type>span{display:block;font-size:16px;font-weight:500;line-height:1.1;letter-spacing:-.5px}
+.rt-campaign-type>strong{display:block;font-family:Impact,'Arial Narrow',sans-serif;font-stretch:condensed;font-size:clamp(35.2px,16.5cqw,63.8px);line-height:1;letter-spacing:-1.5px;font-weight:900}
 .rt-campaign-signature{position:absolute;bottom:12px;inset-inline:0;text-align:center;color:var(--rt-surface);font-size:8px;font-weight:700;letter-spacing:1.7px;text-shadow:0 1px 5px var(--rt-blue-800)}
 .rt-campaign-message{text-align:center;margin:18px 0}
 :is(#app,.ds-preview) .rt-campaign-message h1{font-size:24px;line-height:1.25;letter-spacing:-.8px;color:var(--rt-ink)}
 :is(#app,.ds-preview) .rt-campaign-message p{font-size:12px;line-height:1.6;color:var(--rt-muted);margin-top:8px}
 :is(#app,.ds-preview) .rt-campaign-action>.btn{display:flex;width:100%;min-height:50px;margin:0}
-@media(max-height:650px){.rt-campaign-poster{height:270px}.rt-campaign-type{top:32px}.rt-campaign-type>strong{font-size:84px}.rt-campaign-message{margin:12px 0}:is(#app,.ds-preview) .rt-campaign-message h1{font-size:22px}}
+@media(max-height:650px){.rt-campaign-poster{height:270px}.rt-campaign-message{margin:12px 0}:is(#app,.ds-preview) .rt-campaign-message h1{font-size:22px}}
 html[lang=en] .rt-campaign-message h1{font-size:22px}
 
 /* Shared editorial image layouts for service introductions. */
@@ -1041,3 +1041,64 @@ body[data-surface=admin] .rt-admin-review-form .buttons { margin-top: var(--rt-s
   body[data-surface=admin] #app .rt-admin-action-form > .btn { width: 100%; }
   body[data-surface=admin] .rt-admin-detail .rt-admin-info-row :is(dt,dd) { padding: 10px; }
 }
+
+:is(#app,.ds-preview) .signup-provider--apple{--provider-mark:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22white%22%20d%3D%22M17.05%2012.54c.03%203.22%202.82%204.29%202.85%204.3-.02.08-.45%201.53-1.48%203.03-.89%201.3-1.81%202.6-3.27%202.63-1.43.03-1.89-.85-3.53-.85-1.63%200-2.14.82-3.5.88-1.41.05-2.48-1.41-3.38-2.71-1.84-2.66-3.25-7.51-1.36-10.79.94-1.63%202.62-2.66%204.44-2.69%201.39-.03%202.7.94%203.54.94.83%200%202.4-1.16%204.05-.99.69.03%202.65.28%203.91%202.12-.1.06-2.33%201.36-2.27%204.13ZM14.36%204.53c.75-.91%201.26-2.18%201.12-3.44-1.08.04-2.39.72-3.17%201.63-.7.81-1.32%202.11-1.15%203.35%201.2.09%202.43-.61%203.2-1.54Z%22%2F%3E%3C%2Fsvg%3E")}
+
+/* Illustrated recovery shares empty-state content and full-width page actions. */
+:is(#app,.ds-preview) .rt-state-page .rt-empty-card > h1{margin:0 0 var(--rt-space-2);font-size:var(--rt-title-size);line-height:1.5}
+:is(#app,.ds-preview) .rt-state-secondary{display:flex;justify-content:center;margin-top:var(--rt-space-2)}
+:is(#app,.ds-preview) .rt-state-secondary .btn.textbtn{width:auto;min-height:44px;background:transparent;color:var(--rt-muted);box-shadow:none;font-weight:500}
+
+:is(#app,#dialog,.ds-preview) .btn.textbtn:not(:disabled):not([aria-disabled=true]):is(:hover,:active,[data-preview-state=hover],[data-preview-state=pressed]){background:transparent;color:var(--rt-primary);box-shadow:none;filter:none;transform:none}
+
+/* Compact, unboxed empty content within a titled list section. */
+:is(#app,#dialog,.ds-preview) .rt-empty-card--inline{padding:var(--rt-space-2) 0;border:0;border-radius:0;background:transparent;box-shadow:none}
+:is(#app,#dialog,.ds-preview) .rt-empty-card--inline>.rt-empty-card-illustration{width:96px;height:96px;margin:0 auto var(--rt-space-2)}
+:is(#app,#dialog,.ds-preview) .rt-empty-card--inline>h3{margin:0 0 var(--rt-space-1)}
+:is(#app,#dialog,.ds-preview) .rt-empty-card--inline>p{margin:0}
+
+/* Google map fallback and adjacent photo attribution, shared by itinerary maps. */
+.rt-google-map-embed{display:block;width:100%;height:280px;border:0;background:var(--rt-gray-50)}
+.rt-map-photo-credits{position:absolute;top:8px;left:8px;right:48px;z-index:1;display:flex;flex-wrap:wrap;gap:2px 8px;width:fit-content;max-width:calc(100% - 56px);max-height:54px;overflow:auto;background:var(--rt-gray-0);color:var(--rt-gray-700);border-radius:var(--rt-radius-sm,8px);font-size:10px;line-height:1.5}
+.rt-map-photo-credits:empty{display:none}.rt-map-photo-credits span{padding:3px 6px}.rt-map-photo-credits a{color:inherit}
+
+/* Number pins: continuous teardrop silhouette, inset label and 44px hit area. */
+:is(#app,.ds-preview) .rt-map-number-pin{width:44px;height:44px;padding:0;border:0;border-radius:0;background:transparent;color:var(--rt-blue-600);box-shadow:none;isolation:isolate;cursor:pointer}
+:is(#app,.ds-preview) .rt-map-number-pin::before{content:"";position:absolute;top:3px;left:6px;width:32px;height:32px;box-sizing:border-box;border:2px solid var(--rt-surface);border-radius:50% 50% 4px 50%;background:var(--rt-blue-600);transform:rotate(45deg);box-shadow:2px 2px 5px color-mix(in srgb,var(--rt-blue-800) 22%,transparent);z-index:-1}
+:is(#app,.ds-preview) .rt-map-number-pin::after{content:none}
+:is(#app,.ds-preview) .rt-map-number-pin b{position:absolute;top:8px;left:11px;display:grid;place-items:center;width:22px;height:22px;padding:0;border-radius:50%;background:var(--rt-surface);color:inherit;font-size:13px;line-height:1;font-weight:700;box-shadow:none;font-variant-numeric:tabular-nums}
+:is(#app,.ds-preview) .rt-map-number-pin.active{background:transparent;color:var(--rt-blue-800);outline:none;box-shadow:none;z-index:3}
+:is(#app,.ds-preview) .rt-map-number-pin.active::before{background:var(--rt-blue-800);box-shadow:2px 2px 7px color-mix(in srgb,var(--rt-blue-800) 32%,transparent)}
+:is(#app,.ds-preview) .rt-map-number-pin.active b{background:var(--rt-blue-800);color:var(--rt-surface)}
+:is(#app,.ds-preview) .rt-map-number-pin:focus-visible{outline:2px solid var(--rt-primary);outline-offset:2px;border-radius:var(--rt-radius-sm)}
+:is(#app,.ds-preview) .review-photo-pin.rt-map-number-pin{transform:translate(-50%,-100%)}
+:is(#app,.ds-preview) .google-photo-pin.rt-map-number-pin{transform:none}
+
+/* Inset standalone cards retain breathing room inside edge-to-edge pages. */
+:is(#app,.ds-preview) .rt-card-inset{width:calc(100% - 2 * var(--rt-space-5));max-width:440px;margin:var(--rt-space-5) auto;box-sizing:border-box}
+
+/* Membership gates share one page geometry, independent of the requested route. */
+#app #main.rt-guest-gate-page{display:flow-root;width:100%;max-width:none;margin:0;padding:0 0 calc(108px + env(safe-area-inset-bottom));box-sizing:border-box;min-height:0}
+#app .rt-guest-gate-page .guest-invite-actions{display:flex;flex-direction:column;align-items:center;gap:var(--rt-space-2)}
+#app .rt-guest-gate-page .guest-invite-actions .btn{flex:none;width:fit-content;max-width:100%;margin:0}
+
+/* Borderless cards retain their existing surface and spacing. */
+:is(#app,#dialog,.ds-preview) .rt-card-borderless{border:0}
+
+/* Compact illustrated notices use content height and a single text gap. */
+:is(#app,#dialog,.ds-preview) .rt-empty-card--compact{min-height:0;padding:var(--rt-space-4) var(--rt-card-padding);gap:var(--rt-space-2)}
+:is(#app,#dialog,.ds-preview) .rt-empty-card--compact>.rt-empty-card-illustration{margin:0 auto}
+:is(#app,#dialog,.ds-preview) .rt-empty-card--compact>p{margin:0}
+
+/* Shared floating action and its compact dialog menu. */
+:is(#app,#dialog,.ds-preview) .rt-floating-action{display:grid;place-items:center;position:fixed;right:max(20px,calc((100vw - var(--rt-app-width))/2 + 20px));bottom:calc(96px + env(safe-area-inset-bottom));z-index:30;width:60px;height:60px;padding:0;border:0;border-radius:50%;background:var(--rt-primary);color:var(--rt-surface);box-shadow:0 6px 20px color-mix(in srgb,var(--rt-primary) 24%,transparent);cursor:pointer}
+#dialog[data-kind="floating-menu"]{position:fixed;inset:auto max(20px,calc((100vw - var(--rt-app-width))/2 + 20px)) calc(96px + env(safe-area-inset-bottom)) auto;margin:0;padding:0;width:224px;max-width:calc(100vw - 32px);background:transparent;box-shadow:none;border-radius:0;overflow:visible}
+#dialog .rt-floating-menu-panel{box-sizing:border-box;width:100%;max-width:none;margin-bottom:var(--rt-space-3);padding:var(--rt-space-2);border:0;border-radius:var(--rt-radius-card);background:var(--rt-surface);box-shadow:0 12px 32px color-mix(in srgb,var(--rt-gray-900) 12%,transparent)}
+#dialog .rt-floating-action--close{position:static;margin-left:auto;background:var(--rt-surface);color:var(--rt-ink);box-shadow:0 6px 20px color-mix(in srgb,var(--rt-gray-900) 12%,transparent)}
+body[data-route=trips] #main:not(.trip-detail-page){padding-bottom:180px}
+body[data-route=trips] #main>.trip-list-section:first-of-type{margin-top:0}
+
+:is(#dialog,.ds-preview) .rt-floating-menu-panel .rt-floating-menu-item{min-height:48px;padding:var(--rt-space-2) var(--rt-space-3);gap:var(--rt-space-3);border-radius:var(--rt-radius-control);background:transparent;font-size:16px;font-weight:600;letter-spacing:-.3px}
+.rt-floating-menu-item .rt-icon{width:24px;height:24px;stroke-width:1.8}
+:is(#dialog,.ds-preview) .rt-floating-menu-panel .rt-floating-menu-item:is(:hover,:focus-visible){background:var(--rt-blue-50)}
+#dialog[data-kind="floating-menu"]::backdrop{background:color-mix(in srgb,var(--rt-gray-900) 36%,transparent);backdrop-filter:none}

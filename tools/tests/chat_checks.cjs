@@ -35,7 +35,7 @@ for(const lang of ['ko','en']){
  assert(a.sendChatMessage('Welcome'));c.window.ReelAccess.mode=()=> 'customer';assert.equal(a.unreadChats(),1);
  c.location.hash='#messages?filter=unread';assert(a.messages().includes('conversation-item card pad is-unread'));assert(a.messages().includes('Welcome'));
  c.location.hash='#'+a.conversationRoute(room);a.markChatRead();
- c.location.hash='#messages?filter=unread';assert(a.messages().includes('conversation-item card pad'));assert(!a.messages().includes('conversation-filters'));assert(!a.messages().includes('conversation-status'));assert(a.layout(a.messages()).split('<main')[0].includes('data-action="chat-policy"'));assert(!a.messages().includes('<h1>'));
+ c.location.hash='#messages?filter=unread';assert(a.messages().includes('conversation-item card pad'));assert(!a.messages().includes('conversation-filters'));assert(!a.messages().includes('conversation-status'));assert(a.layout(a.messages()).includes('data-action="chat-policy"'));assert(!a.layout(a.messages()).includes('detail-topbar'));assert(!a.layout(a.messages()).includes('class="app-back"'));assert(!a.messages().includes('<h1>'));
  c.location.hash='#messages';assert(a.messages().includes('Welcome'));
  c.location.hash='#'+a.conversationRoute(room);
  const archived={...room,id:'archived-recent',status:'cancelled',messages:[{text:'Archived recent',sender:'guide',at:Date.now()+10000}]};
@@ -65,9 +65,9 @@ for(const lang of ['ko','en']){
  c.window.ReelAccess.isAdmin=true;assert.equal(a.adminSafetyRecords().reports.length,2);assert.equal(a.adminSafetyRecords().blocks.length,1);
  assert(a.adminSafetyPanel().includes('&lt;mate report&gt;'));assert(!a.adminSafetyPanel().includes('<mate report>'));assert(!a.adminSafetyPanel().includes('data-action="refresh-safety"'));
  assert(!a.reportUser(room,'spam','admin'));assert(!a.setUserBlock(room,false));
- const otherKey=`reeltrip-demo-${lang==='ko'?'en':'ko'}-map-v2-option-2`;
+ const otherKey='reeltrip-demo-en-map-v2-option-2';
  c.storage.set(otherKey,JSON.stringify({userReports:[{actor:'guide:jun',reason:'spam',details:'Other language report'}],userBlocks:[]}));
- assert.equal(a.adminSafetyRecords().reports.length,3);assert(a.adminSafetyPanel().includes('Other language report'));const report=a.adminSafetyRecords().reports.find(item=>item.id);
+ assert.equal(a.adminSafetyRecords().reports.length,2);assert(!a.adminSafetyPanel().includes('Other language report'),'Retained legacy store is not an active second account');const report=a.adminSafetyRecords().reports.find(item=>item.id);
  const reportHash='#admin-support?view=reports&record='+encodeURIComponent(report.language+':'+report.id);
  c.location.hash=reportHash;
  assert(a.adminSafetyPanel().includes('id="resolve-chat-report"'));

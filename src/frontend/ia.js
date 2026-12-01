@@ -7,7 +7,7 @@
  let liveSnapshot=null, fitPreview=()=>{};
  const stateRole=(route,id)=>id==='__live'&&liveSnapshot?liveSnapshot.role:registry[route].find(v=>v.id===id)?.fixture?.mode||screens.find(s=>s.route===route).role;
  const entryKey=(route,id)=>route+':'+stateRole(route,id);
- function matches(node){const screen=screens.find(s=>s.route===node.dataset.route),query=search.value.trim().toLowerCase();return !query||[screen.id,screen.name,screen.route,node.textContent].join(' ').toLowerCase().includes(query);}
+ function matches(node){const screen=screens.find(s=>s.route===node.dataset.route),query=search.value.trim().toLowerCase();return !query||[screen.id,screen.name,screen.route,node.textContent,...(registry[screen.route]||[]).filter(v=>(v.fixture?.mode||screen.role)===node.dataset.role).map(v=>v.label+' '+v.condition)].join(' ').toLowerCase().includes(query);}
  function filter(){
   let count=0;
   roles.forEach(el=>{el.hidden=activeRole!=='all'&&el.dataset.role!==activeRole;});
