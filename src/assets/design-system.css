@@ -75,13 +75,13 @@ body[data-surface=admin] #toast{bottom:24px}
  --rt-warning:var(--rt-red-800);--rt-warning-bg:var(--rt-red-50);
  --rt-feature:linear-gradient(135deg,var(--rt-blue-500),var(--rt-blue-600));
 }
-:is(#app,#dialog,.ds-preview) :is(.card,.place,.stop-card,.overview-day,.route-stop,.recommendation-card,.my-trip-card,.request-inbox-card,.meeting-card,.journey-summary,.mate-request-summary,.import-card,.metric,.mini-itinerary,.guide-callout,.trip-settings,.map-workspace,.empty,.inbox-empty,.library-empty,.library-filter-empty,.notification-empty,.place-picker-empty,.recommendation-empty,.trip-day-empty,.trip-empty,.trip-map-empty,.trip-upcoming-empty,.my-signup,.sample-start-card,.my-current,.guest-invite,.guest-account-intro,.mate-profile,.trip-feature,.trip-mate-card,.free-quote-intro,:where(.mate-intro-list article),:where(.mate-intro footer),.saved-places-entry,.resume-action,.trip-create-banner){
+:is(#app,#dialog,.ds-preview) :is(.card,.place,.stop-card,.overview-day,.route-stop,.recommendation-card,.my-trip-card,.request-inbox-card,.meeting-card,.journey-summary,.mate-request-summary,.import-card,.metric,.mini-itinerary,.guide-callout,.trip-settings,.map-workspace,.empty,.inbox-empty,.library-empty,.library-filter-empty,.notification-empty,.place-picker-empty,.recommendation-empty,.trip-day-empty,.trip-empty,.trip-map-empty,.trip-upcoming-empty,.my-signup,.sample-start-card,.my-current,.guest-invite,.guest-account-intro,.mate-profile,.trip-feature,.trip-mate-card,.free-quote-intro,:where(.mate-intro-list article),.saved-places-entry,.resume-action,.trip-create-banner){
  border:1px solid var(--rt-border);border-radius:var(--rt-radius-card);background:var(--rt-surface);
  color:var(--rt-ink);box-shadow:var(--rt-shadow);min-width:0;gap:var(--rt-card-gap);
  backdrop-filter:none;-webkit-backdrop-filter:none;
 }
 /* Information and compact list cards share one spacing contract. */
-:is(#app,#dialog,.ds-preview) :is(.card.pad,.guest-place-card,.place,.stop-card,.overview-day,.route-stop,.my-trip-card,.request-inbox-card,.meeting-card,.journey-summary,.mate-request-summary,.metric,.mini-itinerary,.guide-callout,.trip-settings,.my-signup,.sample-start-card,.my-current,.guest-invite,.guest-account-intro,.mate-profile,.trip-feature,.trip-mate-card,.free-quote-intro,:where(.mate-intro-list article),:where(.mate-intro footer),.saved-places-entry,.resume-action,.trip-create-banner){padding:var(--rt-card-padding)}
+:is(#app,#dialog,.ds-preview) :is(.card.pad,.guest-place-card,.place,.stop-card,.overview-day,.route-stop,.my-trip-card,.request-inbox-card,.meeting-card,.journey-summary,.mate-request-summary,.metric,.mini-itinerary,.guide-callout,.trip-settings,.my-signup,.sample-start-card,.my-current,.guest-invite,.guest-account-intro,.mate-profile,.trip-feature,.trip-mate-card,.free-quote-intro,:where(.mate-intro-list article),.saved-places-entry,.resume-action,.trip-create-banner){padding:var(--rt-card-padding)}
 :is(#app,#dialog,.ds-preview) :is(.card,.place,.stop-card,.overview-day,.route-stop,.recommendation-card,.my-trip-card,.request-inbox-card,.meeting-card,.journey-summary,.mate-request-summary,.metric) :is(h2,h3,h4){font-size:var(--rt-title-size);line-height:1.5;color:var(--rt-ink);letter-spacing:-.3px}
 :is(#app,#dialog,.ds-preview) :is(.card,.place,.stop-card,.overview-day,.route-stop,.recommendation-card,.my-trip-card,.request-inbox-card,.meeting-card,.journey-summary,.mate-request-summary) p{font-size:var(--rt-body-size);line-height:1.7;color:var(--rt-muted);overflow-wrap:anywhere}
 :is(#app,#dialog,.ds-preview) .my-trip-summary strong{font-size:var(--rt-title-size);line-height:1.5;color:var(--rt-ink)}
@@ -272,6 +272,9 @@ body:is([data-route=signup],[data-route=signup-email]){background:radial-gradien
 :is(#app,.ds-preview) .rt-empty-card h2{margin:0 0 var(--rt-space-2);font-size:var(--rt-title-size);line-height:1.5}
 :is(#app,.ds-preview) .rt-empty-card p{margin:0;color:var(--rt-muted);line-height:1.8}
 :is(#app,.ds-preview) .rt-empty-card .rt-card-actions{margin-top:var(--rt-space-5)}
+/* Empty-state explanations keep the same breathing room before any action layout. */
+:is(#app,#dialog,.ds-preview) :is(.rt-empty-card,.empty,.chat-empty,.inbox-empty,.library-empty,.library-filter-empty,.notification-empty,.place-picker-empty,.recommendation-empty,.trip-day-empty,.trip-empty,.trip-map-empty,.trip-upcoming-empty,.trip-unavailable) > p:has(+ :is(.btn,.buttons,.rt-card-actions)){margin-bottom:0}
+:is(#app,#dialog,.ds-preview) :is(.rt-empty-card,.empty,.chat-empty,.inbox-empty,.library-empty,.library-filter-empty,.notification-empty,.place-picker-empty,.recommendation-empty,.trip-day-empty,.trip-empty,.trip-map-empty,.trip-upcoming-empty,.trip-unavailable) > p + :is(.btn,.buttons,.rt-card-actions){margin-top:var(--rt-space-5)}
 
 /* Empty states override ordinary cards: center all content and action groups. */
 :is(#app,#dialog,.ds-preview) :is(.rt-empty-card,.empty,.chat-empty,.inbox-empty,.library-empty,.library-filter-empty,.notification-empty,.place-picker-empty,.recommendation-empty,.trip-day-empty,.trip-empty,.trip-map-empty,.trip-upcoming-empty,.trip-unavailable){text-align:center;align-items:center;justify-items:center}
@@ -317,10 +320,10 @@ body:is([data-route=signup],[data-route=signup-email]){background:radial-gradien
 :is(#app,.ds-preview) .rt-card-actions.rt-card-actions-equal > .btn{width:100%;min-width:0;min-height:48px;height:auto;margin:0;padding:var(--rt-space-3) var(--rt-space-4);font-size:14px;line-height:1.5;align-self:stretch;box-sizing:border-box}
 
 /* Provider identity must remain legible over shared surface treatments. */
-:root{--rt-provider-kakao:#FEE500;--rt-provider-naver:#03C75A}
+:root{--rt-provider-kakao:#FEE500;--rt-provider-apple:#000000}
 :is(#app,.ds-preview) .signup-provider{background:var(--provider-bg);color:var(--provider-text);box-shadow:var(--rt-field-shadow)}
 :is(#app,.ds-preview) .signup-provider--kakao{--provider-bg:var(--rt-provider-kakao)}
-:is(#app,.ds-preview) .signup-provider--naver{--provider-bg:var(--rt-provider-naver)}
+:is(#app,.ds-preview) .signup-provider--apple{--provider-bg:var(--rt-provider-apple);--provider-text:var(--rt-gray-0)}
 
 /* Shared bottom sheet: fixed head/footer, independently scrolling choices. */
 #dialog.rt-bottom-sheet{position:fixed;inset:auto 0 0;margin:0 auto;width:100%;max-width:560px;height:auto;max-height:calc(100dvh - 12px);padding:0;overflow:hidden;border-radius:var(--rt-radius-dialog) var(--rt-radius-dialog) 0 0;background:var(--rt-surface)}
@@ -338,7 +341,7 @@ body:is([data-route=signup],[data-route=signup-email]){background:radial-gradien
 #dialog .rt-choice-grid,.ds-preview .rt-choice-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:0}
 #dialog .rt-choice-grid button,.ds-preview .rt-choice-grid button{min-width:0;min-height:40px;padding:7px 4px;font-size:12px;line-height:1.35;overflow-wrap:anywhere;border-radius:var(--rt-radius-control)}
 :where(#dialog,.ds-preview) .rt-sheet-footer{flex:none;padding:9px 18px max(14px,env(safe-area-inset-bottom));border-top:1px solid var(--rt-border);background:var(--rt-surface)}
-#dialog .rt-sheet-footer .mate-region-selection{margin:0 0 7px;max-height:36px;overflow-y:auto;overscroll-behavior:contain;font-size:11px;line-height:18px;color:var(--rt-muted)}
+#dialog .rt-sheet-footer .mate-region-selection{margin:0 0 var(--rt-space-4);max-height:36px;overflow-y:auto;overscroll-behavior:contain;font-size:11px;line-height:18px;color:var(--rt-muted)}
 #dialog .rt-sheet-footer .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:43px;margin:0;padding:11px 14px;font-size:14px;line-height:1.4}
 #dialog .rt-sheet-footer .btn:disabled{opacity:.45}
 body:has(#dialog.rt-bottom-sheet[open]){overflow:hidden}
@@ -398,14 +401,16 @@ body:has(#dialog.rt-bottom-sheet[open]){overflow:hidden}
 :is(#app,.ds-preview) .rt-mate-invite-moments{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--rt-space-2);list-style:none;margin:var(--rt-space-5) 0;padding:0}
 :is(#app,.ds-preview) .rt-mate-invite-moments li{display:flex;flex-direction:column;align-items:center;gap:var(--rt-space-3);padding:var(--rt-space-4) var(--rt-space-1);border-radius:var(--rt-radius-media);background:var(--rt-surface);color:var(--rt-blue-600);text-align:center}
 :is(#app,.ds-preview) .rt-mate-invite-moments span{font-size:12px;line-height:1.5;color:var(--rt-ink);word-break:keep-all}
-:is(#app,.ds-preview) .rt-mate-invite-footer{display:flex;flex-direction:column;gap:var(--rt-space-3);border-top:1px solid var(--rt-blue-100);padding-top:var(--rt-space-4)}
+:is(#app,.ds-preview) .rt-mate-invite-footer{display:flex;flex-direction:column;gap:var(--rt-space-5);border-top:1px solid var(--rt-blue-100);padding-top:var(--rt-space-4)}
 :is(#app,.ds-preview) .rt-mate-invite-footer p{font-size:var(--rt-caption-size)}
 :is(#app,.ds-preview) .rt-mate-invite-footer .btn{width:100%;box-sizing:border-box}
 
-/* Inline itinerary actions use the common icon button and spacing tokens. */
-:is(#app,.ds-preview) .rt-stop-row{display:flex;align-items:center;gap:var(--rt-space-2)}
-:is(#app,.ds-preview) .rt-stop-row>.trip-stop-content{flex:1;min-width:0;width:auto}
-:is(#app,.ds-preview) .rt-stop-row>.iconbtn{flex:none;width:44px;min-height:44px}
+/* Text-only itinerary cards keep a single, vertically centered 44px menu action. */
+:is(#app,.ds-preview) .rt-stop-row{position:relative;display:block}
+:is(#app,.ds-preview) .rt-stop-row>.trip-stop-content{min-width:0;width:100%;padding-right:52px}
+:is(#app,.ds-preview) .rt-stop-row>.iconbtn{position:absolute;top:50%;transform:translateY(-50%);right:var(--rt-space-1);display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-height:44px;padding:0;border:0;background:transparent;box-shadow:none;color:var(--rt-muted)}
+:is(#app,.ds-preview) .rt-stop-row>.iconbtn:hover{background:transparent;box-shadow:none;color:var(--rt-ink)}
+:is(#app,.ds-preview) .rt-stop-row>.iconbtn:focus-visible{outline:2px solid var(--rt-primary);outline-offset:-2px}
 
 /* Compact vertical cards use one gap instead of stacking margins and gaps. */
 :is(#app,#dialog,.ds-preview) .rt-card-compact{display:flex;flex-direction:column;gap:var(--rt-space-3);padding:var(--rt-space-5)}
@@ -490,19 +495,19 @@ body:not([data-surface="admin"]) #dialog.rt-bottom-sheet{max-width:var(--rt-app-
 html:has(body:not([data-surface="admin"])>#app){scrollbar-width:none}
 html:has(body:not([data-surface="admin"])>#app)::-webkit-scrollbar{display:none}
 
-/* Editorial travel poster: full photograph and oversized campaign type. */
+/* Editorial travel poster: campaign type stays in the sky above both travelers. */
 :root{--rt-campaign-sun:#FFB600}
 .rt-campaign-poster{height:330px;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--rt-radius-card);background:var(--rt-blue-400)}
 .rt-campaign-background{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 65%}
-.rt-campaign-type{position:absolute;top:58px;inset-inline:0;text-align:center;color:var(--rt-campaign-sun)}
-.rt-campaign-type>span{display:block;font-size:18px;font-weight:500;line-height:1.1;letter-spacing:-.5px}
-.rt-campaign-type>strong{display:block;font-family:Impact,'Arial Narrow',sans-serif;font-stretch:condensed;font-size:96px;line-height:.95;letter-spacing:-3px;font-weight:900}
+.rt-campaign-type{position:absolute;top:10%;inset-inline:0;text-align:center;color:var(--rt-campaign-sun)}
+.rt-campaign-type>span{display:block;font-size:16px;font-weight:500;line-height:1.1;letter-spacing:-.5px}
+.rt-campaign-type>strong{display:block;font-family:Impact,'Arial Narrow',sans-serif;font-stretch:condensed;font-size:clamp(35.2px,16.5cqw,63.8px);line-height:1;letter-spacing:-1.5px;font-weight:900}
 .rt-campaign-signature{position:absolute;bottom:12px;inset-inline:0;text-align:center;color:var(--rt-surface);font-size:8px;font-weight:700;letter-spacing:1.7px;text-shadow:0 1px 5px var(--rt-blue-800)}
 .rt-campaign-message{text-align:center;margin:18px 0}
 :is(#app,.ds-preview) .rt-campaign-message h1{font-size:24px;line-height:1.25;letter-spacing:-.8px;color:var(--rt-ink)}
 :is(#app,.ds-preview) .rt-campaign-message p{font-size:12px;line-height:1.6;color:var(--rt-muted);margin-top:8px}
 :is(#app,.ds-preview) .rt-campaign-action>.btn{display:flex;width:100%;min-height:50px;margin:0}
-@media(max-height:650px){.rt-campaign-poster{height:270px}.rt-campaign-type{top:32px}.rt-campaign-type>strong{font-size:84px}.rt-campaign-message{margin:12px 0}:is(#app,.ds-preview) .rt-campaign-message h1{font-size:22px}}
+@media(max-height:650px){.rt-campaign-poster{height:270px}.rt-campaign-message{margin:12px 0}:is(#app,.ds-preview) .rt-campaign-message h1{font-size:22px}}
 html[lang=en] .rt-campaign-message h1{font-size:22px}
 
 /* Shared editorial image layouts for service introductions. */
@@ -721,20 +726,105 @@ body[data-surface=admin] .sidenav a.active{background:#354b60;color:var(--rt-sur
 body[data-surface=admin] .pagehead{margin:0 0 24px;display:flex;justify-content:space-between}body[data-surface=admin] h1{font-size:25px;letter-spacing:-.7px;font-weight:600}body[data-surface=admin] .pagehead p{font-size:12px;margin-top:7px;color:var(--rt-muted)}body[data-surface=admin] .eyebrow{font-size:11px;color:var(--rt-muted)}
 body[data-surface=admin] .metrics{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:24px}
 body[data-surface=admin] .metric{padding:20px 22px;font-size:12px;color:var(--rt-muted)}.rt-admin-content .metric>span{display:flex;justify-content:space-between;align-items:center}.rt-admin-content .metric strong{font-size:30px;color:var(--rt-blue-500);margin:12px 0}.rt-admin-content .metric strong small{font-size:13px;font-weight:400;margin-left:6px}.rt-admin-content .metric em{font-size:11px;font-style:normal;display:flex;gap:6px;align-items:center}
-body[data-surface=admin] #app .card{border:1px solid var(--rt-border);box-shadow:none;border-radius:6px}.rt-admin-panel{margin-bottom:24px;overflow:hidden}.rt-admin-panel-head{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;gap:12px;border-bottom:1px solid var(--rt-border)}
-body[data-surface=admin] #app h2{font-size:15px;letter-spacing:0;font-weight:600}.rt-admin-panel-head h2 span{color:var(--rt-primary);margin-left:7px}.rt-admin-panel-head .muted{font-size:12px}
+body[data-surface=admin] #app .card{border:1px solid var(--rt-border);box-shadow:none;border-radius:6px}.rt-admin-panel{margin-bottom:24px;overflow:hidden}
+body[data-surface=admin] #app h2{font-size:15px;letter-spacing:0;font-weight:600}
 .rt-admin-tasks>a{display:flex;align-items:center;gap:18px;padding:18px 0;border-top:1px solid var(--rt-gray-100);font-size:13px}.rt-admin-tasks>a>span{flex:1}.rt-admin-tasks small{display:block;color:var(--rt-muted);font-size:12px;margin-top:4px}.rt-admin-tasks b{font-size:12px;color:var(--rt-primary)}
-body[data-surface=admin] .tablewrap{border:0;border-radius:0}body[data-surface=admin] table{min-width:720px}body[data-surface=admin] th{font-size:12px;color:var(--rt-ink);background:var(--rt-subtle);font-weight:600;white-space:nowrap}body[data-surface=admin] td{font-size:12px;vertical-align:middle}body[data-surface=admin] :is(td,th){padding:15px 20px;border-color:var(--rt-gray-100)}body[data-surface=admin] tbody tr:hover{background:var(--rt-subtle)}body[data-surface=admin] td strong{font-weight:550}
+/* Shared operations list table, including the reports view within support. */
+body[data-surface=admin] #app .rt-admin-list {
+  --rt-table-header: #fafafa;
+  --rt-table-divider: #f0f0f0;
+  --rt-table-title-divider: #e5e7eb;
+  --rt-table-ink: #141414;
+  min-width: 0;
+  padding: 0;
+  border: 1px solid var(--rt-table-divider);
+  border-radius: 0;
+  background: var(--rt-surface);
+  color: var(--rt-table-ink);
+}
+.rt-admin-list .rt-admin-panel-head {
+  display: flex;
+  align-items: center;
+  min-height: 50px;
+  box-sizing: border-box;
+  padding: var(--rt-space-3) 20px;
+  border-bottom: 1px solid var(--rt-table-title-divider);
+}
+body[data-surface=admin] #app .rt-admin-list .rt-admin-panel-head h2 {
+  margin: 0;
+  color: inherit;
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 24px;
+}
+.rt-admin-list .tablewrap {
+  overflow-x: auto;
+  border: 0;
+  border-radius: 0;
+}
+.rt-admin-list table { width: 100%; min-width: 720px; border-collapse: collapse; }
+body[data-surface=admin] .rt-admin-list :is(th,td) {
+  box-sizing: border-box;
+  padding: var(--rt-space-2) var(--rt-space-4);
+  border: 0;
+  border-bottom: 1px solid var(--rt-table-divider);
+  color: var(--rt-table-ink);
+  font-size: 14px;
+  line-height: 22px;
+  text-align: left;
+  vertical-align: middle;
+}
+.rt-admin-list thead th {
+  position: relative;
+  height: 54px;
+  background: var(--rt-table-header);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.rt-admin-list th + th::before {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 50%;
+  width: 1px;
+  height: 22px;
+  transform: translateY(-50%);
+  background: var(--rt-table-divider);
+  content: "";
+}
+.rt-admin-list tbody tr { background: var(--rt-surface); }
+.rt-admin-list tbody tr:hover { background: var(--rt-table-header); }
+.rt-admin-list tbody td { height: 57px; font-weight: 400; overflow-wrap: anywhere; }
+.rt-admin-list td strong { font-weight: inherit; }
+body[data-surface=admin] .rt-admin-list tbody tr:last-child td { border-bottom: 0; }
+
 body[data-surface=admin] #app .btn{min-height:34px;padding:6px 15px;font-size:12px;border-radius:5px}body[data-surface=admin] #app .btn.secondary{background:var(--rt-surface);border-color:var(--rt-border);color:var(--rt-ink)}body[data-surface=admin] #app .textbtn{display:inline-flex;align-items:center;gap:5px;font-size:12px;min-height:34px;padding:6px;color:var(--rt-primary)}
 body[data-surface=admin] #app .rt-admin-filter{display:flex;align-items:end;gap:14px;margin-bottom:24px;padding:20px;flex-wrap:wrap}.rt-admin-filter label{min-width:160px;font-size:12px;font-weight:400}.rt-admin-filter label:first-of-type{width:280px}
 body[data-surface=admin] :is(input:not([type=checkbox]):not([type=radio]),select,textarea){font-size:13px;min-height:36px;padding:7px 12px;border:1px solid var(--rt-border);border-radius:5px;background-color:var(--rt-surface)}body[data-surface=admin] input[type=search]{padding-left:42px!important}body[data-surface=admin] select{padding-right:40px}
-.rt-admin-row-actions{display:flex;gap:10px;white-space:nowrap}.rt-admin-table-foot{padding:14px 20px;border-top:1px solid var(--rt-border);font-size:11px;color:var(--rt-muted)}body[data-surface=admin] td.rt-admin-empty{text-align:center;padding:54px;color:var(--rt-muted)}
+/* Keep the action near the column label while retaining a generous hit area. */
+body[data-surface=admin] .rt-admin-list .rt-admin-manage { width: 8%; min-width: 64px; }
+body[data-surface=admin] .rt-admin-list td.rt-admin-manage { padding-block: var(--rt-space-1); }
+body[data-surface=admin] .rt-admin-detail-link {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-inline-start: calc(0px - var(--rt-space-2));
+  vertical-align: middle;
+  color: var(--rt-ink);
+  border-radius: var(--rt-radius-control);
+}
+body[data-surface=admin] .rt-admin-detail-link:is(:hover,:focus-visible) {
+  background: var(--rt-selected);
+  color: var(--rt-primary);
+}
+body[data-surface=admin] .rt-admin-detail-link:focus-visible { outline: 2px solid var(--rt-primary); }
+.rt-admin-row-actions{display:flex;gap:10px;white-space:nowrap}.rt-admin-table-foot{padding:14px 20px;border-top:1px solid var(--rt-border);font-size:11px;color:var(--rt-muted)}body[data-surface=admin] .rt-admin-list td.rt-admin-empty{text-align:center;padding:54px;color:var(--rt-muted)}
 body[data-surface=admin] .badge{font-size:11px;padding:3px 7px;border-radius:4px;background:var(--rt-blue-50);color:var(--rt-blue-600)}body[data-surface=admin] .badge.warm{background:var(--rt-red-50);color:var(--rt-red-800)}
 .rt-admin-footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--rt-gray-100);color:var(--rt-muted);font-size:11px}body[data-surface=admin] .notice{font-size:12px;border-radius:5px;background:var(--rt-subtle);border-left-color:var(--rt-border)}
-body[data-surface=admin] form[id^=operations-booking-form]{display:grid;grid-template-columns:1fr 1fr;gap:16px}body[data-surface=admin] form[id^=operations-booking-form]>:is(h2,p,.btn){grid-column:1/-1}body[data-surface=admin] #verify-form{max-width:none}body[data-surface=admin] .stack{margin-bottom:24px}
+body[data-surface=admin] #verify-form{max-width:none}body[data-surface=admin] .stack{margin-bottom:24px}
 @media(min-width:1600px){.rt-admin-content{padding:26px 40px}}
 @media(max-width:1000px){body[data-surface=admin] .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.rt-admin-content{padding:22px}}
-@media(max-width:760px){body[data-surface=admin] .adminlayout{grid-template-columns:1fr}.rt-admin-sidebar{height:auto;position:static;border-right:0;border-bottom:1px solid var(--rt-border)}.rt-admin-account{padding-bottom:12px}.rt-admin-group,.rt-admin-sidebar-foot{display:none}body[data-surface=admin] .sidenav{flex-direction:row;overflow:auto}body[data-surface=admin] .sidenav a{flex-shrink:0}.rt-admin-content{padding:20px 16px}.rt-admin-breadcrumb{margin-bottom:16px}body[data-surface=admin] .metric{padding:16px}body[data-surface=admin] form[id^=operations-booking-form]{grid-template-columns:1fr}.rt-admin-filter label:first-of-type{width:100%}}
+@media(max-width:760px){body[data-surface=admin] .adminlayout{grid-template-columns:1fr}.rt-admin-sidebar{height:auto;position:static;border-right:0;border-bottom:1px solid var(--rt-border)}.rt-admin-account{padding-bottom:12px}.rt-admin-group,.rt-admin-sidebar-foot{display:none}body[data-surface=admin] .sidenav{flex-direction:row;overflow:auto}body[data-surface=admin] .sidenav a{flex-shrink:0}.rt-admin-content{padding:20px 16px}.rt-admin-breadcrumb{margin-bottom:16px}body[data-surface=admin] .metric{padding:16px}.rt-admin-filter label:first-of-type{width:100%}}
 /* Admin controls opt out of the mobile glass theme. */
 body[data-surface=admin] #app .rt-admin-filter{justify-content:flex-start!important;align-items:flex-end!important}
 body[data-surface=admin] #app .rt-admin-filter>*{flex:0 0 auto;margin:0}
@@ -791,3 +881,224 @@ body[data-surface=admin] #dialog.rt-admin-dialog .buttons{justify-content:flex-e
 body[data-surface=admin] #dialog.rt-admin-dialog .buttons>.btn{flex:0 0 auto;min-width:80px;min-height:38px;padding:8px 18px;font-size:13px;font-weight:500;border:1px solid transparent!important;border-radius:var(--rt-radius-control)!important;background:var(--rt-primary)!important;color:var(--rt-surface)!important;box-shadow:none!important;backdrop-filter:none!important}
 body[data-surface=admin] #dialog.rt-admin-dialog .buttons>.btn.secondary{background:var(--rt-surface)!important;color:var(--rt-ink)!important;border-color:var(--rt-border)!important}
 body[data-surface=admin] #dialog.rt-admin-dialog .error:empty{display:none}
+
+/* Decorative raster artwork for shared empty states. */
+:is(#app,#dialog,.ds-preview) .rt-empty-card-illustration{display:block;width:180px;height:180px;max-width:100%;object-fit:contain;flex-shrink:0;margin:var(--rt-space-4) auto var(--rt-space-5)}
+
+/* Split-action cards: primary navigation and an independent management menu. */
+:is(#app,.ds-preview) .rt-card-with-menu{display:flex;align-items:center;cursor:default}
+:is(#app,.ds-preview) .rt-card-primary-action{display:flex;align-items:center;gap:var(--rt-card-gap);flex:1;min-width:0;padding:0;border:0;background:transparent;box-shadow:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+:is(#app,.ds-preview) .rt-card-with-menu>.iconbtn{flex:none;width:44px;min-height:44px}
+:is(#app,.ds-preview) .rt-card-primary-action:focus-visible{outline:2px solid var(--rt-primary);outline-offset:4px;border-radius:var(--rt-radius-control)}
+
+/* Shared anchored management menu: same action rows as saved places. */
+:is(#app,.ds-preview) .rt-context-menu{position:relative;flex:none;margin:0;padding:0;border:0;background:transparent;text-align:left}
+.rt-context-menu>summary{display:flex;align-items:center;justify-content:center;list-style:none;width:44px;height:44px;border-radius:50%;cursor:pointer;color:var(--rt-primary);background:transparent}
+.rt-context-menu>summary::-webkit-details-marker{display:none}
+.rt-context-menu>summary:hover,.rt-context-menu[open]>summary{background:var(--rt-blue-100)}
+.rt-context-menu>summary:focus-visible{outline:2px solid var(--rt-primary);outline-offset:2px}
+.rt-context-menu-panel{position:absolute;right:0;top:calc(100% + var(--rt-space-2));z-index:20}
+:is(#app,.ds-preview) .rt-card-with-menu:has(.rt-context-menu[open]){position:relative;z-index:21}
+:is(#app,.ds-preview) .rt-illustrated-prompt{margin-top:var(--rt-space-6);gap:0}
+.rt-prompt-illustration{display:block;width:240px;max-width:100%;height:auto;object-fit:contain;margin:0 auto var(--rt-space-2)}
+
+:is(#app,#dialog,.ds-preview) .rt-empty-card-illustration--compact{width:120px;height:120px;margin:0 auto var(--rt-space-3)}
+
+/* Standalone invitation copy uses the same 24px action spacing as empty states. */
+:is(#app,.ds-preview) .mate-intro footer > p{margin-bottom:0}
+:is(#app,.ds-preview) .mate-intro footer > p + :is(.btn,.buttons){margin-top:var(--rt-space-5)}
+/* Compact selection sheets retain 16px between selection feedback and confirmation. */
+:is(#dialog,.ds-preview) .trip-calendar-footer > .hint{margin-bottom:var(--rt-space-4)}
+
+/* Unboxed illustrated invitation, with the primary action as the color focus. */
+:is(#app,.ds-preview) .rt-mate-prompt{border:0;border-radius:0;background:transparent;box-shadow:none;text-align:center}
+:is(#app,.ds-preview) .rt-mate-prompt>strong{display:block;color:var(--rt-ink);font-size:var(--rt-title-size);line-height:1.6;word-break:keep-all}
+:is(#app,.ds-preview) .rt-mate-prompt>p{color:var(--rt-muted)}
+:is(#app,.ds-preview) .rt-mate-prompt>.mate-intro-note{color:var(--rt-muted)}
+body[data-surface=admin] td.rt-ticket-preview{width:36%;max-width:0}
+.rt-ticket-preview>span{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.rt-ticket-section{display:grid;gap:var(--rt-space-4,16px);padding:20px}
+.rt-ticket-section p{margin:4px 0 0;overflow-wrap:anywhere}
+.rt-ticket-section .rt-ticket-body{white-space:pre-wrap}
+.rt-ticket-section select{max-width:300px}
+.rt-ticket-section textarea{min-height:100px}
+.rt-ticket-section>button{justify-self:end}
+
+body[data-surface=admin] #app form.rt-ticket-section{row-gap:0}
+#app form.rt-ticket-section>label{display:grid;gap:8px;margin:0}
+#app form.rt-ticket-section>label+label{margin-top:20px}
+#app form.rt-ticket-section :is(select,textarea){width:100%;margin:0}
+#app form.rt-ticket-section textarea{height:100px;resize:vertical}
+#app form.rt-ticket-section>.hint{margin:8px 0 0}
+#app form.rt-ticket-section>button{margin:20px 0 0}
+
+#app .rt-support-page{width:100%;max-width:600px;margin-inline:auto;padding:20px;box-sizing:border-box}
+#app .rt-support-page h1{font-size:24px;margin:0 0 24px;color:var(--rt-ink)}
+#app #support-form{display:grid;gap:20px}
+#app #support-form label:not(.check):not([hidden]){display:grid;gap:8px;margin:0;font-size:14px;font-weight:600;color:var(--rt-ink)}
+#app #support-form :is(select,textarea,input:not([type=checkbox])){width:100%;box-sizing:border-box;margin:0;font-weight:400}
+#app #support-form textarea{min-height:128px;resize:vertical}
+#app #support-form [hidden]{display:none}
+#app #support-no-show{min-width:0;margin:0;padding:16px;display:grid;gap:12px;border:1px solid var(--rt-border);border-radius:var(--rt-radius-field)}
+#app #support-no-show legend{font-weight:600}
+#app #support-no-show button{justify-self:start}
+#app #support-form [role=status]:empty{display:none}
+#app .rt-support-page :is(.support-files,.support-faq){border-top:1px solid var(--rt-border);padding-block:12px}
+#app .rt-support-page summary{cursor:pointer;font-weight:600;padding-block:4px}
+#app #support-form .support-files[open]>label{margin-top:12px}
+#app #support-form .hint{margin:0;font-size:12px;color:var(--rt-muted)}
+#app #support-form .support-submit{display:grid;gap:8px}
+#app #support-form .support-submit button{width:100%}
+#app .rt-support-page .support-faq{margin-top:28px}
+#app .rt-support-page .support-faq details{margin-block:12px}
+
+:is(#app,#dialog,.ds-preview) .btn.rt-danger-outline{border:1px solid var(--rt-danger);color:var(--rt-danger);background:var(--rt-surface)}
+body[data-surface=admin] #dialog.rt-admin-dialog .buttons>.btn.danger{background:var(--rt-danger)!important}
+
+body[data-surface=admin] .rt-admin-detail-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+body[data-surface=admin] #dialog.rt-admin-dialog .sectionhead h2{border:0;padding:0;margin:0}
+body[data-surface=admin] #dialog.rt-admin-dialog form:has(input[name=transition]) label{display:block;margin-block:12px}
+body[data-surface=admin] #dialog.rt-admin-dialog form:has(input[name=transition]) label .hint{display:contents}
+
+body[data-surface=admin] #app .rt-status-badge[data-status=open]{background:var(--rt-status-warning-bg)!important;color:var(--rt-status-warning-ink)!important}
+body[data-surface=admin] #app .rt-status-badge[data-status=resolved]{background:var(--rt-status-success-bg)!important;color:var(--rt-status-success-ink)!important}
+body[data-surface=admin] #app .rt-report-choices{display:flex;flex-wrap:wrap;gap:var(--rt-space-3);border:0;margin:0;padding:0;min-width:0}
+body[data-surface=admin] #app .rt-report-choices legend{padding:0;margin-bottom:var(--rt-space-3);font-weight:600}
+body[data-surface=admin] #app .rt-report-choices label{display:flex;align-items:center;gap:var(--rt-space-2);padding:var(--rt-space-3) var(--rt-space-4);margin:0;border:1px solid var(--rt-border);border-radius:var(--rt-radius-control);flex:1 1 180px;cursor:pointer}
+body[data-surface=admin] #app .rt-report-choices label:has(:checked){border-color:var(--rt-primary);color:var(--rt-primary)}
+body[data-surface=admin] #app .rt-report-choices input{width:16px;height:16px;min-height:0;margin:0;appearance:auto;accent-color:var(--rt-primary)}
+body[data-surface=admin] #app .rt-report-choices+.buttons{margin-top:var(--rt-space-4)}
+/* Operations detail pages share one reading width and stack actions below the record. */
+body[data-surface=admin] .rt-admin-detail {
+  container-type: inline-size;
+  display: grid;
+  gap: var(--rt-space-4);
+  align-content: start;
+  overflow-wrap: anywhere;
+}
+body[data-surface=admin] #app .rt-admin-detail > * { min-width: 0; margin: 0; }
+body[data-surface=admin] #app .rt-admin-detail .card.pad { padding: clamp(16px, 3vw, 24px); }
+body[data-surface=admin] #app .rt-admin-detail-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--rt-space-3); }
+body[data-surface=admin] #app .rt-admin-detail-toolbar h1,
+body[data-surface=admin] #app .rt-admin-detail h2,
+body[data-surface=admin] #app .rt-admin-detail h3 { margin: 0; line-height: 1.45; }
+body[data-surface=admin] #app .rt-admin-detail h2 { font-size: 18px; }
+body[data-surface=admin] #app .rt-admin-detail h3 { font-size: 15px; }
+body[data-surface=admin] #app .rt-admin-detail .buttons { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--rt-space-2); margin: 0; }
+body[data-surface=admin] #app .rt-admin-detail .btn { white-space: normal; max-width: 100%; min-height: 40px!important; line-height: 1.45; font-size: 14px; }
+body[data-surface=admin] #app .rt-admin-detail .btn.danger { background: var(--rt-danger)!important; }
+body[data-surface=admin] .rt-admin-detail .rt-admin-info-heading { flex-wrap: wrap; margin-bottom: var(--rt-space-4); padding: 0; border: 0; }
+body[data-surface=admin] .rt-admin-detail .rt-admin-info-identity { padding: 0 0 var(--rt-space-4); }
+body[data-surface=admin] .rt-admin-detail .rt-admin-info-row :is(dt,dd) { min-width: 0; padding: 12px 14px; font-size: 14px; line-height: 1.6; }
+body[data-surface=admin] .rt-admin-detail :is(.rt-admin-panel p,.notice,.rt-admin-history small) { white-space: pre-line; overflow-wrap: anywhere; }
+body[data-surface=admin] .rt-admin-detail .rt-admin-narrative { display: grid; gap: var(--rt-space-3); margin-top: var(--rt-space-5); }
+body[data-surface=admin] .rt-admin-detail .rt-admin-narrative > p { margin: 0; white-space: pre-wrap; font-size: 15px; line-height: 1.7; }
+body[data-surface=admin] .rt-admin-attachments { display: flex; flex-wrap: wrap; gap: var(--rt-space-2); }
+body[data-surface=admin] #app .rt-admin-disclosure { display: block; padding: 0; }
+body[data-surface=admin] .rt-admin-disclosure > summary {
+  display: flex; align-items: center; flex-wrap: wrap; gap: var(--rt-space-2);
+  padding: 16px 20px; list-style: none; cursor: pointer;
+}
+body[data-surface=admin] .rt-admin-disclosure > summary::-webkit-details-marker { display: none; }
+body[data-surface=admin] .rt-admin-disclosure > summary strong { flex: 1 1 auto; font-size: 16px; line-height: 1.5; }
+body[data-surface=admin] .rt-admin-action-state { font-size: 13px; color: var(--rt-muted); }
+body[data-surface=admin] .rt-admin-disclosure > summary svg { flex: none; }
+body[data-surface=admin] .rt-admin-disclosure[open] > summary svg { transform: rotate(180deg); }
+body[data-surface=admin] .rt-admin-disclosure > summary:focus-visible { outline: 2px solid var(--rt-primary); outline-offset: -3px; }
+body[data-surface=admin] .rt-admin-disclosure[open] > summary { border-bottom: 1px solid var(--rt-border); }
+body[data-surface=admin] #app .rt-admin-detail .rt-admin-action-form {
+  display: grid; grid-template-columns: minmax(0,1fr); gap: var(--rt-space-4);
+  width: 100%; min-width: 0; max-width: none; padding: 0; margin: var(--rt-space-4) 0 0; box-sizing: border-box;
+}
+body[data-surface=admin] #app .rt-admin-disclosure > .rt-admin-action-form { padding: 20px; margin: 0; }
+body[data-surface=admin] #app .rt-admin-detail .rt-admin-action-form label:not(.check),
+body[data-surface=admin] #app .rt-admin-review-form label:has(textarea) { display: grid; min-width: 0; gap: 8px; margin: 0; font-size: 14px; }
+body[data-surface=admin] #app .rt-admin-action-form :is(select,textarea,input:not([type=hidden]):not([type=checkbox])),
+body[data-surface=admin] #app .rt-admin-review-form textarea {
+  box-sizing: border-box; width: 100%; max-width: 100%; min-width: 0; margin: 0; font-size: 14px; line-height: 1.55;
+}
+body[data-surface=admin] #app .rt-admin-action-form :is(select,input:not([type=hidden]):not([type=checkbox])) { min-height: 42px!important; }
+body[data-surface=admin] #app .rt-admin-detail textarea { min-height: 92px!important; resize: vertical; }
+body[data-surface=admin] #app .rt-admin-action-form .check { display: flex; align-items: flex-start; gap: 9px; margin: 0; font-weight: 400; line-height: 1.55; }
+body[data-surface=admin] #app .rt-admin-action-form .check input { width: 17px; height: 17px; min-height: 0; flex: none; margin: 2px 0 0; }
+body[data-surface=admin] #app .rt-admin-action-form > p { margin: 0; }
+body[data-surface=admin] #app .rt-admin-action-form > .btn { width: auto; justify-self: end; }
+body[data-surface=admin] .rt-admin-amount { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; background: var(--rt-subtle); padding: 12px 16px; }
+body[data-surface=admin] .rt-admin-amount strong { font-variant-numeric: tabular-nums; }
+body[data-surface=admin] .rt-admin-history { list-style: none; padding: 0; margin: var(--rt-space-3) 0 0; }
+body[data-surface=admin] .rt-admin-history li { padding: var(--rt-space-3) 0; }
+body[data-surface=admin] .rt-admin-history li + li { border-top: 1px solid var(--rt-border); }
+body[data-surface=admin] .rt-admin-history li > div { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+body[data-surface=admin] .rt-admin-history li p { margin: 6px 0 0; line-height: 1.65; }
+body[data-surface=admin] .rt-admin-history :is(time,small) { display: block; color: var(--rt-muted); font-size: 13px; }
+body[data-surface=admin] .rt-admin-review-form .buttons { margin-top: var(--rt-space-4)!important; }
+@container (max-width: 600px) {
+  body[data-surface=admin] .rt-admin-detail .rt-admin-info-grid { grid-template-columns: minmax(0,1fr); }
+  body[data-surface=admin] .rt-admin-detail .rt-admin-info-row { grid-template-columns: minmax(82px,30%) minmax(0,1fr); border-right: 0!important; }
+}
+@container (max-width: 400px) {
+  body[data-surface=admin] #app .rt-admin-detail-toolbar .buttons { justify-content: flex-start; }
+  body[data-surface=admin] #app .rt-admin-action-form > .btn { width: 100%; }
+  body[data-surface=admin] .rt-admin-detail .rt-admin-info-row :is(dt,dd) { padding: 10px; }
+}
+
+:is(#app,.ds-preview) .signup-provider--apple{--provider-mark:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22white%22%20d%3D%22M17.05%2012.54c.03%203.22%202.82%204.29%202.85%204.3-.02.08-.45%201.53-1.48%203.03-.89%201.3-1.81%202.6-3.27%202.63-1.43.03-1.89-.85-3.53-.85-1.63%200-2.14.82-3.5.88-1.41.05-2.48-1.41-3.38-2.71-1.84-2.66-3.25-7.51-1.36-10.79.94-1.63%202.62-2.66%204.44-2.69%201.39-.03%202.7.94%203.54.94.83%200%202.4-1.16%204.05-.99.69.03%202.65.28%203.91%202.12-.1.06-2.33%201.36-2.27%204.13ZM14.36%204.53c.75-.91%201.26-2.18%201.12-3.44-1.08.04-2.39.72-3.17%201.63-.7.81-1.32%202.11-1.15%203.35%201.2.09%202.43-.61%203.2-1.54Z%22%2F%3E%3C%2Fsvg%3E")}
+
+/* Illustrated recovery shares empty-state content and full-width page actions. */
+:is(#app,.ds-preview) .rt-state-page .rt-empty-card > h1{margin:0 0 var(--rt-space-2);font-size:var(--rt-title-size);line-height:1.5}
+:is(#app,.ds-preview) .rt-state-secondary{display:flex;justify-content:center;margin-top:var(--rt-space-2)}
+:is(#app,.ds-preview) .rt-state-secondary .btn.textbtn{width:auto;min-height:44px;background:transparent;color:var(--rt-muted);box-shadow:none;font-weight:500}
+
+:is(#app,#dialog,.ds-preview) .btn.textbtn:not(:disabled):not([aria-disabled=true]):is(:hover,:active,[data-preview-state=hover],[data-preview-state=pressed]){background:transparent;color:var(--rt-primary);box-shadow:none;filter:none;transform:none}
+
+/* Compact, unboxed empty content within a titled list section. */
+:is(#app,#dialog,.ds-preview) .rt-empty-card--inline{padding:var(--rt-space-2) 0;border:0;border-radius:0;background:transparent;box-shadow:none}
+:is(#app,#dialog,.ds-preview) .rt-empty-card--inline>.rt-empty-card-illustration{width:96px;height:96px;margin:0 auto var(--rt-space-2)}
+:is(#app,#dialog,.ds-preview) .rt-empty-card--inline>h3{margin:0 0 var(--rt-space-1)}
+:is(#app,#dialog,.ds-preview) .rt-empty-card--inline>p{margin:0}
+
+/* Google map fallback and adjacent photo attribution, shared by itinerary maps. */
+.rt-google-map-embed{display:block;width:100%;height:280px;border:0;background:var(--rt-gray-50)}
+.rt-map-photo-credits{position:absolute;top:8px;left:8px;right:48px;z-index:1;display:flex;flex-wrap:wrap;gap:2px 8px;width:fit-content;max-width:calc(100% - 56px);max-height:54px;overflow:auto;background:var(--rt-gray-0);color:var(--rt-gray-700);border-radius:var(--rt-radius-sm,8px);font-size:10px;line-height:1.5}
+.rt-map-photo-credits:empty{display:none}.rt-map-photo-credits span{padding:3px 6px}.rt-map-photo-credits a{color:inherit}
+
+/* Number pins: continuous teardrop silhouette, inset label and 44px hit area. */
+:is(#app,.ds-preview) .rt-map-number-pin{width:44px;height:44px;padding:0;border:0;border-radius:0;background:transparent;color:var(--rt-blue-600);box-shadow:none;isolation:isolate;cursor:pointer}
+:is(#app,.ds-preview) .rt-map-number-pin::before{content:"";position:absolute;top:3px;left:6px;width:32px;height:32px;box-sizing:border-box;border:2px solid var(--rt-surface);border-radius:50% 50% 4px 50%;background:var(--rt-blue-600);transform:rotate(45deg);box-shadow:2px 2px 5px color-mix(in srgb,var(--rt-blue-800) 22%,transparent);z-index:-1}
+:is(#app,.ds-preview) .rt-map-number-pin::after{content:none}
+:is(#app,.ds-preview) .rt-map-number-pin b{position:absolute;top:8px;left:11px;display:grid;place-items:center;width:22px;height:22px;padding:0;border-radius:50%;background:var(--rt-surface);color:inherit;font-size:13px;line-height:1;font-weight:700;box-shadow:none;font-variant-numeric:tabular-nums}
+:is(#app,.ds-preview) .rt-map-number-pin.active{background:transparent;color:var(--rt-blue-800);outline:none;box-shadow:none;z-index:3}
+:is(#app,.ds-preview) .rt-map-number-pin.active::before{background:var(--rt-blue-800);box-shadow:2px 2px 7px color-mix(in srgb,var(--rt-blue-800) 32%,transparent)}
+:is(#app,.ds-preview) .rt-map-number-pin.active b{background:var(--rt-blue-800);color:var(--rt-surface)}
+:is(#app,.ds-preview) .rt-map-number-pin:focus-visible{outline:2px solid var(--rt-primary);outline-offset:2px;border-radius:var(--rt-radius-sm)}
+:is(#app,.ds-preview) .review-photo-pin.rt-map-number-pin{transform:translate(-50%,-100%)}
+:is(#app,.ds-preview) .google-photo-pin.rt-map-number-pin{transform:none}
+
+/* Inset standalone cards retain breathing room inside edge-to-edge pages. */
+:is(#app,.ds-preview) .rt-card-inset{width:calc(100% - 2 * var(--rt-space-5));max-width:440px;margin:var(--rt-space-5) auto;box-sizing:border-box}
+
+/* Membership gates share one page geometry, independent of the requested route. */
+#app #main.rt-guest-gate-page{display:flow-root;width:100%;max-width:none;margin:0;padding:0 0 calc(108px + env(safe-area-inset-bottom));box-sizing:border-box;min-height:0}
+#app .rt-guest-gate-page .guest-invite-actions{display:flex;flex-direction:column;align-items:center;gap:var(--rt-space-2)}
+#app .rt-guest-gate-page .guest-invite-actions .btn{flex:none;width:fit-content;max-width:100%;margin:0}
+
+/* Borderless cards retain their existing surface and spacing. */
+:is(#app,#dialog,.ds-preview) .rt-card-borderless{border:0}
+
+/* Compact illustrated notices use content height and a single text gap. */
+:is(#app,#dialog,.ds-preview) .rt-empty-card--compact{min-height:0;padding:var(--rt-space-4) var(--rt-card-padding);gap:var(--rt-space-2)}
+:is(#app,#dialog,.ds-preview) .rt-empty-card--compact>.rt-empty-card-illustration{margin:0 auto}
+:is(#app,#dialog,.ds-preview) .rt-empty-card--compact>p{margin:0}
+
+/* Shared floating action and its compact dialog menu. */
+:is(#app,#dialog,.ds-preview) .rt-floating-action{display:grid;place-items:center;position:fixed;right:max(20px,calc((100vw - var(--rt-app-width))/2 + 20px));bottom:calc(96px + env(safe-area-inset-bottom));z-index:30;width:60px;height:60px;padding:0;border:0;border-radius:50%;background:var(--rt-primary);color:var(--rt-surface);box-shadow:0 6px 20px color-mix(in srgb,var(--rt-primary) 24%,transparent);cursor:pointer}
+#dialog[data-kind="floating-menu"]{position:fixed;inset:auto max(20px,calc((100vw - var(--rt-app-width))/2 + 20px)) calc(96px + env(safe-area-inset-bottom)) auto;margin:0;padding:0;width:224px;max-width:calc(100vw - 32px);background:transparent;box-shadow:none;border-radius:0;overflow:visible}
+#dialog .rt-floating-menu-panel{box-sizing:border-box;width:100%;max-width:none;margin-bottom:var(--rt-space-3);padding:var(--rt-space-2);border:0;border-radius:var(--rt-radius-card);background:var(--rt-surface);box-shadow:0 12px 32px color-mix(in srgb,var(--rt-gray-900) 12%,transparent)}
+#dialog .rt-floating-action--close{position:static;margin-left:auto;background:var(--rt-surface);color:var(--rt-ink);box-shadow:0 6px 20px color-mix(in srgb,var(--rt-gray-900) 12%,transparent)}
+body[data-route=trips] #main:not(.trip-detail-page){padding-bottom:180px}
+body[data-route=trips] #main>.trip-list-section:first-of-type{margin-top:0}
+
+:is(#dialog,.ds-preview) .rt-floating-menu-panel .rt-floating-menu-item{min-height:48px;padding:var(--rt-space-2) var(--rt-space-3);gap:var(--rt-space-3);border-radius:var(--rt-radius-control);background:transparent;font-size:16px;font-weight:600;letter-spacing:-.3px}
+.rt-floating-menu-item .rt-icon{width:24px;height:24px;stroke-width:1.8}
+:is(#dialog,.ds-preview) .rt-floating-menu-panel .rt-floating-menu-item:is(:hover,:focus-visible){background:var(--rt-blue-50)}
+#dialog[data-kind="floating-menu"]::backdrop{background:color-mix(in srgb,var(--rt-gray-900) 36%,transparent);backdrop-filter:none}
