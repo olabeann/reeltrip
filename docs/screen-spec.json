@@ -870,7 +870,8 @@
         "fixture": {
           "flow": "waiting"
         },
-        "note": ""
+        "note": "",
+        "expect": "요청 보기"
       },
       {
         "id": "proposals",
@@ -880,7 +881,8 @@
         "fixture": {
           "flow": "proposals"
         },
-        "note": ""
+        "note": "",
+        "expect": "새 제안 2개"
       },
       {
         "id": "closed",
@@ -890,7 +892,8 @@
         "fixture": {
           "flow": "closed"
         },
-        "note": ""
+        "note": "",
+        "expect": "새 여행 요청하기"
       },
       {
         "id": "fee",
@@ -900,19 +903,21 @@
         "fixture": {
           "flow": "fee"
         },
-        "note": ""
+        "note": "",
+        "expect": "확정 대기 확인"
       },
       {
         "id": "read",
         "label": "도착한 제안 모두 읽음",
-        "condition": "도착한 제안 2개 · 읽음 데이터 적용 (현재 목록에는 읽음 여부를 별도 표시하지 않음)",
+        "condition": "도착한 제안 2개 · 모두 확인했어요 표시 · 새 제안 배지 없음",
         "transition": "일정·금액 비교 후 선택",
         "fixture": {
           "flow": "proposals",
           "viewedProposals": true
         },
-        "expect": "제안 도착",
-        "note": ""
+        "expect": "모두 확인했어요",
+        "note": "",
+        "absent": "새 제안 2개"
       },
       {
         "id": "discover",
@@ -920,21 +925,24 @@
         "condition": "자유 견적 탭 선택 · 진행 중 요청 없음",
         "transition": "지역·기간으로 견적 요청",
         "fixture": {
-          "guidesTab": "discover"
+          "guidesTab": "discover",
+          "flow": "none"
         },
         "expect": "자유 여행 함께하기",
-        "note": ""
+        "note": "",
+        "absent": "진행 중인 요청 보기"
       },
       {
         "id": "discover-existing",
         "label": "자유 견적 탭 · 기존 요청",
-        "condition": "자유 견적 탭 선택 · 요청 진행 중",
+        "condition": "제안받기 탭 · 진행 중인 요청 안내와 확인 버튼 표시",
         "transition": "진행 중 요청 확인",
         "fixture": {
           "flow": "waiting",
           "guidesTab": "discover"
         },
-        "note": ""
+        "note": "",
+        "expect": "진행 중인 요청 보기"
       },
       {
         "id": "guest",

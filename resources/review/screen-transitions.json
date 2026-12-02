@@ -42,7 +42,8 @@
             "도착한 제안"
           ],
           "discover-existing": [
-            "도착한 제안"
+            "도착한 제안",
+            "진행 중인 요청 보기"
           ],
           "guest": [
             "도착한 제안"
@@ -71,7 +72,8 @@
             "Received proposals"
           ],
           "discover-existing": [
-            "Received proposals"
+            "Received proposals",
+            "View active requests"
           ],
           "guest": [
             "Received proposals"
@@ -148,7 +150,8 @@
             "제안받기"
           ],
           "closed": [
-            "제안받기"
+            "제안받기",
+            "새 여행 요청하기"
           ],
           "fee": [
             "제안받기"
@@ -179,7 +182,8 @@
             "Get proposals"
           ],
           "closed": [
-            "Get proposals"
+            "Get proposals",
+            "Request a new trip"
           ],
           "fee": [
             "Get proposals"
@@ -467,7 +471,7 @@
         "closed": "upcoming",
         "fee": "upcoming",
         "read": "upcoming",
-        "discover": "upcoming",
+        "discover": "global-seoul",
         "discover-existing": "upcoming",
         "guest": "guest"
       },
@@ -845,36 +849,40 @@
       "labels": {
         "ko": {
           "waiting": [
-            "요청·예약 열기"
+            "요청 보기"
           ],
           "proposals": [
-            "요청·예약 열기"
+            "요청 내용",
+            "제안 2개 보기"
           ],
           "closed": [
-            "요청·예약 열기"
+            "마감한 요청 보기"
           ],
           "fee": [
-            "요청·예약 열기"
+            "확정 대기 확인"
           ],
           "read": [
-            "요청·예약 열기"
+            "요청 내용",
+            "제안 2개 보기"
           ]
         },
         "en": {
           "waiting": [
-            "Open request or booking"
+            "View request"
           ],
           "proposals": [
-            "Open request or booking"
+            "Request details",
+            "View 2 proposals"
           ],
           "closed": [
-            "Open request or booking"
+            "View closed request"
           ],
           "fee": [
-            "Open request or booking"
+            "Check confirmation status"
           ],
           "read": [
-            "Open request or booking"
+            "Request details",
+            "View 2 proposals"
           ]
         }
       },
@@ -902,7 +910,7 @@
         "fee": "none",
         "read": "none"
       },
-      "trigger": "요청·예약 열기",
+      "trigger": "요청 보기",
       "condition": "노출 상태: 제안 대기 중, 제안 도착, 요청 마감, 메이트 선택 완료, 도착한 제안 모두 읽음"
     },
     {
@@ -947,7 +955,7 @@
         }
       },
       "previewStates": {
-        "discover": "select-trip",
+        "discover": "global-seoul",
         "discover-existing": "select-trip"
       },
       "trigger": "내 여행에서 선택하기",
@@ -4703,8 +4711,7 @@
             "돌아가기"
           ],
           "failed": [
-            "이전 화면으로",
-            "다른 링크 입력"
+            "이전 화면으로"
           ],
           "guest": [
             "이전 화면으로",
@@ -4716,8 +4723,7 @@
             "Go back"
           ],
           "failed": [
-            "Go back",
-            "Try another link"
+            "Go back"
           ],
           "guest": [
             "Go back",
@@ -5035,6 +5041,40 @@
       },
       "trigger": "마이",
       "condition": "노출 상태: 분석 진행 중, 분석 실패, 비회원 · 가입 안내"
+    },
+    {
+      "kind": "모달",
+      "target": null,
+      "state": null,
+      "effect": "현재 페이지에서 영상 링크 입력 → 예시 장소 선택 → 보관함 저장. 실제 영상 분석 미연결.",
+      "source": "action:board-video",
+      "common": false,
+      "sourceStates": [
+        "failed"
+      ],
+      "labels": {
+        "ko": {
+          "failed": [
+            "다른 링크 입력"
+          ]
+        },
+        "en": {
+          "failed": [
+            "Try another link"
+          ]
+        }
+      },
+      "disabledStates": [],
+      "destinations": {
+        "ko": {
+          "failed": ""
+        },
+        "en": {
+          "failed": ""
+        }
+      },
+      "trigger": "다른 링크 입력",
+      "condition": "노출 상태: 분석 실패"
     },
     {
       "kind": "이동",
@@ -15411,14 +15451,14 @@
         "en": {
           "none": [
             "Go back",
-            "View proposal"
+            "Review proposals"
           ],
           "proposals": [
             "Go back"
           ],
           "expired": [
             "Go back",
-            "View proposal"
+            "Review proposals"
           ],
           "fee": [
             "Go back"
@@ -29579,18 +29619,18 @@
       "labels": {
         "ko": {
           "open": [
-            "VOC-MW9NNV · 상세 보기"
+            "VOC-EU5PQI · 상세 보기"
           ],
           "resolved": [
-            "VOC-DWJNFI · 상세 보기"
+            "VOC-Z6PCM8 · 상세 보기"
           ]
         },
         "en": {
           "open": [
-            "VOC-2PT7YW · View details"
+            "VOC-AGRHCP · View details"
           ],
           "resolved": [
-            "VOC-ATFY6H · View details"
+            "VOC-XUD6IY · View details"
           ]
         }
       },
@@ -29609,7 +29649,7 @@
         "open": "detail-open",
         "resolved": "detail-open"
       },
-      "trigger": "VOC-MW9NNV · 상세 보기",
+      "trigger": "VOC-EU5PQI · 상세 보기",
       "condition": "노출 상태: 접수된 문의 · 목록, 처리 완료된 문의 · 목록"
     },
     {
@@ -32596,36 +32636,36 @@
       "labels": {
         "ko": {
           "fee": [
-            "RS-UOPDQ2 · 상세 보기"
+            "RS-OQOF4B · 상세 보기"
           ],
           "failed": [
-            "RS-LEUPKH · 상세 보기"
+            "RS-325EFC · 상세 보기"
           ],
           "confirmed": [
-            "RS-8ECOYT · 상세 보기"
+            "RS-R2B2IL · 상세 보기"
           ],
           "cancelled": [
-            "RS-J7HKPT · 상세 보기"
+            "RS-ELED6R · 상세 보기"
           ],
           "completed": [
-            "RS-3J9DZQ · 상세 보기"
+            "RS-A9IGVB · 상세 보기"
           ]
         },
         "en": {
           "fee": [
-            "RS-9PGNUJ · View details"
+            "RS-2WAROT · View details"
           ],
           "failed": [
-            "RS-3WMUAC · View details"
+            "RS-CKL3R8 · View details"
           ],
           "confirmed": [
-            "RS-DN4YLW · View details"
+            "RS-HKLAGM · View details"
           ],
           "cancelled": [
-            "RS-WXJZPS · View details"
+            "RS-8HPYYM · View details"
           ],
           "completed": [
-            "RS-A8QBLO · View details"
+            "RS-FCTT67 · View details"
           ]
         }
       },
@@ -32653,7 +32693,7 @@
         "cancelled": "cancelled",
         "completed": "completed"
       },
-      "trigger": "RS-UOPDQ2 · 상세 보기",
+      "trigger": "RS-OQOF4B · 상세 보기",
       "condition": "노출 상태: 수수료 결제 대기, 수수료 결제 실패, 예약 확정, 취소 완료, 여행 완료"
     },
     {

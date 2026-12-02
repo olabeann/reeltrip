@@ -150,7 +150,7 @@
   fitPreview();
   if(live){$('#ia-preview-status').textContent='앱 이동·조작에 맞춰 동기화 중 · 예시 상태를 누르면 해당 예시로 초기화됩니다.';return;}
   const url=new URL(`preview${screen.role==='admin'?'-admin':''}${language.value==='en'?'-en':''}.html`,location.href);
-  url.search=new URLSearchParams({lang:language.value,screen:selected,state:selectedState,previewRun:String(++previewRun)}).toString();url.hash=variant.fixture?.hash||selected;
+  url.search=new URLSearchParams({lang:language.value,screen:selected,state:selectedState,previewRun:Date.now()+'-'+String(++previewRun)}).toString();url.hash=variant.fixture?.hash||selected;
   expectedPreview=url.href;frame.style.visibility='hidden';frame.classList.toggle('is-admin',screen.role==='admin');frame.src=expectedPreview;
   $('#ia-preview-status').textContent='선택한 상태를 불러오는 중…';
   if(new URL(location.href).protocol==='file:'){

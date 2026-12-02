@@ -86,6 +86,10 @@ body[data-surface=admin] #toast{bottom:24px}
 :is(#app,#dialog,.ds-preview) :is(.card,.place,.stop-card,.overview-day,.route-stop,.recommendation-card,.my-trip-card,.request-inbox-card,.meeting-card,.journey-summary,.mate-request-summary) p{font-size:var(--rt-body-size);line-height:1.7;color:var(--rt-muted);overflow-wrap:anywhere}
 :is(#app,#dialog,.ds-preview) .my-trip-summary strong{font-size:var(--rt-title-size);line-height:1.5;color:var(--rt-ink)}
 :is(#app,#dialog,.ds-preview) :is(.my-trip-summary small,.request-inbox-meta,.recommendation-attribution){font-size:var(--rt-caption-size);line-height:1.5;color:var(--rt-muted)}
+/* Keep saved-place copy compact regardless of the adjacent photo height. */
+:is(#app,#dialog,.ds-preview) .place>.place-thumb{grid-row:auto}
+:is(#app,#dialog,.ds-preview) .place>.place-main{display:flex;flex-direction:column;align-items:flex-start;gap:var(--rt-space-1)}
+:is(#app,#dialog,.ds-preview) .place>.place-main>:is(h3,p,.badge){margin:0}
 /* Photo cards keep edge-to-edge media and put padding on the content only. */
 :is(#app,#dialog,.ds-preview) .recommendation-card{padding:0;overflow:hidden}
 :is(#app,#dialog,.ds-preview) .recommendation-body{padding:var(--rt-card-padding);gap:var(--rt-space-2)}
@@ -580,6 +584,27 @@ html[lang=en] .rt-campaign-message h1{font-size:22px}
 
 /* Booking cards separate the status chip from the trip heading. */
 :is(#app,.ds-preview) .rt-booking-card > h2{margin-top:var(--rt-space-3)}
+/* Shared quiet request list, underline tabs and text actions. */
+body:has(#app .rt-request-inbox){background:var(--rt-gray-50);box-shadow:none}
+:is(#app,.ds-preview) .rt-request-inbox{--rt-ink:var(--rt-gray-900);--rt-muted:var(--rt-gray-500)}
+:is(#app,.ds-preview) .rt-tabs-line{background:var(--rt-surface);border-radius:0;padding:0;gap:0;margin:0 0 var(--rt-space-4);box-shadow:none;border-bottom:1px solid var(--rt-border)}
+:is(#app,.ds-preview) .rt-tabs-line button{border-radius:0;border-bottom:2px solid transparent;background:none;box-shadow:none;color:var(--rt-muted);min-height:52px;text-shadow:none}
+:is(#app,.ds-preview) .rt-tabs-line button[aria-pressed=true]{background:none;box-shadow:none;color:var(--rt-ink);border-bottom-color:var(--rt-ink)}
+:is(#app,.ds-preview) .rt-tabs-line .trip-request-count{background:none;color:inherit;padding:0;min-width:0;font-size:12px}
+:is(#app,.ds-preview) .rt-request-inbox .proposal-inbox{padding:0;display:grid;gap:var(--rt-space-4)}
+:is(#app,.ds-preview) .rt-matching-card{display:flex;flex-direction:column;gap:var(--rt-space-4);padding:var(--rt-space-5);background:var(--rt-surface);border:0;border-radius:20px;box-shadow:none;backdrop-filter:none}
+:is(#app,.ds-preview) .rt-matching-status-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--rt-space-2);font-size:var(--rt-caption-size);color:var(--rt-muted)}
+:is(#app,.ds-preview) .rt-matching-read.is-new{color:var(--rt-blue-600)}
+:is(#app,.ds-preview) .rt-matching-identity h2{margin:0;font-size:18px;line-height:1.5;color:var(--rt-ink);letter-spacing:-.3px;overflow-wrap:anywhere}
+:is(#app,.ds-preview) .rt-matching-identity p{margin:var(--rt-space-1) 0 0;font-size:var(--rt-caption-size);color:var(--rt-muted)}
+:is(#app,.ds-preview) .rt-matching-card>:is(.rt-matching-stops,.rt-matching-description){margin:0;font-size:var(--rt-body-size);line-height:1.6;color:var(--rt-muted);overflow-wrap:anywhere}
+:is(#app,.ds-preview) .rt-matching-stops{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+:is(#app,.ds-preview) .rt-matching-actions{display:flex;gap:var(--rt-space-3);align-items:center;justify-content:flex-end;flex-wrap:wrap;padding-top:var(--rt-space-2);border-top:1px solid var(--rt-border)}
+:is(#app,.ds-preview) .rt-matching-actions>.rt-inline-action:first-child:not(:last-child){margin-right:auto}
+:is(#app,#dialog,.ds-preview) .btn.rt-inline-action{display:inline-flex;align-items:center;justify-content:center;gap:var(--rt-space-1);width:auto;max-width:100%;flex:0 1 auto;min-height:44px;margin:0;padding:var(--rt-space-2) 0;border:0;border-radius:0;background:none;color:var(--rt-muted);box-shadow:none;text-shadow:none;font-size:var(--rt-caption-size);font-weight:500}
+:is(#app,#dialog,.ds-preview) .btn.rt-inline-action:hover{color:var(--rt-ink);background:none;transform:none}
+:is(#app,#dialog,.ds-preview) .btn.rt-inline-action:focus-visible{outline:2px solid var(--rt-blue-600);outline-offset:3px}
+body:has(.rt-request-inbox) #app .mobiletabs{background:var(--rt-surface);box-shadow:none;border-top:1px solid var(--rt-border)}
 
 /* Shared compact navigation card: one destination, no nested action buttons. */
 :is(#app,.ds-preview) .rt-card-link{display:flex;align-items:center;gap:var(--rt-space-3);padding:var(--rt-space-4);text-decoration:none;color:inherit}

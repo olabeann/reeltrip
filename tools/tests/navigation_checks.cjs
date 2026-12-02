@@ -8,7 +8,7 @@ function setup(lang,mode='customer',admin=false){
  vm.createContext(ctx);
  for(const file of ['assets/nickname-bases.js','assets/signup-copy.js','assets/access.js',`assets/catalog${lang==='en'?'.en':''}.js`])vm.runInContext(fs.readFileSync(root+file,'utf8'),ctx);
  const code=fs.readFileSync(root+`assets/app${lang==='en'?'.en':''}.js`,'utf8').split('window.ReelBookingTools.init(')[0];
- vm.runInContext(code+'globalThis.nav={adminSupport,admin,adminBookings,current,travelLeg,discoveryNext,discoveryPlaces,guideDiscovery,booking,results,board,planner,request,quote,checkout,messages,chat,layout,account,settingsPage,normalizeNickname,nicknameProblem,home,trips,guideDesk,state,libraryIds,proposals,makeQuote,quoteValid,requestBooking,confirmMateFee,guides,setGuidesTab(value){guidesTab=value},notificationItems,notificationBell,notifications,markNotificationsRead};})();',ctx);return ctx;
+ vm.runInContext(code+'globalThis.nav={matchingSummary,matchingPicker,adminSupport,admin,adminBookings,current,travelLeg,discoveryNext,discoveryPlaces,guideDiscovery,booking,results,board,planner,request,quote,checkout,messages,chat,layout,account,settingsPage,normalizeNickname,nicknameProblem,home,trips,guideDesk,state,libraryIds,proposals,makeQuote,quoteValid,requestBooking,confirmMateFee,guides,setGuidesTab(value){guidesTab=value},notificationItems,notificationBell,notifications,markNotificationsRead};})();',ctx);return ctx;
 }
 for(const lang of ['ko','en']){
  const c=setup(lang);
@@ -169,7 +169,7 @@ for(const lang of ['ko','en']){
  assert.equal(c.nav.home(),entry,'Home stays the same regardless of saved trips, requests or bookings');
  const trips=c.nav.trips();assert(trips.includes('data-action="trip-actions"'),'Trip actions open the menu for creating trips and saved places');assert(trips.includes('data-action="open-trip"'));assert(!trips.includes('class="day-tabs"'));assert(!trips.includes('href="#request"'));assert(!trips.includes('href="#planner"'));
  c.location.hash='#trips?view=detail';const detail=c.nav.trips();assert(detail.includes('class="day-tabs rt-filter-chips"'));assert(!detail.includes('href="#planner"'));assert(!detail.includes('data-action="trip-day-settings"'));assert(detail.includes(`<time datetime="${c.nav.state.date}">${c.nav.state.date.slice(5).replace('-','.')}</time>`));assert(detail.includes('href="#booking"'));assert(c.nav.layout(detail).includes('class="app-back" href="#trips"'));
- c.location.hash='#board';assert(c.nav.layout('').includes('href="#trips" class="active"'));c.location.hash='#chat';assert(c.nav.layout('').includes('href="#messages" class="active"'));c.nav.setGuidesTab('requests');assert(c.nav.guides().includes('data-action="open-matching"'));assert(c.nav.guides().includes('rt-booking-card'));assert(!c.nav.guides().includes('href="#planner"'));c.nav.setGuidesTab('discover');
+ c.location.hash='#board';assert(c.nav.layout('').includes('href="#trips" class="active"'));c.location.hash='#chat';assert(c.nav.layout('').includes('href="#messages" class="active"'));c.nav.setGuidesTab('requests');assert(c.nav.guides().includes('data-action="open-matching"'));assert(c.nav.guides().includes('rt-matching-card'));assert(!c.nav.guides().includes('href="#planner"'));c.nav.setGuidesTab('discover');
  c.nav.state.conversations=[];c.nav.state.request.id='RQ-NAV';c.nav.state.booking.id='BK-NAV';c.nav.state.messages=[{text:'<hello>',sender:'guide'}];assert(c.nav.messages().includes('href="#chat?thread='));assert(c.nav.messages().includes('&lt;hello&gt;'));assert(c.nav.chat().includes('&lt;hello&gt;'));c.nav.state.messages=[];c.nav.state.request=null;c.nav.state.booking=null;assert(!c.nav.messages().includes('href="#chat?sample=1"'),'Real conversation history must not be mixed with samples');c.nav.state.conversations=[];assert(!c.nav.messages().includes('href="#chat?sample=1"'));assert(c.nav.messages().includes('href="#guides"'));assert.equal(c.nav.state.booking,null);c.location.hash='#chat?sample=1';assert(!c.nav.chat().includes('bubble mine'));c.location.hash='#home';
 
  for(const route of ['home','trips','guides','messages','account']){
@@ -201,3 +201,20 @@ for(const lang of ['ko','en']){
 
 }
 console.log('PASS: KO/EN main tabs without top bars; home logo; shared My preferences; guide mode escape path; detail back links; separate admin sidebar and retired place-review redirect.');
+
+for(const lang of ['ko','en']){
+ const c=setup(lang),n=c.nav;
+ n.state.matchingContexts=[];n.state.booking=null;n.state.viewedProposals=[];
+ n.state.request={id:'test-request',status:'requested',tripTitle:'Test trip',date:futureDate,party:2};n.state.proposals=[];
+ assert(n.guides().includes('data-matching-state="waiting"'));
+ n.state.request.status='quoted';n.state.proposals=[{id:'p1',requestId:'test-request',version:1,expires:Date.now()+86400000}];
+ assert(n.guides().includes('data-matching-state="proposals"'));assert(n.guides().includes('rt-matching-actions'));assert(n.guides().includes('data-id="test-request"'));assert(!n.guides().includes('rt-proposal-preview'));
+ assert.equal(n.matchingSummary({request:n.state.request,proposals:n.state.proposals}).unread,1);
+ n.state.viewedProposals=['p1:1'];assert(n.guides().includes(lang==='ko'?'모두 확인했어요':'All viewed'));
+ n.state.proposals[0].version=2;assert.equal(n.matchingSummary({request:n.state.request,proposals:n.state.proposals}).unread,1);
+ n.state.request.status='withdrawn';assert(n.guides().includes('data-matching-state="closed"'));
+ n.state.booking={status:'awaiting_mate_fee',guide:'Mate'};assert(n.guides().includes('data-matching-state="selected"'));assert(n.guides().includes('data-route="booking"'));
+ assert(n.guideDiscovery().includes(lang==='ko'?'진행 중인 요청 보기':'View active requests'));
+ n.state.booking=null;n.state.request=null;n.state.proposals=[];assert(!n.guideDiscovery().includes(lang==='ko'?'진행 중인 요청 보기':'View active requests'));
+}
+console.log('PASS: inbox states, proposal versions/read counts, booking destination and active request discovery in KO/EN.');

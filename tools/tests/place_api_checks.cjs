@@ -3,8 +3,8 @@ const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('nod
  let searches=0,details=0;
  class Place {
   constructor({id}){this.id=id;this.displayName='Actual cafe';this.formattedAddress='Busan';this.location={lat:()=>35.1,lng:()=>129.1};this.photos=[{getURI:()=> 'https://example.com/photo',authorAttributions:[{displayName:'Photographer',uri:'https://example.com/author'}]}];}
-  async fetchFields(){details++;}
-  static async searchByText(args){assert.equal(args.maxResultCount,10);searches++;return {places:[new Place({id:'real-id'})]};}
+  async fetchFields(args){assert(args.fields.includes('primaryTypeDisplayName'));this.primaryTypeDisplayName='카페';details++;}
+  static async searchByText(args){assert.equal(args.maxResultCount,10);assert(args.fields.includes('primaryTypeDisplayName'));searches++;return {places:[new Place({id:'real-id'})]};}
  }
  const window={REEL_MAPS_CONFIG:{apiKey:''},ReelGoogleMap:{load:async()=>{}},google:{maps:{importLibrary:async()=>({Place})}}};
  const ctx=vm.createContext({window,URL,URLSearchParams,AbortSignal,location:{search:'',href:'https://reeltrip.test/app/',origin:'https://reeltrip.test'},fetch:async()=>{throw Error('Unexpected request');}});
@@ -19,9 +19,11 @@ const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('nod
  assert.equal(window.REEL_MAPS_CONFIG.mode,'auto');
  const rows=await api.search('Busan');assert.equal(rows[0].placeId,'real-id');assert.equal(details,0);
  const record=await api.details(rows[0]);assert.equal(record.lat,35.1);assert.equal(record.photoAuthors[0].name,'Photographer');assert.equal(details,1);
+ assert.equal(rows[0].type,'','Missing provider category stays empty');assert.equal(rows[0].area,'','No manually maintained neighborhood');assert.equal(record.type,'카페');
  assert.equal(api.safeURL('javascript:alert(1)'),'');
  const saved=JSON.stringify({places:[record],request:{stops:[record]}},api.replacer);assert(!saved.includes('example.com'));assert(!saved.includes('Actual cafe'));assert(!saved.includes('35.1'));
  const state=JSON.parse(saved);api.restore(state);assert.equal(state.places[0].name,'Google Maps');await api.hydrate(state);assert.equal(state.request.stops[0].name,'Actual cafe');assert.equal(details,2);
+ const oldCategory={source:'google',placeId:'legacy-id',type:'Google Maps',area:'수동 지역'};api.restore(oldCategory);assert.equal(oldCategory.type,'');assert.equal(oldCategory.area,'');
  const legacy={places:[{...record,id:'forest'}],days:[{ids:['forest']}]};await api.hydrate(legacy);assert.equal(legacy.places[0].id,'forest');assert.equal(legacy.places[0].placeId,'real-id');
  const {searchTourism,createServer}=await import('../../src/server/places-server.mjs');
  await assert.rejects(searchTourism('Busan',{key:''}),e=>e.status===503);

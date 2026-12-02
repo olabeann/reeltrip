@@ -55,6 +55,8 @@ def build_design_system():
     token_rows.append(f'<tr><td><code>{name}</code></td><td>{swatch}<code>{escape(value.strip())}</code></td><td><code>{escape(scope)}</code></td></tr>')
    if stack:
     stack.pop()
+ # rt-matching-card groups one request with neutral status, trip facts and text actions; rt-tabs-line and rt-inline-action are the shared quiet variants.
+ # Saved-place cards group their copy with --rt-space-1 (4px), independently of photo height.
  # Action spacing contract: empty states and standalone invitations use --rt-space-5 (24px).
  # Compact region/date selection sheets use --rt-space-4 (16px).
  # Cover direct buttons and action groups without stacking paragraph bottom margins.
