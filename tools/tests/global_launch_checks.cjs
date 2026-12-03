@@ -19,10 +19,16 @@ for(const lang of ['ko','en']){
   a.saveMate({status:'approved',fields:{name:'Local mate',regions:[{city:index,district:'all'}],languages:['en','fr']}});
   const result=a.submitTravelRequest({destinationId:destination,date,time:'10:00',dayCount:2,party:2,language:'en',guideAck:true,ack:true},{free:true});
   assert.equal(result.route,'requested');assert.equal(a.state.request.currency,currency);assert.equal(a.state.request.timeZone,a.destinations[destination].timeZone);
+  const unit=['KRW','JPY'].includes(currency)?1:.01;
+  for(const invalid of [0,unit,4*unit,-unit,NaN])assert(!a.makeQuote(invalid,'A complete local walking itinerary.'),'Reject zero-fee proposals');
+  const boundary=setup(lang).api;boundary.quiet();boundary.saveMate({status:'approved',fields:{regions:[{city:index,district:'all'}],languages:['en']}});
+  assert.equal(boundary.submitTravelRequest({destinationId:destination,date,time:'10:00',dayCount:1,party:2,language:'en',guideAck:true,ack:true},{free:true}).route,'requested');
+  assert(boundary.makeQuote(5*unit,'A complete local walking itinerary.'),'Allow minimum nonzero fee');
+  assert.equal(boundary.matchingFee(boundary.state.quote),unit);
   assert(a.makeQuote(amount,'Day one: local walking tour. Day two: markets.'));assert.equal(a.state.quote.currency,currency);
   assert(a.requestBooking('Traveler','traveler@example.com'));const b=a.state.booking;
-  assert.equal(b.currency,currency);assert.equal(b.feeAmount,a.matchingFee(b));assert(a.quote().includes(currency));assert(a.booking().includes(b.timeZone));if(lang==='en'){for(const html of [a.request(),a.quote(),a.booking(),a.guideFee()]){assert(!/[가-힣]/.test(html),'English global journey must not contain untranslated Korean');}}
-  c.window.ReelAccess.mode=()=> 'guide';assert(a.confirmMateFee('success'));assert.equal(b.status,'confirmed');assert(a.guideFee().includes(currency));
+  assert.equal(b.currency,currency);assert.equal(b.feeAmount,a.matchingFee(b));assert(a.quote().includes(lang==='ko'&&currency==='KRW'?'240,000원':currency));assert(a.booking().includes(b.timeZone));if(lang==='en'){for(const html of [a.request(),a.quote(),a.booking(),a.guideFee()]){assert(!/[가-힣]/.test(html),'English global journey must not contain untranslated Korean');}}
+  c.window.ReelAccess.mode=()=> 'guide';const expectedFee=b.feeAmount;b.feeAmount=0;assert(!a.confirmMateFee('success'),'Reject legacy zero-fee confirmation');b.feeAmount=expectedFee;assert(a.confirmMateFee('success'));assert.equal(b.status,'confirmed');assert(a.guideFee().includes(currency));
   c.window.ReelAccess.mode=()=> 'customer';assert(a.cancelBooking('customer','Plans changed'));assert.equal(b.refundAmount,b.feeAmount);assert(a.booking().includes(currency));
   const reloaded=setup(lang==='ko'?'en':'ko',c.storage).api;assert.equal(reloaded.state.booking.id,b.id);assert.equal(reloaded.state.booking.currency,currency);assert.equal(reloaded.state.booking.refundAmount,b.refundAmount);assert(reloaded.money(b.amount,b).includes(currency));
   assert(c.storage.has('reeltrip-demo-ko-map-v2-option-2'));assert(!c.storage.has('reeltrip-demo-en-map-v2-option-2'));

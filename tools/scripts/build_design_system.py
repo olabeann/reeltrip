@@ -55,8 +55,13 @@ def build_design_system():
     token_rows.append(f'<tr><td><code>{name}</code></td><td>{swatch}<code>{escape(value.strip())}</code></td><td><code>{escape(scope)}</code></td></tr>')
    if stack:
     stack.pop()
+ # rt-journey-detail / rt-traveler-notes / rt-cost-breakdown: flat detail sections, neutral facts, compact total and included/excluded costs shared across proposal and booking.
  # rt-matching-card groups one request with neutral status, trip facts and text actions; rt-tabs-line and rt-inline-action are the shared quiet variants.
+ # rt-request-card / rt-request-facts: two-column facts for start time, party size, language and traveler nationalities; missing nationalities display an em dash.
+ # rt-refund-card: standalone refund heading/status, prominent fee amount, state-specific copy and full-width inquiry action; never nest inside amount cards.
  # Saved-place cards group their copy with --rt-space-1 (4px), independently of photo height.
+ # rt-edit-dialog: fixed heading/actions with a scrolling form body; rt-selection-chip and rt-choice-picker--chips expose removable selections.
+ # rt-choice-picker: selection summary becomes one search field when open; inline close, Escape and outside click collapse the bounded multi-select list.
  # Action spacing contract: empty states and standalone invitations use --rt-space-5 (24px).
  # Compact region/date selection sheets use --rt-space-4 (16px).
  # Cover direct buttons and action groups without stacking paragraph bottom margins.
@@ -72,6 +77,10 @@ def build_design_system():
  html = html.replace('DESIGN_STYLE_VERSION', hashlib.sha256(styles.encode()).hexdigest()[:12])
  html = html.replace('SCREEN_OPTIONS', ''.join(options))
  html = html.replace('TOKEN_ROWS', ''.join(token_rows))
+ # Responsive contract: journey facts use one row per fact; tabs preserve whole words.
+ # Admin fact labels reserve readable width on compact screens.
+ # Operations navigation scrolls inside its surface; filter fields shrink on narrow viewports.
+ components = sorted(set(components) | {'rt-tab-label', 'rt-journey-detail', 'trip-mode-tabs', 'rt-segmented-tabs'})
  # Operations web: subtle gray sidebar and white content surface with shared tokens.
  # Register the compact panel, filter and navigation variants.
  # rt-admin-filter shares a 44px control height and 80px action width via tokens.
@@ -79,7 +88,7 @@ def build_design_system():
  # rt-stop-row: text-only itinerary card, with one vertically centered 44px menu action.
  # Text-button hover/pressed states stay transparent and shadowless; only text color changes.
  # rt-state-page / rt-state-secondary: shared empty illustration, full-width page action, quiet secondary link.
- components = sorted(set(components) | {'rt-floating-menu-item', 'rt-floating-action', 'rt-floating-action--close', 'rt-floating-menu-panel', 'rt-empty-card--compact', 'rt-card-borderless', 'rt-guest-gate-page', 'rt-card-inset', 'rt-google-map-embed', 'rt-map-photo-credits', 'rt-state-page', 'rt-state-secondary', 'signup-provider--kakao', 'signup-provider--google', 'signup-provider--apple', 'rt-mate-prompt', 'rt-stop-row', 'rt-map-number-pin', 'rt-context-menu', 'rt-context-menu-panel', 'rt-illustrated-prompt', 'rt-prompt-illustration', 'rt-card-with-menu', 'rt-card-primary-action', 'rt-empty-card-illustration', 'rt-empty-card--inline', 'rt-admin-panel', 'rt-admin-filter', 'rt-admin-sidebar', 'rt-admin-content', 'rt-admin-detail', 'rt-admin-info', 'rt-admin-review-form', 'rt-status-badge', 'rt-admin-dialog', 'rt-admin-row-actions'})
+ components = sorted(set(components) | {'rt-proposal-card', 'rt-proposal-total', 'rt-floating-menu-item', 'rt-floating-action', 'rt-floating-action--close', 'rt-floating-menu-panel', 'rt-empty-card--compact', 'rt-card-borderless', 'rt-guest-gate-page', 'rt-card-inset', 'rt-google-map-embed', 'rt-map-photo-credits', 'rt-state-page', 'rt-state-secondary', 'signup-provider--kakao', 'signup-provider--google', 'signup-provider--apple', 'rt-mate-prompt', 'rt-stop-row', 'rt-map-number-pin', 'rt-context-menu', 'rt-context-menu-panel', 'rt-illustrated-prompt', 'rt-prompt-illustration', 'rt-card-with-menu', 'rt-card-primary-action', 'rt-empty-card-illustration', 'rt-empty-card--inline', 'rt-admin-panel', 'rt-admin-filter', 'rt-admin-sidebar', 'rt-admin-content', 'rt-admin-detail', 'rt-admin-info', 'rt-admin-review-form', 'rt-status-badge', 'rt-admin-dialog', 'rt-admin-row-actions'})
  # Text-button hover/pressed states stay transparent and shadowless; only text color changes.
  # rt-state-page / rt-state-secondary: shared empty illustration, full-width page action, quiet secondary link.
  components = sorted(set(components) | {'rt-state-page', 'rt-state-secondary', 'rt-admin-panel', 'rt-admin-filter', 'rt-admin-sidebar', 'rt-admin-content', 'rt-admin-detail', 'rt-admin-info', 'rt-admin-review-form', 'rt-status-badge', 'rt-admin-dialog', 'rt-admin-row-actions', 'rt-danger-outline', 'rt-admin-detail-toolbar', 'rt-report-choices', 'rt-admin-disclosure', 'rt-admin-action-form', 'rt-admin-history', 'rt-admin-narrative', 'rt-admin-attachments', 'rt-admin-amount', 'rt-admin-manage', 'rt-admin-detail-link', 'rt-admin-list'})

@@ -7,6 +7,8 @@ for(const lang of ['ko','en']){
   recordBookingNotice(kind){notices.push(kind)},bookingReference:()=> 'ABC234',bookingReferenceLabel:()=> 'RS-ABC234',money:n=>'₩'+n,esc:String,
   action:()=>'<button type="button">Back</button>',modal:html=>{dialog=html},bookingOperationLabel:op=>op};
  vm.createContext(c);
+ vm.runInContext(source.slice(source.indexOf('const currencyDigits='),source.indexOf('const matchingFee=')),c);
+ c.destinationOf=()=>({currency:'KRW'});
  for(const [start,end] of [['hasPaidFee','bookingCaseControls'],['localFeeRefundResult','confirmOperationsBooking']]){
   vm.runInContext(source.slice(source.indexOf('function '+start+'('),source.indexOf('function '+end+'(')),c);
  }

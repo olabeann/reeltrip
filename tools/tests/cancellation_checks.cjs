@@ -17,13 +17,15 @@ for(const lang of ['ko','en'])for(const mode of ['customer','guide']){
  const submit=()=>{const form=new c.HTMLFormElement();Object.assign(form,{id:mode==='guide'?'mate-cancel-form':'cancel-form',values:{terms:'on',reason:'Changed plans'}});c.handlers.submit({target:form,preventDefault(){}});};
  for(const status of ['confirmed','awaiting_mate_fee']){
   a.state.request={id:'cancel-request',status:'booked'};
-  a.state.booking={id:'cancel-booking',requestId:'cancel-request',guideId:'mina',guide:'Mina',customer:'Traveler',date:'2099-01-01',endDate:'2099-01-01',status,feeStatus:status==='confirmed'?'paid':'pending',feeAmount:21000,policyVersion:'CASH-MATCH-10-V1'};
+  a.state.booking={id:'cancel-booking',requestId:'cancel-request',guideId:'mina',guide:'Mina',customer:'Traveler',date:'2099-01-01',endDate:'2099-01-01',status,feeStatus:status==='confirmed'?'paid':'pending',amount:210000,feeAmount:21000,policyVersion:'CASH-MATCH-10-V1'};
   const room=a.ensureConversation(a.state.booking);room.mutualConsent=true;room.messages=[{sender:'guide',text:'Hello'}];
   if(status==='confirmed')assert(a.conversationOpen(room));
   submit();assert.equal(a.state.booking.status,'cancelled');assert.equal(a.state.request.status,status==='confirmed'?'cancelled':'withdrawn');
   assert.equal(a.state.booking.feeStatus,status==='confirmed'?'paid':'void');
   if(status==='confirmed')assert.equal(a.state.booking.refundStatus,mode==='guide'?'not_eligible':'completed');
   assert(!a.conversationOpen(room),'Cancellation closes chat immediately');
+  assert(a.booking().includes(lang==='ko'?'취소된 예약의 금액 기록':'price recorded for a cancelled booking'));
+  assert(!a.booking().includes(lang==='ko'?'<p>여행 당일 메이트에게 현금으로 지급</p>':'<p>Pay the mate in cash on the travel day</p>'));
   const snapshot=JSON.stringify(a.state.booking);submit();assert.equal(JSON.stringify(a.state.booking),snapshot);
   assert.equal(setup(lang,c.storage).api.state.booking.status,'cancelled');
  }

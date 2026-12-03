@@ -8,10 +8,24 @@ function setup(lang,mode='customer',admin=false){
  vm.createContext(ctx);
  for(const file of ['assets/nickname-bases.js','assets/signup-copy.js','assets/access.js',`assets/catalog${lang==='en'?'.en':''}.js`])vm.runInContext(fs.readFileSync(root+file,'utf8'),ctx);
  const code=fs.readFileSync(root+`assets/app${lang==='en'?'.en':''}.js`,'utf8').split('window.ReelBookingTools.init(')[0];
- vm.runInContext(code+'globalThis.nav={matchingSummary,matchingPicker,adminSupport,admin,adminBookings,current,travelLeg,discoveryNext,discoveryPlaces,guideDiscovery,booking,results,board,planner,request,quote,checkout,messages,chat,layout,account,settingsPage,normalizeNickname,nicknameProblem,home,trips,guideDesk,state,libraryIds,proposals,makeQuote,quoteValid,requestBooking,confirmMateFee,guides,setGuidesTab(value){guidesTab=value},notificationItems,notificationBell,notifications,markNotificationsRead};})();',ctx);return ctx;
+ vm.runInContext(code+'globalThis.nav={guideFee,guideActivity,mateRequestSummary,requested,profileChoiceField,selectedProfileValues,defaultRequestLanguage,matchingSummary,matchingPicker,adminSupport,admin,adminBookings,current,travelLeg,discoveryNext,discoveryPlaces,guideDiscovery,booking,results,board,planner,request,quote,checkout,messages,chat,layout,account,settingsPage,normalizeNickname,nicknameProblem,home,trips,guideDesk,state,libraryIds,proposals,makeQuote,quoteValid,requestBooking,confirmMateFee,guides,setGuidesTab(value){guidesTab=value},notificationItems,notificationBell,notifications,markNotificationsRead};})();',ctx);return ctx;
 }
 for(const lang of ['ko','en']){
  const c=setup(lang);
+ const prefs=setup(lang);
+ assert.equal(prefs.nav.defaultRequestLanguage(),'en','Legacy profiles keep the existing fallback');
+ prefs.nav.state.profile={nickname:'Traveler',nationalities:['KR','US'],preferredLanguages:['ja','es']};
+ const nationalityField=prefs.nav.profileChoiceField('nationalities');
+ assert(nationalityField.includes('value="KR" checked')&&nationalityField.includes('value="US" checked'));
+ assert.equal(prefs.nav.defaultRequestLanguage(),'ja');
+ const languageField=prefs.nav.profileChoiceField('preferredLanguages');
+ assert(languageField.includes('日本語')&&languageField.includes('value="es" checked'));
+ assert.equal(JSON.stringify(prefs.nav.selectedProfileValues({querySelectorAll:()=>[{value:'KR'},{value:'US'},{value:'KR'},{value:'invalid'}]},'nationalities')),'["KR","US"]');
+ prefs.location.hash='#request?mode=free';
+ assert(prefs.nav.request().includes('value="ja" selected'),'Saved communication language preselects the trip request');
+ prefs.nav.state.profile.preferredLanguages=[];
+ assert.equal(prefs.nav.defaultRequestLanguage(),'en','Clearing preferences restores the fallback');
+
  for(const [oldRoute,target] of Object.entries({review:'booking',upcoming:'booking','guide-calendar':'guide-activity','guide-earnings':'guide-fee'})){
   c.location.hash='#'+oldRoute;assert.equal(c.nav.current(),target);
  }
@@ -83,14 +97,34 @@ for(const lang of ['ko','en']){
  c.nav.state.request={id:'RQ-1',status:'requested',guide:'Mina',date:futureDate,createdAt:1794900000000};
  assert.equal(c.nav.notificationItems().length,0,'Publishing a request does not send the author a notice');
  c.nav.state.request.date=new Date(Date.now()+7*86400000).toISOString().slice(0,10);
- Object.assign(c.nav.state.request,{time:'12:00',party:2,stops:[]});
- assert(c.nav.makeQuote(120000,'Trip itinerary',undefined,undefined,'mina'));
+ Object.assign(c.nav.state.request,{time:'12:00',party:2,stops:[],tripTitle:'Identity trip',language:'ja',nationalities:['KR','US'],notes:'Request <safe>\nSecond line'});
+ assert(c.nav.makeQuote(120000,'Trip itinerary',undefined,undefined,'mina','Message <safe>'));
+ assert.equal(c.nav.state.quote.notes,c.nav.state.request.notes,'Request notes survive proposal creation');
+ const notes='Request &lt;safe&gt;<br>Second line';
+ for(const html of [c.nav.requested(),c.nav.quote(),c.nav.checkout(),c.nav.mateRequestSummary(c.nav.state.quote)])assert(html.includes(notes),'Request notes remain visible across request and proposal screens');
+ assert(c.nav.checkout().includes('Message &lt;safe&gt;'),'Checkout keeps the proposal message');
  assert(c.nav.notificationBell().includes('notification-dot'));
  assert(!/class="[^"]*\bnotification-read-all\b[^"]*"/.test(c.nav.notifications()));
  assert(!c.nav.notifications().includes('class="btn textbtn"'));
  const notice=c.nav.notificationItems()[0];assert.equal(notice.route,'requested?request=RQ-1');
  c.nav.markNotificationsRead([notice.id]);assert(!c.nav.notificationBell().includes('notification-dot'));
  assert(c.nav.requestBooking('Traveler','t@example.com'));
+ assert.equal(c.nav.state.booking.notes,c.nav.state.request.notes,'Request notes survive booking creation');
+ const expected=['Identity trip','Traveler',lang==='ko'?'대한민국':'South Korea',lang==='ko'?'미국':'United States','日本語',notes,'Message &lt;safe&gt;','12:00'];
+ function retainsDetails(html){for(const value of expected)assert(html.includes(value),'Booking detail retains '+value);}
+ retainsDetails(c.nav.booking());
+ c.window.ReelAccess.mode=()=> 'guide';
+ retainsDetails(c.nav.guideFee());
+ c.location.hash='#guide-activity?record='+c.nav.state.booking.id;
+ retainsDetails(c.nav.guideActivity());
+ c.location.hash='#guide-fee';
+ const history=JSON.parse(JSON.stringify(c.nav.state.booking));
+ c.nav.state.bookingHistory=[history];c.nav.state.booking=null;
+ c.location.hash='#guide-fee?record='+history.id;
+ retainsDetails(c.nav.guideFee());
+ c.nav.state.booking=history;c.nav.state.bookingHistory=[];
+ c.location.hash='#home';
+ c.window.ReelAccess.mode=()=> 'customer';
  assert(!c.nav.notificationItems().some(n=>n.kind==='confirmed'));
  c.window.ReelAccess.mode=()=> 'guide';assert(c.nav.confirmMateFee('success'));
  assert(c.nav.notificationItems().some(n=>n.kind==='confirmed'&&n.route==='guide-fee?record='+c.nav.state.booking.id));

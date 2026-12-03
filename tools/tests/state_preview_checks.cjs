@@ -46,7 +46,7 @@ for(const lang of ['ko','en'])for(const [route,variants] of Object.entries(regis
  }
  assert.equal(ctx.ReelStatePreview.state,variant.id);
  if(fixture.dialog){assert(dialog.open,description+' opens its actual dialog');assert(dialog.innerHTML.includes('<h2>'),description+' dialog title');}
- if(fixture.destination){const code={seoul:'KRW',tokyo:'JPY',bangkok:'THB',paris:'EUR'}[fixture.destination];if(['quote','booking','guide-fee','guide-quote'].includes(route))assert(app.innerHTML.includes(code),description+' destination currency');}
+ if(fixture.destination){const code={seoul:'KRW',tokyo:'JPY',bangkok:'THB',paris:'EUR'}[fixture.destination];if(['quote','booking','guide-fee','guide-quote'].includes(route))assert(app.innerHTML.includes(lang==='ko'&&code==='KRW'&&['quote','booking'].includes(route)?'240,000원':code),description+' destination currency');}
  assert.equal(ctx.ReelAccess.isAdmin,admin,description+' surface');
  if(admin&&app.innerHTML.includes('<tbody>')){
   assert.match(app.innerHTML,/<section class="card rt-admin-panel rt-admin-list"><div class="rt-admin-panel-head"><h2>[^<>]+<\/h2><\/div>/,description+' shared list title');
@@ -140,6 +140,16 @@ for(const lang of ['ko','en'])for(const [route,variants] of Object.entries(regis
    assert(!map.includes('google-seongsu-review.png'));assert(map.includes('www.google.com/maps/search/'));
    for(const p of places){const pos=api.reviewPosition(p);assert(pos.x>0&&pos.x<100&&pos.y>0&&pos.y<100);}
    api.state.focus=places[1].id;assert(api.mapPanel().includes(encodeURIComponent(places[1].name+' '+places[1].address)));
+  }
+ }
+ if(!admin&&!fixture.guest&&ctx.ReelAccess.mode()==='guide'&&!fixture.mateApplication){
+  assert.equal(JSON.parse(ctx.localStorage.getItem('reeltrip-mate-application-v1')).status,'approved',description+' mate navigation needs an approved application');
+  ctx.location.hash='#account';sessionHandlers.hashchange();
+  for(const action of ['mate-edit-profile','mate-edit-activity','mate-preview-profile']){
+   assert(app.innerHTML.includes('data-action="'+action+'"'),description+' My exposes '+action);
+   dialog.close();dialog.innerHTML='';
+   handlers.click({target:{closest:selector=>selector==='[data-action]'?{dataset:{action}}:null},preventDefault(){}});
+   assert(dialog.open&&dialog.innerHTML.includes('<h2>'),description+' '+action+' opens a dialog');
   }
  }
  assert.equal(realStorageTouches,0,'Preview must never access normal browser storage');

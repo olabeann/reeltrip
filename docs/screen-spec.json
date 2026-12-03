@@ -273,7 +273,7 @@
         "fixture": {
           "emptyLibrary": true
         },
-        "expect": "가고 싶은 곳을 저장해 두세요",
+        "expect": "장소를 저장하고 내 여행을 만들어보세요",
         "note": ""
       },
       {
@@ -2927,7 +2927,7 @@
           "flow": "cancelled",
           "unpaidCancellation": true
         },
-        "expect": "취소 완료",
+        "expect": "취소된 예약",
         "note": "",
         "absent": "id=\"mate-fee-form\""
       },
@@ -3016,7 +3016,7 @@
         },
         "condition": "메이트가 취소된 예약의 환불 진행을 확인합니다. 운영 메모는 공개하지 않습니다.",
         "transition": "예약에 연결된 문의로 추가 자료나 처리 상황을 문의합니다.",
-        "expect": "수수료 환불 진행"
+        "expect": "rt-refund-card"
       },
       {
         "id": "refund-needs_info",
@@ -3027,7 +3027,7 @@
         },
         "condition": "메이트가 취소된 예약의 환불 진행을 확인합니다. 운영 메모는 공개하지 않습니다.",
         "transition": "예약에 연결된 문의로 추가 자료나 처리 상황을 문의합니다.",
-        "expect": "수수료 환불 진행"
+        "expect": "rt-refund-card"
       },
       {
         "id": "refund-approved",
@@ -3038,7 +3038,7 @@
         },
         "condition": "메이트가 취소된 예약의 환불 진행을 확인합니다. 운영 메모는 공개하지 않습니다.",
         "transition": "예약에 연결된 문의로 추가 자료나 처리 상황을 문의합니다.",
-        "expect": "수수료 환불 진행"
+        "expect": "rt-refund-card"
       },
       {
         "id": "refund-processing",
@@ -3049,7 +3049,7 @@
         },
         "condition": "메이트가 취소된 예약의 환불 진행을 확인합니다. 운영 메모는 공개하지 않습니다.",
         "transition": "예약에 연결된 문의로 추가 자료나 처리 상황을 문의합니다.",
-        "expect": "수수료 환불 진행"
+        "expect": "rt-refund-card"
       },
       {
         "id": "refund-failed",
@@ -3060,7 +3060,7 @@
         },
         "condition": "메이트가 취소된 예약의 환불 진행을 확인합니다. 운영 메모는 공개하지 않습니다.",
         "transition": "예약에 연결된 문의로 추가 자료나 처리 상황을 문의합니다.",
-        "expect": "수수료 환불 진행"
+        "expect": "rt-refund-card"
       },
       {
         "id": "refund-completed",
@@ -3071,7 +3071,7 @@
         },
         "condition": "메이트가 취소된 예약의 환불 진행을 확인합니다. 운영 메모는 공개하지 않습니다.",
         "transition": "예약에 연결된 문의로 추가 자료나 처리 상황을 문의합니다.",
-        "expect": "수수료 환불 진행"
+        "expect": "rt-refund-card"
       },
       {
         "id": "refund-not_eligible",
@@ -3082,7 +3082,7 @@
         },
         "condition": "메이트가 취소된 예약의 환불 진행을 확인합니다. 운영 메모는 공개하지 않습니다.",
         "transition": "예약에 연결된 문의로 추가 자료나 처리 상황을 문의합니다.",
-        "expect": "수수료 환불 진행"
+        "expect": "rt-refund-card"
       },
       {
         "id": "payment-late",

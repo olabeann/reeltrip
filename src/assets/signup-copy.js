@@ -2,7 +2,7 @@
 window.ReelSignupCopy = {
   privacyPolicyLabel: ["개인정보처리방침", "Privacy Policy"],
   pushImmediate: ["푸시 수신 선택은 즉시 저장돼요.", "Push preferences are saved immediately."],
-  legalPrivacyDetails: ["서비스 이용 중 프로필, 여행·예약·채팅, 메이트 신청, 문의 및 동의 이력이 처리될 수 있습니다. 사진과 위치는 직접 제공하거나 허용한 경우에 사용합니다. 계정 삭제는 설정에서 요청할 수 있으며 거래 기록의 보존과 개인정보 삭제는 구분하여 안내합니다.", "Profile, trip, booking, chat, mate application, support and consent records may be processed while you use the service. Photos and location are used when provided or permitted by you. Request account deletion in Settings; retained transaction records and deleted personal data are explained separately."],
+  legalPrivacyDetails: ["서비스 이용 중 프로필, 여행·예약·채팅, 메이트 신청, 문의 및 동의 이력이 처리될 수 있습니다. 국적은 선택 정보이며, 여행자가 입력한 국적은 요청 공개에 동의하면 승인된 메이트와 예약 상대방에게 표시됩니다. 선호 소통 언어는 요청 언어 선택에 사용하며 메이트 신청 국적은 공개 프로필에 표시하지 않습니다. 사진과 위치는 직접 제공하거나 허용한 경우에 사용합니다. 계정 삭제는 설정에서 요청할 수 있으며 거래 기록의 보존과 개인정보 삭제는 구분하여 안내합니다.", "Profile, trip, booking, chat, mate application, support and consent records may be processed while you use the service. Nationality is optional. A traveler’s provided nationalities are shared with approved mates and the booking counterpart when the traveler agrees to publish a request. Preferred communication languages help select the trip language; nationalities in mate applications are not shown on public profiles. Photos and location are used when provided or permitted by you. Request account deletion in Settings; retained transaction records and deleted personal data are explained separately."],
   legalTitle: ["가입 전 확인해 주세요", "Before you join"],
   legalTerms: ["[필수] 서비스 이용약관 동의", "[Required] Agree to the Terms of Service"],
   legalPrivacy: ["[필수] 개인정보 수집·이용 동의", "[Required] Consent to personal data collection and use"],
@@ -514,16 +514,16 @@ Object.assign(window.ReelSignupCopy, {
     "Cash payment on site"
   ],
   "globalcashBody": [
-    "여행비는 첫날 만남 시 예약에 표시된 통화로 메이트에게 직접 지급해 주세요. 수수료는 메이트가 별도로 결제하며 여행자에게 추가 청구하지 않아요.",
-    "Pay your mate directly in the booking currency when you meet on the first day. The mate pays the matching fee separately; it is not an extra charge to the traveler."
+    "여행비는 예약에 표시된 통화로 현장에서 메이트에게 현금으로 직접 지급해 주세요. 지급 시점과 날짜별 지급 여부는 여행 전에 채팅으로 합의해 주세요. 수수료는 메이트가 별도로 결제하며 여행자에게 추가 청구하지 않아요.",
+    "Pay your mate directly in cash on site in the booking currency. Agree in chat before travel on when to pay and whether to pay by day. The mate pays the matching fee separately; it is not an extra charge to the traveler."
   ],
   "globalextras": [
     "별도 비용 안내",
     "Additional costs"
   ],
   "globalextrasBody": [
-    "기본 여행비는 메이트의 일정 준비와 동행 비용이에요. 식비·교통비·입장료·팁은 포함되지 않아요. 추가 지출과 메이트 경비 부담은 지출 전에 채팅으로 합의해 주세요.",
-    "The base price covers itinerary preparation and accompaniment. Meals, transport, admission and tips are excluded. Agree on extra spending and the mate’s expenses in chat before spending."
+    "기본 여행비는 메이트의 일정 준비와 동행 비용이에요. 식비·교통비·입장료·팁의 포함 여부와 부담 주체, 추가 지출과 메이트 경비는 지출 전에 채팅으로 합의해 주세요.",
+    "The base price covers itinerary preparation and accompaniment. Agree in chat before spending on whether meals, transport, admission and tips are included, who pays, and any extra spending or mate expenses."
   ],
   "globalnoConversion": [
     "여행비·수수료·환불은 표시된 거래 통화를 유지해요. 다른 통화의 금액으로 자동 환산하지 않아요.",

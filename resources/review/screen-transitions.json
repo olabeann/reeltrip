@@ -2020,42 +2020,42 @@
       "labels": {
         "ko": {
           "proposals": [
-            "일정·제안 보기"
+            "제안 자세히 보기"
           ],
           "fee": [
-            "일정·제안 보기"
+            "제안 자세히 보기"
           ],
           "global-seoul": [
-            "일정·제안 보기"
+            "제안 자세히 보기"
           ],
           "global-tokyo": [
-            "일정·제안 보기"
+            "제안 자세히 보기"
           ],
           "global-bangkok": [
-            "일정·제안 보기"
+            "제안 자세히 보기"
           ],
           "global-paris": [
-            "일정·제안 보기"
+            "제안 자세히 보기"
           ]
         },
         "en": {
           "proposals": [
-            "View plan & proposal"
+            "View proposal details"
           ],
           "fee": [
-            "View plan & proposal"
+            "View proposal details"
           ],
           "global-seoul": [
-            "View plan & proposal"
+            "View proposal details"
           ],
           "global-tokyo": [
-            "View plan & proposal"
+            "View proposal details"
           ],
           "global-bangkok": [
-            "View plan & proposal"
+            "View proposal details"
           ],
           "global-paris": [
-            "View plan & proposal"
+            "View proposal details"
           ]
         }
       },
@@ -2086,7 +2086,7 @@
         "global-bangkok": "proposals",
         "global-paris": "proposals"
       },
-      "trigger": "일정·제안 보기",
+      "trigger": "제안 자세히 보기",
       "condition": "노출 상태: 제안 도착, 메이트 선택 완료, 서울 · 복수 제안 비교, 도쿄 · 복수 제안 비교, 방콕 · 복수 제안 비교, 파리 · 복수 제안 비교"
     },
     {
@@ -5985,22 +5985,22 @@
         },
         "en": {
           "examples": [
-            "검색"
+            "Search"
           ],
           "saved": [
-            "검색"
+            "Search"
           ],
           "empty": [
-            "검색"
+            "Search"
           ],
           "searchEmpty": [
-            "검색"
+            "Search"
           ],
           "searchFailed": [
-            "검색"
+            "Search"
           ],
           "save-failed": [
-            "검색"
+            "Search"
           ]
         }
       },
@@ -14709,66 +14709,66 @@
       "labels": {
         "ko": {
           "itinerary": [
-            "영어한국어일본어태국어프랑스어"
+            "영어 · English한국어일본어 · 日本語중국어 · 中文중국어(번체) · 繁體中文스페인어 · español프랑스어 · français독일어 · Deutsch포르투갈어 · português이탈리아어 · italiano러시아어 · русский아랍어 · العربية힌디어 · हिन्दी벵골어 · বাংলা우르두어 · اردو인도네시아어 · Indonesia말레이어 · Melayu태국어 · ไทย베트남어 · Tiếng Việt필리핀어 · Filipino버마어 · မြန်မာ크메르어 · ខ្មែរ라오어 · ລາວ네팔어 · नेपाली싱할라어 · සිංහල타밀어 · தமிழ்텔루구어 · తెలుగు칸나다어 · ಕನ್ನಡ말라얄람어 · മലയാളം마라티어 · मराठी구자라트어 · ગુજરાતી펀자브어 · ਪੰਜਾਬੀ페르시아어 · فارسی히브리어 · עברית튀르키예어 · Türkçe우크라이나어 · українська폴란드어 · polski체코어 · čeština슬로바키아어 · slovenčina헝가리어 · magyar루마니아어 · română불가리아어 · български그리스어 · Ελληνικά네덜란드어 · Nederlands스웨덴어 · svenska덴마크어 · dansk노르웨이어 · norsk핀란드어 · suomi아이슬란드어 · íslenska에스토니아어 · eesti라트비아어 · latviešu리투아니아어 · lietuvių세르비아어 · српски크로아티아어 · hrvatski보스니아어 · bosanski슬로베니아어 · slovenščina알바니아어 · shqip마케도니아어 · македонски조지아어 · ქართული아르메니아어 · հայերեն아제르바이잔어 · azərbaycan카자흐어 · қазақ тілі우즈베크어 · o‘zbek키르기스어 · кыргызча몽골어 · монгол스와힐리어 · Kiswahili암하라어 · አማርኛ하우사어 · Hausa요루바어 · Èdè Yorùbá이그보어 · Igbo줄루어 · isiZulu코사어 · IsiXhosa아프리칸스어 · Afrikaans소말리아어 · Soomaali르완다어 · Ikinyarwanda말라가시어 · Malagasy파슈토어 · پښتو쿠르드어 · kurdî (kurmancî)카탈로니아어 · català바스크어 · euskara갈리시아어 · galego웨일스어 · Cymraeg아일랜드어 · Gaeilge몰타어 · Malti"
           ],
           "free": [
-            "영어한국어일본어태국어프랑스어"
+            "영어 · English한국어일본어 · 日本語중국어 · 中文중국어(번체) · 繁體中文스페인어 · español프랑스어 · français독일어 · Deutsch포르투갈어 · português이탈리아어 · italiano러시아어 · русский아랍어 · العربية힌디어 · हिन्दी벵골어 · বাংলা우르두어 · اردو인도네시아어 · Indonesia말레이어 · Melayu태국어 · ไทย베트남어 · Tiếng Việt필리핀어 · Filipino버마어 · မြန်မာ크메르어 · ខ្មែរ라오어 · ລາວ네팔어 · नेपाली싱할라어 · සිංහල타밀어 · தமிழ்텔루구어 · తెలుగు칸나다어 · ಕನ್ನಡ말라얄람어 · മലയാളം마라티어 · मराठी구자라트어 · ગુજરાતી펀자브어 · ਪੰਜਾਬੀ페르시아어 · فارسی히브리어 · עברית튀르키예어 · Türkçe우크라이나어 · українська폴란드어 · polski체코어 · čeština슬로바키아어 · slovenčina헝가리어 · magyar루마니아어 · română불가리아어 · български그리스어 · Ελληνικά네덜란드어 · Nederlands스웨덴어 · svenska덴마크어 · dansk노르웨이어 · norsk핀란드어 · suomi아이슬란드어 · íslenska에스토니아어 · eesti라트비아어 · latviešu리투아니아어 · lietuvių세르비아어 · српски크로아티아어 · hrvatski보스니아어 · bosanski슬로베니아어 · slovenščina알바니아어 · shqip마케도니아어 · македонски조지아어 · ქართული아르메니아어 · հայերեն아제르바이잔어 · azərbaycan카자흐어 · қазақ тілі우즈베크어 · o‘zbek키르기스어 · кыргызча몽골어 · монгол스와힐리어 · Kiswahili암하라어 · አማርኛ하우사어 · Hausa요루바어 · Èdè Yorùbá이그보어 · Igbo줄루어 · isiZulu코사어 · IsiXhosa아프리칸스어 · Afrikaans소말리아어 · Soomaali르완다어 · Ikinyarwanda말라가시어 · Malagasy파슈토어 · پښتو쿠르드어 · kurdî (kurmancî)카탈로니아어 · català바스크어 · euskara갈리시아어 · galego웨일스어 · Cymraeg아일랜드어 · Gaeilge몰타어 · Malti"
           ],
           "global-seoul": [
-            "영어한국어일본어태국어프랑스어"
+            "영어 · English한국어일본어 · 日本語중국어 · 中文중국어(번체) · 繁體中文스페인어 · español프랑스어 · français독일어 · Deutsch포르투갈어 · português이탈리아어 · italiano러시아어 · русский아랍어 · العربية힌디어 · हिन्दी벵골어 · বাংলা우르두어 · اردو인도네시아어 · Indonesia말레이어 · Melayu태국어 · ไทย베트남어 · Tiếng Việt필리핀어 · Filipino버마어 · မြန်မာ크메르어 · ខ្មែរ라오어 · ລາວ네팔어 · नेपाली싱할라어 · සිංහල타밀어 · தமிழ்텔루구어 · తెలుగు칸나다어 · ಕನ್ನಡ말라얄람어 · മലയാളം마라티어 · मराठी구자라트어 · ગુજરાતી펀자브어 · ਪੰਜਾਬੀ페르시아어 · فارسی히브리어 · עברית튀르키예어 · Türkçe우크라이나어 · українська폴란드어 · polski체코어 · čeština슬로바키아어 · slovenčina헝가리어 · magyar루마니아어 · română불가리아어 · български그리스어 · Ελληνικά네덜란드어 · Nederlands스웨덴어 · svenska덴마크어 · dansk노르웨이어 · norsk핀란드어 · suomi아이슬란드어 · íslenska에스토니아어 · eesti라트비아어 · latviešu리투아니아어 · lietuvių세르비아어 · српски크로아티아어 · hrvatski보스니아어 · bosanski슬로베니아어 · slovenščina알바니아어 · shqip마케도니아어 · македонски조지아어 · ქართული아르메니아어 · հայերեն아제르바이잔어 · azərbaycan카자흐어 · қазақ тілі우즈베크어 · o‘zbek키르기스어 · кыргызча몽골어 · монгол스와힐리어 · Kiswahili암하라어 · አማርኛ하우사어 · Hausa요루바어 · Èdè Yorùbá이그보어 · Igbo줄루어 · isiZulu코사어 · IsiXhosa아프리칸스어 · Afrikaans소말리아어 · Soomaali르완다어 · Ikinyarwanda말라가시어 · Malagasy파슈토어 · پښتو쿠르드어 · kurdî (kurmancî)카탈로니아어 · català바스크어 · euskara갈리시아어 · galego웨일스어 · Cymraeg아일랜드어 · Gaeilge몰타어 · Malti"
           ],
           "global-tokyo": [
-            "영어한국어일본어태국어프랑스어"
+            "영어 · English한국어일본어 · 日本語중국어 · 中文중국어(번체) · 繁體中文스페인어 · español프랑스어 · français독일어 · Deutsch포르투갈어 · português이탈리아어 · italiano러시아어 · русский아랍어 · العربية힌디어 · हिन्दी벵골어 · বাংলা우르두어 · اردو인도네시아어 · Indonesia말레이어 · Melayu태국어 · ไทย베트남어 · Tiếng Việt필리핀어 · Filipino버마어 · မြန်မာ크메르어 · ខ្មែរ라오어 · ລາວ네팔어 · नेपाली싱할라어 · සිංහල타밀어 · தமிழ்텔루구어 · తెలుగు칸나다어 · ಕನ್ನಡ말라얄람어 · മലയാളം마라티어 · मराठी구자라트어 · ગુજરાતી펀자브어 · ਪੰਜਾਬੀ페르시아어 · فارسی히브리어 · עברית튀르키예어 · Türkçe우크라이나어 · українська폴란드어 · polski체코어 · čeština슬로바키아어 · slovenčina헝가리어 · magyar루마니아어 · română불가리아어 · български그리스어 · Ελληνικά네덜란드어 · Nederlands스웨덴어 · svenska덴마크어 · dansk노르웨이어 · norsk핀란드어 · suomi아이슬란드어 · íslenska에스토니아어 · eesti라트비아어 · latviešu리투아니아어 · lietuvių세르비아어 · српски크로아티아어 · hrvatski보스니아어 · bosanski슬로베니아어 · slovenščina알바니아어 · shqip마케도니아어 · македонски조지아어 · ქართული아르메니아어 · հայերեն아제르바이잔어 · azərbaycan카자흐어 · қазақ тілі우즈베크어 · o‘zbek키르기스어 · кыргызча몽골어 · монгол스와힐리어 · Kiswahili암하라어 · አማርኛ하우사어 · Hausa요루바어 · Èdè Yorùbá이그보어 · Igbo줄루어 · isiZulu코사어 · IsiXhosa아프리칸스어 · Afrikaans소말리아어 · Soomaali르완다어 · Ikinyarwanda말라가시어 · Malagasy파슈토어 · پښتو쿠르드어 · kurdî (kurmancî)카탈로니아어 · català바스크어 · euskara갈리시아어 · galego웨일스어 · Cymraeg아일랜드어 · Gaeilge몰타어 · Malti"
           ],
           "global-bangkok": [
-            "영어한국어일본어태국어프랑스어"
+            "영어 · English한국어일본어 · 日本語중국어 · 中文중국어(번체) · 繁體中文스페인어 · español프랑스어 · français독일어 · Deutsch포르투갈어 · português이탈리아어 · italiano러시아어 · русский아랍어 · العربية힌디어 · हिन्दी벵골어 · বাংলা우르두어 · اردو인도네시아어 · Indonesia말레이어 · Melayu태국어 · ไทย베트남어 · Tiếng Việt필리핀어 · Filipino버마어 · မြန်မာ크메르어 · ខ្មែរ라오어 · ລາວ네팔어 · नेपाली싱할라어 · සිංහල타밀어 · தமிழ்텔루구어 · తెలుగు칸나다어 · ಕನ್ನಡ말라얄람어 · മലയാളം마라티어 · मराठी구자라트어 · ગુજરાતી펀자브어 · ਪੰਜਾਬੀ페르시아어 · فارسی히브리어 · עברית튀르키예어 · Türkçe우크라이나어 · українська폴란드어 · polski체코어 · čeština슬로바키아어 · slovenčina헝가리어 · magyar루마니아어 · română불가리아어 · български그리스어 · Ελληνικά네덜란드어 · Nederlands스웨덴어 · svenska덴마크어 · dansk노르웨이어 · norsk핀란드어 · suomi아이슬란드어 · íslenska에스토니아어 · eesti라트비아어 · latviešu리투아니아어 · lietuvių세르비아어 · српски크로아티아어 · hrvatski보스니아어 · bosanski슬로베니아어 · slovenščina알바니아어 · shqip마케도니아어 · македонски조지아어 · ქართული아르메니아어 · հայերեն아제르바이잔어 · azərbaycan카자흐어 · қазақ тілі우즈베크어 · o‘zbek키르기스어 · кыргызча몽골어 · монгол스와힐리어 · Kiswahili암하라어 · አማርኛ하우사어 · Hausa요루바어 · Èdè Yorùbá이그보어 · Igbo줄루어 · isiZulu코사어 · IsiXhosa아프리칸스어 · Afrikaans소말리아어 · Soomaali르완다어 · Ikinyarwanda말라가시어 · Malagasy파슈토어 · پښتو쿠르드어 · kurdî (kurmancî)카탈로니아어 · català바스크어 · euskara갈리시아어 · galego웨일스어 · Cymraeg아일랜드어 · Gaeilge몰타어 · Malti"
           ],
           "global-paris": [
-            "영어한국어일본어태국어프랑스어"
+            "영어 · English한국어일본어 · 日本語중국어 · 中文중국어(번체) · 繁體中文스페인어 · español프랑스어 · français독일어 · Deutsch포르투갈어 · português이탈리아어 · italiano러시아어 · русский아랍어 · العربية힌디어 · हिन्दी벵골어 · বাংলা우르두어 · اردو인도네시아어 · Indonesia말레이어 · Melayu태국어 · ไทย베트남어 · Tiếng Việt필리핀어 · Filipino버마어 · မြန်မာ크메르어 · ខ្មែរ라오어 · ລາວ네팔어 · नेपाली싱할라어 · සිංහල타밀어 · தமிழ்텔루구어 · తెలుగు칸나다어 · ಕನ್ನಡ말라얄람어 · മലയാളം마라티어 · मराठी구자라트어 · ગુજરાતી펀자브어 · ਪੰਜਾਬੀ페르시아어 · فارسی히브리어 · עברית튀르키예어 · Türkçe우크라이나어 · українська폴란드어 · polski체코어 · čeština슬로바키아어 · slovenčina헝가리어 · magyar루마니아어 · română불가리아어 · български그리스어 · Ελληνικά네덜란드어 · Nederlands스웨덴어 · svenska덴마크어 · dansk노르웨이어 · norsk핀란드어 · suomi아이슬란드어 · íslenska에스토니아어 · eesti라트비아어 · latviešu리투아니아어 · lietuvių세르비아어 · српски크로아티아어 · hrvatski보스니아어 · bosanski슬로베니아어 · slovenščina알바니아어 · shqip마케도니아어 · македонски조지아어 · ქართული아르메니아어 · հայերեն아제르바이잔어 · azərbaycan카자흐어 · қазақ тілі우즈베크어 · o‘zbek키르기스어 · кыргызча몽골어 · монгол스와힐리어 · Kiswahili암하라어 · አማርኛ하우사어 · Hausa요루바어 · Èdè Yorùbá이그보어 · Igbo줄루어 · isiZulu코사어 · IsiXhosa아프리칸스어 · Afrikaans소말리아어 · Soomaali르완다어 · Ikinyarwanda말라가시어 · Malagasy파슈토어 · پښتو쿠르드어 · kurdî (kurmancî)카탈로니아어 · català바스크어 · euskara갈리시아어 · galego웨일스어 · Cymraeg아일랜드어 · Gaeilge몰타어 · Malti"
           ],
           "session-expired": [
-            "영어한국어일본어태국어프랑스어"
+            "영어 · English한국어일본어 · 日本語중국어 · 中文중국어(번체) · 繁體中文스페인어 · español프랑스어 · français독일어 · Deutsch포르투갈어 · português이탈리아어 · italiano러시아어 · русский아랍어 · العربية힌디어 · हिन्दी벵골어 · বাংলা우르두어 · اردو인도네시아어 · Indonesia말레이어 · Melayu태국어 · ไทย베트남어 · Tiếng Việt필리핀어 · Filipino버마어 · မြန်မာ크메르어 · ខ្មែរ라오어 · ລາວ네팔어 · नेपाली싱할라어 · සිංහල타밀어 · தமிழ்텔루구어 · తెలుగు칸나다어 · ಕನ್ನಡ말라얄람어 · മലയാളം마라티어 · मराठी구자라트어 · ગુજરાતી펀자브어 · ਪੰਜਾਬੀ페르시아어 · فارسی히브리어 · עברית튀르키예어 · Türkçe우크라이나어 · українська폴란드어 · polski체코어 · čeština슬로바키아어 · slovenčina헝가리어 · magyar루마니아어 · română불가리아어 · български그리스어 · Ελληνικά네덜란드어 · Nederlands스웨덴어 · svenska덴마크어 · dansk노르웨이어 · norsk핀란드어 · suomi아이슬란드어 · íslenska에스토니아어 · eesti라트비아어 · latviešu리투아니아어 · lietuvių세르비아어 · српски크로아티아어 · hrvatski보스니아어 · bosanski슬로베니아어 · slovenščina알바니아어 · shqip마케도니아어 · македонски조지아어 · ქართული아르메니아어 · հայերեն아제르바이잔어 · azərbaycan카자흐어 · қазақ тілі우즈베크어 · o‘zbek키르기스어 · кыргызча몽골어 · монгол스와힐리어 · Kiswahili암하라어 · አማርኛ하우사어 · Hausa요루바어 · Èdè Yorùbá이그보어 · Igbo줄루어 · isiZulu코사어 · IsiXhosa아프리칸스어 · Afrikaans소말리아어 · Soomaali르완다어 · Ikinyarwanda말라가시어 · Malagasy파슈토어 · پښتو쿠르드어 · kurdî (kurmancî)카탈로니아어 · català바스크어 · euskara갈리시아어 · galego웨일스어 · Cymraeg아일랜드어 · Gaeilge몰타어 · Malti"
           ],
           "offline": [
-            "영어한국어일본어태국어프랑스어"
+            "영어 · English한국어일본어 · 日本語중국어 · 中文중국어(번체) · 繁體中文스페인어 · español프랑스어 · français독일어 · Deutsch포르투갈어 · português이탈리아어 · italiano러시아어 · русский아랍어 · العربية힌디어 · हिन्दी벵골어 · বাংলা우르두어 · اردو인도네시아어 · Indonesia말레이어 · Melayu태국어 · ไทย베트남어 · Tiếng Việt필리핀어 · Filipino버마어 · မြန်မာ크메르어 · ខ្មែរ라오어 · ລາວ네팔어 · नेपाली싱할라어 · සිංහල타밀어 · தமிழ்텔루구어 · తెలుగు칸나다어 · ಕನ್ನಡ말라얄람어 · മലയാളം마라티어 · मराठी구자라트어 · ગુજરાતી펀자브어 · ਪੰਜਾਬੀ페르시아어 · فارسی히브리어 · עברית튀르키예어 · Türkçe우크라이나어 · українська폴란드어 · polski체코어 · čeština슬로바키아어 · slovenčina헝가리어 · magyar루마니아어 · română불가리아어 · български그리스어 · Ελληνικά네덜란드어 · Nederlands스웨덴어 · svenska덴마크어 · dansk노르웨이어 · norsk핀란드어 · suomi아이슬란드어 · íslenska에스토니아어 · eesti라트비아어 · latviešu리투아니아어 · lietuvių세르비아어 · српски크로아티아어 · hrvatski보스니아어 · bosanski슬로베니아어 · slovenščina알바니아어 · shqip마케도니아어 · македонски조지아어 · ქართული아르메니아어 · հայերեն아제르바이잔어 · azərbaycan카자흐어 · қазақ тілі우즈베크어 · o‘zbek키르기스어 · кыргызча몽골어 · монгол스와힐리어 · Kiswahili암하라어 · አማርኛ하우사어 · Hausa요루바어 · Èdè Yorùbá이그보어 · Igbo줄루어 · isiZulu코사어 · IsiXhosa아프리칸스어 · Afrikaans소말리아어 · Soomaali르완다어 · Ikinyarwanda말라가시어 · Malagasy파슈토어 · پښتو쿠르드어 · kurdî (kurmancî)카탈로니아어 · català바스크어 · euskara갈리시아어 · galego웨일스어 · Cymraeg아일랜드어 · Gaeilge몰타어 · Malti"
           ],
           "unsupported": [
-            "영어한국어일본어태국어프랑스어"
+            "영어 · English한국어일본어 · 日本語중국어 · 中文중국어(번체) · 繁體中文스페인어 · español프랑스어 · français독일어 · Deutsch포르투갈어 · português이탈리아어 · italiano러시아어 · русский아랍어 · العربية힌디어 · हिन्दी벵골어 · বাংলা우르두어 · اردو인도네시아어 · Indonesia말레이어 · Melayu태국어 · ไทย베트남어 · Tiếng Việt필리핀어 · Filipino버마어 · မြန်မာ크메르어 · ខ្មែរ라오어 · ລາວ네팔어 · नेपाली싱할라어 · සිංහල타밀어 · தமிழ்텔루구어 · తెలుగు칸나다어 · ಕನ್ನಡ말라얄람어 · മലയാളം마라티어 · मराठी구자라트어 · ગુજરાતી펀자브어 · ਪੰਜਾਬੀ페르시아어 · فارسی히브리어 · עברית튀르키예어 · Türkçe우크라이나어 · українська폴란드어 · polski체코어 · čeština슬로바키아어 · slovenčina헝가리어 · magyar루마니아어 · română불가리아어 · български그리스어 · Ελληνικά네덜란드어 · Nederlands스웨덴어 · svenska덴마크어 · dansk노르웨이어 · norsk핀란드어 · suomi아이슬란드어 · íslenska에스토니아어 · eesti라트비아어 · latviešu리투아니아어 · lietuvių세르비아어 · српски크로아티아어 · hrvatski보스니아어 · bosanski슬로베니아어 · slovenščina알바니아어 · shqip마케도니아어 · македонски조지아어 · ქართული아르메니아어 · հայերեն아제르바이잔어 · azərbaycan카자흐어 · қазақ тілі우즈베크어 · o‘zbek키르기스어 · кыргызча몽골어 · монгол스와힐리어 · Kiswahili암하라어 · አማርኛ하우사어 · Hausa요루바어 · Èdè Yorùbá이그보어 · Igbo줄루어 · isiZulu코사어 · IsiXhosa아프리칸스어 · Afrikaans소말리아어 · Soomaali르완다어 · Ikinyarwanda말라가시어 · Malagasy파슈토어 · پښتو쿠르드어 · kurdî (kurmancî)카탈로니아어 · català바스크어 · euskara갈리시아어 · galego웨일스어 · Cymraeg아일랜드어 · Gaeilge몰타어 · Malti"
           ],
           "save-failed": [
-            "영어한국어일본어태국어프랑스어"
+            "영어 · English한국어일본어 · 日本語중국어 · 中文중국어(번체) · 繁體中文스페인어 · español프랑스어 · français독일어 · Deutsch포르투갈어 · português이탈리아어 · italiano러시아어 · русский아랍어 · العربية힌디어 · हिन्दी벵골어 · বাংলা우르두어 · اردو인도네시아어 · Indonesia말레이어 · Melayu태국어 · ไทย베트남어 · Tiếng Việt필리핀어 · Filipino버마어 · မြန်မာ크메르어 · ខ្មែរ라오어 · ລາວ네팔어 · नेपाली싱할라어 · සිංහල타밀어 · தமிழ்텔루구어 · తెలుగు칸나다어 · ಕನ್ನಡ말라얄람어 · മലയാളം마라티어 · मराठी구자라트어 · ગુજરાતી펀자브어 · ਪੰਜਾਬੀ페르시아어 · فارسی히브리어 · עברית튀르키예어 · Türkçe우크라이나어 · українська폴란드어 · polski체코어 · čeština슬로바키아어 · slovenčina헝가리어 · magyar루마니아어 · română불가리아어 · български그리스어 · Ελληνικά네덜란드어 · Nederlands스웨덴어 · svenska덴마크어 · dansk노르웨이어 · norsk핀란드어 · suomi아이슬란드어 · íslenska에스토니아어 · eesti라트비아어 · latviešu리투아니아어 · lietuvių세르비아어 · српски크로아티아어 · hrvatski보스니아어 · bosanski슬로베니아어 · slovenščina알바니아어 · shqip마케도니아어 · македонски조지아어 · ქართული아르메니아어 · հայերեն아제르바이잔어 · azərbaycan카자흐어 · қазақ тілі우즈베크어 · o‘zbek키르기스어 · кыргызча몽골어 · монгол스와힐리어 · Kiswahili암하라어 · አማርኛ하우사어 · Hausa요루바어 · Èdè Yorùbá이그보어 · Igbo줄루어 · isiZulu코사어 · IsiXhosa아프리칸스어 · Afrikaans소말리아어 · Soomaali르완다어 · Ikinyarwanda말라가시어 · Malagasy파슈토어 · پښتو쿠르드어 · kurdî (kurmancî)카탈로니아어 · català바스크어 · euskara갈리시아어 · galego웨일스어 · Cymraeg아일랜드어 · Gaeilge몰타어 · Malti"
           ]
         },
         "en": {
           "itinerary": [
-            "English한국어JapaneseThaiFrench"
+            "EnglishKorean · 한국어Japanese · 日本語Chinese · 中文Traditional Chinese · 繁體中文Spanish · españolFrench · françaisGerman · DeutschPortuguese · portuguêsItalian · italianoRussian · русскийArabic · العربيةHindi · हिन्दीBangla · বাংলাUrdu · اردوIndonesian · IndonesiaMalay · MelayuThai · ไทยVietnamese · Tiếng ViệtFilipinoBurmese · မြန်မာKhmer · ខ្មែរLao · ລາວNepali · नेपालीSinhala · සිංහලTamil · தமிழ்Telugu · తెలుగుKannada · ಕನ್ನಡMalayalam · മലയാളംMarathi · मराठीGujarati · ગુજરાતીPunjabi · ਪੰਜਾਬੀPersian · فارسیHebrew · עבריתTurkish · TürkçeUkrainian · українськаPolish · polskiCzech · češtinaSlovak · slovenčinaHungarian · magyarRomanian · românăBulgarian · българскиGreek · ΕλληνικάDutch · NederlandsSwedish · svenskaDanish · danskNorwegian · norskFinnish · suomiIcelandic · íslenskaEstonian · eestiLatvian · latviešuLithuanian · lietuviųSerbian · српскиCroatian · hrvatskiBosnian · bosanskiSlovenian · slovenščinaAlbanian · shqipMacedonian · македонскиGeorgian · ქართულიArmenian · հայերենAzerbaijani · azərbaycanKazakh · қазақ тіліUzbek · o‘zbekKyrgyz · кыргызчаMongolian · монголSwahili · KiswahiliAmharic · አማርኛHausaYoruba · Èdè YorùbáIgboZulu · isiZuluXhosa · IsiXhosaAfrikaansSomali · SoomaaliKinyarwanda · IkinyarwandaMalagasyPashto · پښتوKurdish · kurdî (kurmancî)Catalan · catalàBasque · euskaraGalician · galegoWelsh · CymraegIrish · GaeilgeMaltese · Malti"
           ],
           "free": [
-            "English한국어JapaneseThaiFrench"
+            "EnglishKorean · 한국어Japanese · 日本語Chinese · 中文Traditional Chinese · 繁體中文Spanish · españolFrench · françaisGerman · DeutschPortuguese · portuguêsItalian · italianoRussian · русскийArabic · العربيةHindi · हिन्दीBangla · বাংলাUrdu · اردوIndonesian · IndonesiaMalay · MelayuThai · ไทยVietnamese · Tiếng ViệtFilipinoBurmese · မြန်မာKhmer · ខ្មែរLao · ລາວNepali · नेपालीSinhala · සිංහලTamil · தமிழ்Telugu · తెలుగుKannada · ಕನ್ನಡMalayalam · മലയാളംMarathi · मराठीGujarati · ગુજરાતીPunjabi · ਪੰਜਾਬੀPersian · فارسیHebrew · עבריתTurkish · TürkçeUkrainian · українськаPolish · polskiCzech · češtinaSlovak · slovenčinaHungarian · magyarRomanian · românăBulgarian · българскиGreek · ΕλληνικάDutch · NederlandsSwedish · svenskaDanish · danskNorwegian · norskFinnish · suomiIcelandic · íslenskaEstonian · eestiLatvian · latviešuLithuanian · lietuviųSerbian · српскиCroatian · hrvatskiBosnian · bosanskiSlovenian · slovenščinaAlbanian · shqipMacedonian · македонскиGeorgian · ქართულიArmenian · հայերենAzerbaijani · azərbaycanKazakh · қазақ тіліUzbek · o‘zbekKyrgyz · кыргызчаMongolian · монголSwahili · KiswahiliAmharic · አማርኛHausaYoruba · Èdè YorùbáIgboZulu · isiZuluXhosa · IsiXhosaAfrikaansSomali · SoomaaliKinyarwanda · IkinyarwandaMalagasyPashto · پښتوKurdish · kurdî (kurmancî)Catalan · catalàBasque · euskaraGalician · galegoWelsh · CymraegIrish · GaeilgeMaltese · Malti"
           ],
           "global-seoul": [
-            "English한국어JapaneseThaiFrench"
+            "EnglishKorean · 한국어Japanese · 日本語Chinese · 中文Traditional Chinese · 繁體中文Spanish · españolFrench · françaisGerman · DeutschPortuguese · portuguêsItalian · italianoRussian · русскийArabic · العربيةHindi · हिन्दीBangla · বাংলাUrdu · اردوIndonesian · IndonesiaMalay · MelayuThai · ไทยVietnamese · Tiếng ViệtFilipinoBurmese · မြန်မာKhmer · ខ្មែរLao · ລາວNepali · नेपालीSinhala · සිංහලTamil · தமிழ்Telugu · తెలుగుKannada · ಕನ್ನಡMalayalam · മലയാളംMarathi · मराठीGujarati · ગુજરાતીPunjabi · ਪੰਜਾਬੀPersian · فارسیHebrew · עבריתTurkish · TürkçeUkrainian · українськаPolish · polskiCzech · češtinaSlovak · slovenčinaHungarian · magyarRomanian · românăBulgarian · българскиGreek · ΕλληνικάDutch · NederlandsSwedish · svenskaDanish · danskNorwegian · norskFinnish · suomiIcelandic · íslenskaEstonian · eestiLatvian · latviešuLithuanian · lietuviųSerbian · српскиCroatian · hrvatskiBosnian · bosanskiSlovenian · slovenščinaAlbanian · shqipMacedonian · македонскиGeorgian · ქართულიArmenian · հայերենAzerbaijani · azərbaycanKazakh · қазақ тіліUzbek · o‘zbekKyrgyz · кыргызчаMongolian · монголSwahili · KiswahiliAmharic · አማርኛHausaYoruba · Èdè YorùbáIgboZulu · isiZuluXhosa · IsiXhosaAfrikaansSomali · SoomaaliKinyarwanda · IkinyarwandaMalagasyPashto · پښتوKurdish · kurdî (kurmancî)Catalan · catalàBasque · euskaraGalician · galegoWelsh · CymraegIrish · GaeilgeMaltese · Malti"
           ],
           "global-tokyo": [
-            "English한국어JapaneseThaiFrench"
+            "EnglishKorean · 한국어Japanese · 日本語Chinese · 中文Traditional Chinese · 繁體中文Spanish · españolFrench · françaisGerman · DeutschPortuguese · portuguêsItalian · italianoRussian · русскийArabic · العربيةHindi · हिन्दीBangla · বাংলাUrdu · اردوIndonesian · IndonesiaMalay · MelayuThai · ไทยVietnamese · Tiếng ViệtFilipinoBurmese · မြန်မာKhmer · ខ្មែរLao · ລາວNepali · नेपालीSinhala · සිංහලTamil · தமிழ்Telugu · తెలుగుKannada · ಕನ್ನಡMalayalam · മലയാളംMarathi · मराठीGujarati · ગુજરાતીPunjabi · ਪੰਜਾਬੀPersian · فارسیHebrew · עבריתTurkish · TürkçeUkrainian · українськаPolish · polskiCzech · češtinaSlovak · slovenčinaHungarian · magyarRomanian · românăBulgarian · българскиGreek · ΕλληνικάDutch · NederlandsSwedish · svenskaDanish · danskNorwegian · norskFinnish · suomiIcelandic · íslenskaEstonian · eestiLatvian · latviešuLithuanian · lietuviųSerbian · српскиCroatian · hrvatskiBosnian · bosanskiSlovenian · slovenščinaAlbanian · shqipMacedonian · македонскиGeorgian · ქართულიArmenian · հայերենAzerbaijani · azərbaycanKazakh · қазақ тіліUzbek · o‘zbekKyrgyz · кыргызчаMongolian · монголSwahili · KiswahiliAmharic · አማርኛHausaYoruba · Èdè YorùbáIgboZulu · isiZuluXhosa · IsiXhosaAfrikaansSomali · SoomaaliKinyarwanda · IkinyarwandaMalagasyPashto · پښتوKurdish · kurdî (kurmancî)Catalan · catalàBasque · euskaraGalician · galegoWelsh · CymraegIrish · GaeilgeMaltese · Malti"
           ],
           "global-bangkok": [
-            "English한국어JapaneseThaiFrench"
+            "EnglishKorean · 한국어Japanese · 日本語Chinese · 中文Traditional Chinese · 繁體中文Spanish · españolFrench · françaisGerman · DeutschPortuguese · portuguêsItalian · italianoRussian · русскийArabic · العربيةHindi · हिन्दीBangla · বাংলাUrdu · اردوIndonesian · IndonesiaMalay · MelayuThai · ไทยVietnamese · Tiếng ViệtFilipinoBurmese · မြန်မာKhmer · ខ្មែរLao · ລາວNepali · नेपालीSinhala · සිංහලTamil · தமிழ்Telugu · తెలుగుKannada · ಕನ್ನಡMalayalam · മലയാളംMarathi · मराठीGujarati · ગુજરાતીPunjabi · ਪੰਜਾਬੀPersian · فارسیHebrew · עבריתTurkish · TürkçeUkrainian · українськаPolish · polskiCzech · češtinaSlovak · slovenčinaHungarian · magyarRomanian · românăBulgarian · българскиGreek · ΕλληνικάDutch · NederlandsSwedish · svenskaDanish · danskNorwegian · norskFinnish · suomiIcelandic · íslenskaEstonian · eestiLatvian · latviešuLithuanian · lietuviųSerbian · српскиCroatian · hrvatskiBosnian · bosanskiSlovenian · slovenščinaAlbanian · shqipMacedonian · македонскиGeorgian · ქართულიArmenian · հայերենAzerbaijani · azərbaycanKazakh · қазақ тіліUzbek · o‘zbekKyrgyz · кыргызчаMongolian · монголSwahili · KiswahiliAmharic · አማርኛHausaYoruba · Èdè YorùbáIgboZulu · isiZuluXhosa · IsiXhosaAfrikaansSomali · SoomaaliKinyarwanda · IkinyarwandaMalagasyPashto · پښتوKurdish · kurdî (kurmancî)Catalan · catalàBasque · euskaraGalician · galegoWelsh · CymraegIrish · GaeilgeMaltese · Malti"
           ],
           "global-paris": [
-            "English한국어JapaneseThaiFrench"
+            "EnglishKorean · 한국어Japanese · 日本語Chinese · 中文Traditional Chinese · 繁體中文Spanish · españolFrench · françaisGerman · DeutschPortuguese · portuguêsItalian · italianoRussian · русскийArabic · العربيةHindi · हिन्दीBangla · বাংলাUrdu · اردوIndonesian · IndonesiaMalay · MelayuThai · ไทยVietnamese · Tiếng ViệtFilipinoBurmese · မြန်မာKhmer · ខ្មែរLao · ລາວNepali · नेपालीSinhala · සිංහලTamil · தமிழ்Telugu · తెలుగుKannada · ಕನ್ನಡMalayalam · മലയാളംMarathi · मराठीGujarati · ગુજરાતીPunjabi · ਪੰਜਾਬੀPersian · فارسیHebrew · עבריתTurkish · TürkçeUkrainian · українськаPolish · polskiCzech · češtinaSlovak · slovenčinaHungarian · magyarRomanian · românăBulgarian · българскиGreek · ΕλληνικάDutch · NederlandsSwedish · svenskaDanish · danskNorwegian · norskFinnish · suomiIcelandic · íslenskaEstonian · eestiLatvian · latviešuLithuanian · lietuviųSerbian · српскиCroatian · hrvatskiBosnian · bosanskiSlovenian · slovenščinaAlbanian · shqipMacedonian · македонскиGeorgian · ქართულიArmenian · հայերենAzerbaijani · azərbaycanKazakh · қазақ тіліUzbek · o‘zbekKyrgyz · кыргызчаMongolian · монголSwahili · KiswahiliAmharic · አማርኛHausaYoruba · Èdè YorùbáIgboZulu · isiZuluXhosa · IsiXhosaAfrikaansSomali · SoomaaliKinyarwanda · IkinyarwandaMalagasyPashto · پښتوKurdish · kurdî (kurmancî)Catalan · catalàBasque · euskaraGalician · galegoWelsh · CymraegIrish · GaeilgeMaltese · Malti"
           ],
           "session-expired": [
-            "English한국어JapaneseThaiFrench"
+            "EnglishKorean · 한국어Japanese · 日本語Chinese · 中文Traditional Chinese · 繁體中文Spanish · españolFrench · françaisGerman · DeutschPortuguese · portuguêsItalian · italianoRussian · русскийArabic · العربيةHindi · हिन्दीBangla · বাংলাUrdu · اردوIndonesian · IndonesiaMalay · MelayuThai · ไทยVietnamese · Tiếng ViệtFilipinoBurmese · မြန်မာKhmer · ខ្មែរLao · ລາວNepali · नेपालीSinhala · සිංහලTamil · தமிழ்Telugu · తెలుగుKannada · ಕನ್ನಡMalayalam · മലയാളംMarathi · मराठीGujarati · ગુજરાતીPunjabi · ਪੰਜਾਬੀPersian · فارسیHebrew · עבריתTurkish · TürkçeUkrainian · українськаPolish · polskiCzech · češtinaSlovak · slovenčinaHungarian · magyarRomanian · românăBulgarian · българскиGreek · ΕλληνικάDutch · NederlandsSwedish · svenskaDanish · danskNorwegian · norskFinnish · suomiIcelandic · íslenskaEstonian · eestiLatvian · latviešuLithuanian · lietuviųSerbian · српскиCroatian · hrvatskiBosnian · bosanskiSlovenian · slovenščinaAlbanian · shqipMacedonian · македонскиGeorgian · ქართულიArmenian · հայերենAzerbaijani · azərbaycanKazakh · қазақ тіліUzbek · o‘zbekKyrgyz · кыргызчаMongolian · монголSwahili · KiswahiliAmharic · አማርኛHausaYoruba · Èdè YorùbáIgboZulu · isiZuluXhosa · IsiXhosaAfrikaansSomali · SoomaaliKinyarwanda · IkinyarwandaMalagasyPashto · پښتوKurdish · kurdî (kurmancî)Catalan · catalàBasque · euskaraGalician · galegoWelsh · CymraegIrish · GaeilgeMaltese · Malti"
           ],
           "offline": [
-            "English한국어JapaneseThaiFrench"
+            "EnglishKorean · 한국어Japanese · 日本語Chinese · 中文Traditional Chinese · 繁體中文Spanish · españolFrench · françaisGerman · DeutschPortuguese · portuguêsItalian · italianoRussian · русскийArabic · العربيةHindi · हिन्दीBangla · বাংলাUrdu · اردوIndonesian · IndonesiaMalay · MelayuThai · ไทยVietnamese · Tiếng ViệtFilipinoBurmese · မြန်မာKhmer · ខ្មែរLao · ລາວNepali · नेपालीSinhala · සිංහලTamil · தமிழ்Telugu · తెలుగుKannada · ಕನ್ನಡMalayalam · മലയാളംMarathi · मराठीGujarati · ગુજરાતીPunjabi · ਪੰਜਾਬੀPersian · فارسیHebrew · עבריתTurkish · TürkçeUkrainian · українськаPolish · polskiCzech · češtinaSlovak · slovenčinaHungarian · magyarRomanian · românăBulgarian · българскиGreek · ΕλληνικάDutch · NederlandsSwedish · svenskaDanish · danskNorwegian · norskFinnish · suomiIcelandic · íslenskaEstonian · eestiLatvian · latviešuLithuanian · lietuviųSerbian · српскиCroatian · hrvatskiBosnian · bosanskiSlovenian · slovenščinaAlbanian · shqipMacedonian · македонскиGeorgian · ქართულიArmenian · հայերենAzerbaijani · azərbaycanKazakh · қазақ тіліUzbek · o‘zbekKyrgyz · кыргызчаMongolian · монголSwahili · KiswahiliAmharic · አማርኛHausaYoruba · Èdè YorùbáIgboZulu · isiZuluXhosa · IsiXhosaAfrikaansSomali · SoomaaliKinyarwanda · IkinyarwandaMalagasyPashto · پښتوKurdish · kurdî (kurmancî)Catalan · catalàBasque · euskaraGalician · galegoWelsh · CymraegIrish · GaeilgeMaltese · Malti"
           ],
           "unsupported": [
-            "English한국어JapaneseThaiFrench"
+            "EnglishKorean · 한국어Japanese · 日本語Chinese · 中文Traditional Chinese · 繁體中文Spanish · españolFrench · françaisGerman · DeutschPortuguese · portuguêsItalian · italianoRussian · русскийArabic · العربيةHindi · हिन्दीBangla · বাংলাUrdu · اردوIndonesian · IndonesiaMalay · MelayuThai · ไทยVietnamese · Tiếng ViệtFilipinoBurmese · မြန်မာKhmer · ខ្មែរLao · ລາວNepali · नेपालीSinhala · සිංහලTamil · தமிழ்Telugu · తెలుగుKannada · ಕನ್ನಡMalayalam · മലയാളംMarathi · मराठीGujarati · ગુજરાતીPunjabi · ਪੰਜਾਬੀPersian · فارسیHebrew · עבריתTurkish · TürkçeUkrainian · українськаPolish · polskiCzech · češtinaSlovak · slovenčinaHungarian · magyarRomanian · românăBulgarian · българскиGreek · ΕλληνικάDutch · NederlandsSwedish · svenskaDanish · danskNorwegian · norskFinnish · suomiIcelandic · íslenskaEstonian · eestiLatvian · latviešuLithuanian · lietuviųSerbian · српскиCroatian · hrvatskiBosnian · bosanskiSlovenian · slovenščinaAlbanian · shqipMacedonian · македонскиGeorgian · ქართულიArmenian · հայերենAzerbaijani · azərbaycanKazakh · қазақ тіліUzbek · o‘zbekKyrgyz · кыргызчаMongolian · монголSwahili · KiswahiliAmharic · አማርኛHausaYoruba · Èdè YorùbáIgboZulu · isiZuluXhosa · IsiXhosaAfrikaansSomali · SoomaaliKinyarwanda · IkinyarwandaMalagasyPashto · پښتوKurdish · kurdî (kurmancî)Catalan · catalàBasque · euskaraGalician · galegoWelsh · CymraegIrish · GaeilgeMaltese · Malti"
           ],
           "save-failed": [
-            "English한국어JapaneseThaiFrench"
+            "EnglishKorean · 한국어Japanese · 日本語Chinese · 中文Traditional Chinese · 繁體中文Spanish · españolFrench · françaisGerman · DeutschPortuguese · portuguêsItalian · italianoRussian · русскийArabic · العربيةHindi · हिन्दीBangla · বাংলাUrdu · اردوIndonesian · IndonesiaMalay · MelayuThai · ไทยVietnamese · Tiếng ViệtFilipinoBurmese · မြန်မာKhmer · ខ្មែរLao · ລາວNepali · नेपालीSinhala · සිංහලTamil · தமிழ்Telugu · తెలుగుKannada · ಕನ್ನಡMalayalam · മലയാളംMarathi · मराठीGujarati · ગુજરાતીPunjabi · ਪੰਜਾਬੀPersian · فارسیHebrew · עבריתTurkish · TürkçeUkrainian · українськаPolish · polskiCzech · češtinaSlovak · slovenčinaHungarian · magyarRomanian · românăBulgarian · българскиGreek · ΕλληνικάDutch · NederlandsSwedish · svenskaDanish · danskNorwegian · norskFinnish · suomiIcelandic · íslenskaEstonian · eestiLatvian · latviešuLithuanian · lietuviųSerbian · српскиCroatian · hrvatskiBosnian · bosanskiSlovenian · slovenščinaAlbanian · shqipMacedonian · македонскиGeorgian · ქართულიArmenian · հայերենAzerbaijani · azərbaycanKazakh · қазақ тіліUzbek · o‘zbekKyrgyz · кыргызчаMongolian · монголSwahili · KiswahiliAmharic · አማርኛHausaYoruba · Èdè YorùbáIgboZulu · isiZuluXhosa · IsiXhosaAfrikaansSomali · SoomaaliKinyarwanda · IkinyarwandaMalagasyPashto · پښتوKurdish · kurdî (kurmancî)Catalan · catalàBasque · euskaraGalician · galegoWelsh · CymraegIrish · GaeilgeMaltese · Malti"
           ]
         }
       },
@@ -14799,7 +14799,7 @@
           "save-failed": ""
         }
       },
-      "trigger": "영어한국어일본어태국어프랑스어",
+      "trigger": "영어 · English한국어일본어 · 日本語중국어 · 中文중국어(번체) · 繁體中文스페인어 · español프랑스어 · français독일어 · Deutsch포르투갈어 · português이탈리아어 · italiano러시아어 · русский아랍어 · العربية힌디어 · हिन्दी벵골어 · বাংলা우르두어 · اردو인도네시아어 · Indonesia말레이어 · Melayu태국어 · ไทย베트남어 · Tiếng Việt필리핀어 · Filipino버마어 · မြန်မာ크메르어 · ខ្មែរ라오어 · ລາວ네팔어 · नेपाली싱할라어 · සිංහල타밀어 · தமிழ்텔루구어 · తెలుగు칸나다어 · ಕನ್ನಡ말라얄람어 · മലയാളം마라티어 · मराठी구자라트어 · ગુજરાતી펀자브어 · ਪੰਜਾਬੀ페르시아어 · فارسی히브리어 · עברית튀르키예어 · Türkçe우크라이나어 · українська폴란드어 · polski체코어 · čeština슬로바키아어 · slovenčina헝가리어 · magyar루마니아어 · română불가리아어 · български그리스어 · Ελληνικά네덜란드어 · Nederlands스웨덴어 · svenska덴마크어 · dansk노르웨이어 · norsk핀란드어 · suomi아이슬란드어 · íslenska에스토니아어 · eesti라트비아어 · latviešu리투아니아어 · lietuvių세르비아어 · српски크로아티아어 · hrvatski보스니아어 · bosanski슬로베니아어 · slovenščina알바니아어 · shqip마케도니아어 · македонски조지아어 · ქართული아르메니아어 · հայերեն아제르바이잔어 · azərbaycan카자흐어 · қазақ тілі우즈베크어 · o‘zbek키르기스어 · кыргызча몽골어 · монгол스와힐리어 · Kiswahili암하라어 · አማርኛ하우사어 · Hausa요루바어 · Èdè Yorùbá이그보어 · Igbo줄루어 · isiZulu코사어 · IsiXhosa아프리칸스어 · Afrikaans소말리아어 · Soomaali르완다어 · Ikinyarwanda말라가시어 · Malagasy파슈토어 · پښتو쿠르드어 · kurdî (kurmancî)카탈로니아어 · català바스크어 · euskara갈리시아어 · galego웨일스어 · Cymraeg아일랜드어 · Gaeilge몰타어 · Malti",
       "condition": "노출 상태: 요청 내용 작성, 자유 견적 요청, 서울 · 자유 요청 작성, 도쿄 · 자유 요청 작성, 방콕 · 자유 요청 작성, 파리 · 자유 요청 작성, 요청 작성 · 세션 만료, 요청 작성 · 오프라인, 지원하지 않는 여행지, 공통 · 저장 실패"
     },
     {
@@ -22472,25 +22472,25 @@
             "문의하기"
           ],
           "refund-review": [
-            "문의하기"
+            "환불 문의하기"
           ],
           "refund-needs_info": [
-            "문의하기"
+            "환불 문의하기"
           ],
           "refund-approved": [
-            "문의하기"
+            "환불 문의하기"
           ],
           "refund-processing": [
-            "문의하기"
+            "환불 문의하기"
           ],
           "refund-failed": [
-            "문의하기"
+            "환불 문의하기"
           ],
           "refund-completed": [
-            "문의하기"
+            "환불 문의하기"
           ],
           "refund-not_eligible": [
-            "문의하기"
+            "환불 문의하기"
           ],
           "payment-late": [
             "문의하기"
@@ -22507,25 +22507,25 @@
             "Contact support"
           ],
           "refund-review": [
-            "Contact support"
+            "Ask about this refund"
           ],
           "refund-needs_info": [
-            "Contact support"
+            "Ask about this refund"
           ],
           "refund-approved": [
-            "Contact support"
+            "Ask about this refund"
           ],
           "refund-processing": [
-            "Contact support"
+            "Ask about this refund"
           ],
           "refund-failed": [
-            "Contact support"
+            "Ask about this refund"
           ],
           "refund-completed": [
-            "Contact support"
+            "Ask about this refund"
           ],
           "refund-not_eligible": [
-            "Contact support"
+            "Ask about this refund"
           ],
           "payment-late": [
             "Contact support"
@@ -23889,25 +23889,25 @@
         },
         "en": {
           "customer": [
-            "Blocked by"
+            "Blocked users"
           ],
           "mate": [
-            "Blocked by"
+            "Blocked users"
           ],
           "logout": [
-            "Blocked by"
+            "Blocked users"
           ],
           "delete-ready": [
-            "Blocked by"
+            "Blocked users"
           ],
           "delete-held": [
-            "Blocked by"
+            "Blocked users"
           ],
           "delete-pending": [
-            "Blocked by"
+            "Blocked users"
           ],
           "blocked": [
-            "Blocked by"
+            "Blocked users"
           ]
         }
       },
@@ -27852,13 +27852,13 @@
         },
         "en": {
           "populated": [
-            "검색"
+            "Search"
           ],
           "empty": [
-            "검색"
+            "Search"
           ],
           "active": [
-            "검색"
+            "Search"
           ]
         }
       },
@@ -29495,16 +29495,16 @@
         },
         "en": {
           "none": [
-            "검색"
+            "Search"
           ],
           "open": [
-            "검색"
+            "Search"
           ],
           "resolved": [
-            "검색"
+            "Search"
           ],
           "content-report": [
-            "검색"
+            "Search"
           ]
         }
       },
@@ -29619,18 +29619,18 @@
       "labels": {
         "ko": {
           "open": [
-            "VOC-EU5PQI · 상세 보기"
+            "VOC-QDYGRC · 상세 보기"
           ],
           "resolved": [
-            "VOC-Z6PCM8 · 상세 보기"
+            "VOC-HTLO4W · 상세 보기"
           ]
         },
         "en": {
           "open": [
-            "VOC-AGRHCP · View details"
+            "VOC-YZKA4X · View details"
           ],
           "resolved": [
-            "VOC-XUD6IY · View details"
+            "VOC-C2P4OY · View details"
           ]
         }
       },
@@ -29649,7 +29649,7 @@
         "open": "detail-open",
         "resolved": "detail-open"
       },
-      "trigger": "VOC-EU5PQI · 상세 보기",
+      "trigger": "VOC-QDYGRC · 상세 보기",
       "condition": "노출 상태: 접수된 문의 · 목록, 처리 완료된 문의 · 목록"
     },
     {
@@ -31094,19 +31094,19 @@
         },
         "en": {
           "draft": [
-            "검색"
+            "Search"
           ],
           "pending": [
-            "검색"
+            "Search"
           ],
           "approved": [
-            "검색"
+            "Search"
           ],
           "needs_info": [
-            "검색"
+            "Search"
           ],
           "rejected": [
-            "검색"
+            "Search"
           ]
         }
       },
@@ -32459,22 +32459,22 @@
         },
         "en": {
           "none": [
-            "검색"
+            "Search"
           ],
           "fee": [
-            "검색"
+            "Search"
           ],
           "failed": [
-            "검색"
+            "Search"
           ],
           "confirmed": [
-            "검색"
+            "Search"
           ],
           "cancelled": [
-            "검색"
+            "Search"
           ],
           "completed": [
-            "검색"
+            "Search"
           ]
         }
       },
@@ -32636,36 +32636,36 @@
       "labels": {
         "ko": {
           "fee": [
-            "RS-OQOF4B · 상세 보기"
+            "RS-A8I5BM · 상세 보기"
           ],
           "failed": [
-            "RS-325EFC · 상세 보기"
+            "RS-R32RXS · 상세 보기"
           ],
           "confirmed": [
-            "RS-R2B2IL · 상세 보기"
+            "RS-NUAZKO · 상세 보기"
           ],
           "cancelled": [
-            "RS-ELED6R · 상세 보기"
+            "RS-SND3FK · 상세 보기"
           ],
           "completed": [
-            "RS-A9IGVB · 상세 보기"
+            "RS-FSCDMR · 상세 보기"
           ]
         },
         "en": {
           "fee": [
-            "RS-2WAROT · View details"
+            "RS-8RC4WO · View details"
           ],
           "failed": [
-            "RS-CKL3R8 · View details"
+            "RS-Q5LNX4 · View details"
           ],
           "confirmed": [
-            "RS-HKLAGM · View details"
+            "RS-VLZIT8 · View details"
           ],
           "cancelled": [
-            "RS-8HPYYM · View details"
+            "RS-Q6H99M · View details"
           ],
           "completed": [
-            "RS-FCTT67 · View details"
+            "RS-CX3CXS · View details"
           ]
         }
       },
@@ -32693,7 +32693,7 @@
         "cancelled": "cancelled",
         "completed": "completed"
       },
-      "trigger": "RS-OQOF4B · 상세 보기",
+      "trigger": "RS-A8I5BM · 상세 보기",
       "condition": "노출 상태: 수수료 결제 대기, 수수료 결제 실패, 예약 확정, 취소 완료, 여행 완료"
     },
     {
@@ -34275,6 +34275,74 @@
         }
       },
       "trigger": "중복 확인",
+      "condition": "노출 상태: 프로필"
+    },
+    {
+      "kind": "펼침",
+      "target": null,
+      "state": null,
+      "effect": "현재 화면의 상세 설명·메뉴를 펼치거나 접기; 데이터 변경 없음",
+      "source": "disclosure:6",
+      "common": false,
+      "sourceStates": [
+        "step-2"
+      ],
+      "labels": {
+        "ko": {
+          "step-2": [
+            "선택 안 함"
+          ]
+        },
+        "en": {
+          "step-2": [
+            "None selected"
+          ]
+        }
+      },
+      "disabledStates": [],
+      "destinations": {
+        "ko": {
+          "step-2": ""
+        },
+        "en": {
+          "step-2": ""
+        }
+      },
+      "trigger": "선택 안 함",
+      "condition": "노출 상태: 프로필"
+    },
+    {
+      "target": null,
+      "state": null,
+      "kind": "화면 내 변경",
+      "effect": "국적·언어 검색 목록을 접고 선택값 요약으로 복귀; 폼의 선택값 유지",
+      "source": "action:profile-choice-close",
+      "common": false,
+      "sourceStates": [
+        "step-2"
+      ],
+      "labels": {
+        "ko": {
+          "step-2": [
+            "닫기"
+          ]
+        },
+        "en": {
+          "step-2": [
+            "Close"
+          ]
+        }
+      },
+      "disabledStates": [],
+      "destinations": {
+        "ko": {
+          "step-2": ""
+        },
+        "en": {
+          "step-2": ""
+        }
+      },
+      "trigger": "닫기",
       "condition": "노출 상태: 프로필"
     },
     {

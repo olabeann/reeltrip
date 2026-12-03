@@ -68,9 +68,13 @@ for(const lang of ['ko','en']){
  assert.deepEqual(sorted.map(r=>r.id),['resubmitted','new','old','waiting','a','b']);
  const {first,today}=a.refundIncidentRange();
  const inquiry={type:'fee_refund',body:'Please review my trip refund.',email:'test@example.com',refundReason:'disruption'};
- for(const invalid of ['', '2000-01-01','2099-01-01','not-a-date'])assert(!a.storeSupport({...inquiry,incidentDate:invalid}));
+ for(const invalid of ['', '2099-01-01','2026-02-30','not-a-date'])assert(!a.storeSupport({...inquiry,incidentDate:invalid}));
  for(const incidentDate of [first,today])assert(a.storeSupport({...inquiry,incidentDate}));
  assert(a.state.tickets.every(t=>t.incidentDate&&t.ticketNumber));
+ assert(a.storeSupport({...inquiry,incidentDate:'2000-01-01'}),'Late claims remain eligible for review');
+ assert.equal(a.state.tickets.at(-1).lateSubmission,true);
+ assert(a.supportTicketCard(a.state.tickets.at(-1)).includes(lang==='ko'?'7일 경과':'Submitted after 7 days'));
+ assert(a.state.tickets.slice(0,-1).every(t=>!t.lateSubmission));
  const ticket=a.state.tickets[0];ticket.history=[{at:Date.now(),status:'review',note:'<review note>'}];
  const ticketHtml=a.supportTicketCard(ticket);
  assert(ticketHtml.includes('&lt;review note&gt;'));

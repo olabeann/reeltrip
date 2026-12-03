@@ -798,5 +798,11 @@
     "state": null,
     "kind": "이동",
     "effect": "여행 메뉴 닫기 → 저장한 장소 목록"
+  },
+  "action:profile-choice-close": {
+    "target": null,
+    "state": null,
+    "kind": "화면 내 변경",
+    "effect": "국적·언어 검색 목록을 접고 선택값 요약으로 복귀; 폼의 선택값 유지"
   }
 }

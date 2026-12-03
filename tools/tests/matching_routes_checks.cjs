@@ -7,7 +7,7 @@ function setup(lang,storage=new Map()){
  vm.createContext(ctx);
  for(const file of ['assets/nickname-bases.js','assets/signup-copy.js','assets/access.js',`assets/catalog${lang==='en'?'.en':''}.js`,'assets/revenue.js'])vm.runInContext(fs.readFileSync(root+file,'utf8'),ctx);
  const code=fs.readFileSync(root+`assets/app${lang==='en'?'.en':''}.js`,'utf8').split('window.ReelBookingTools.init(')[0];
- vm.runInContext(code+'globalThis.api={mateBookingList,restoreSampleBookingContexts,mateBookingCard,activateMatching,results,requestItineraryMap,getMapPlaces:()=>mapPlaces,setQuoteMapDay:n=>quoteMapDay=n,publicTravelRequests,publicRequestMatch,expireMateFee,reopenMatching,guideActivity,guideFee,requestAvailable,layout,board,saveSelectedPlaces,saveRecommendation,loadRecommendations,getRecommendations:()=>({rows:recommendationRows,status:recommendationStatus}),saveAPIPlace,setPendingPlace:p=>pendingAPIPlace=p,pinEligible,tripRangeDays,chooseTripDate,setTripDraft:v=>tripDraft=v,getTripDraft:()=>tripDraft,moveTripPlace,removeTripPlace,updateTripDay,updateTripInfo,addTripPlace,createTrip,selectTrip,trips,tripDetailRoute,state,stashDay,submitTravelRequest,request,makeQuote,proposals,requestBooking,confirmMateFee,quote,requested,guideDesk,guideQuote,booking,save,ensureConversation};})();',ctx);
+ vm.runInContext(code+'globalThis.api={recheckPayment,mateBookingList,restoreSampleBookingContexts,mateBookingCard,activateMatching,results,requestItineraryMap,getMapPlaces:()=>mapPlaces,setQuoteMapDay:n=>quoteMapDay=n,publicTravelRequests,publicRequestMatch,expireMateFee,reopenMatching,guideActivity,guideFee,requestAvailable,layout,board,saveSelectedPlaces,saveRecommendation,loadRecommendations,getRecommendations:()=>({rows:recommendationRows,status:recommendationStatus}),saveAPIPlace,setPendingPlace:p=>pendingAPIPlace=p,pinEligible,tripRangeDays,chooseTripDate,setTripDraft:v=>tripDraft=v,getTripDraft:()=>tripDraft,moveTripPlace,removeTripPlace,updateTripDay,updateTripInfo,addTripPlace,createTrip,selectTrip,trips,tripDetailRoute,state,stashDay,submitTravelRequest,request,makeQuote,proposals,requestBooking,confirmMateFee,quote,requested,guideDesk,guideQuote,booking,save,ensureConversation};})();',ctx);
  ctx.window.ReelRevenue.init({state:()=>ctx.api.state,save:ctx.api.save});
  return {...ctx,handlers,storage};
 }
@@ -101,7 +101,7 @@ for(const lang of ['ko','en']){
  assert(!setup(lang,c.storage).api.state.library.includes('food'));
  const date=new Date(Date.now()+10*86400000).toISOString().slice(0,10);
  const fields={region:'Busan',date,time:'10:00',dayCount:'2',party:'2',notes:'Food and walks',language:'English',guideAck:'on',ack:'on'};
- c.location.hash='#request?mode=free';assert(a.request().includes('name="region"'));assert(a.request().includes('name="dayCount"'));
+ c.location.hash='#request?mode=free';assert(a.request().includes('name="destinationId"'));assert(a.request().includes('name="dayCount"'));
  for(const bad of [{region:''},{dayCount:'0'},{dayCount:'8'},{dayCount:'2.5'},{date:'invalid'},{date:'2020-01-01'},{time:'29:00'},{party:'100'},{party:'0'},{party:''},{guideAck:''},{ack:''}]){
   assert(a.submitTravelRequest({...fields,...bad},{free:true}).error,JSON.stringify(bad));assert.equal(a.state.request,null);
  }
@@ -118,8 +118,8 @@ for(const lang of ['ko','en']){
  assert(!a.guideDesk().includes(fields.notes));
 
  const form=a.guideQuote();assert(form.includes('name="plan"'));assert(form.includes('name="amount"'));for(const field of ['hourlyRate','guideHours','extraGuestRate','reason','sender'])assert(!form.includes('name="'+field+'"'));
- for(const amount of [NaN,Infinity,-1,1.5])assert(!a.makeQuote(amount,'Day 1: Walk and cafe'));
- for(const amount of [0,1,99999,100001,14000500]){
+ for(const amount of [NaN,Infinity,-1,0,1,4,1.5])assert(!a.makeQuote(amount,'Day 1: Walk and cafe'));
+ for(const amount of [5,99999,100001,14000500]){
   const sample=setup(lang).api;
   assert.equal(sample.submitTravelRequest(fields,{free:true}).route,'requested');
   assert(sample.makeQuote(amount,'Day 1: Walk and cafe'));
@@ -150,7 +150,7 @@ for(const lang of ['ko','en']){
  const chosen=a.state.quote;a.state.quote=a.state.proposals.find(q=>q.guideId!==chosen.guideId);assert(a.quote().includes('href="#booking"'));assert(!a.quote().includes('href="#checkout"'));a.state.quote=chosen;
  const agreed=plain(a.state.booking);c.window.ReelAccess.mode=()=> 'guide';
  assert(!a.confirmMateFee('failure'));assert.equal(a.state.booking.status,'awaiting_mate_fee');assert.equal(a.state.booking.feeStatus,'failed');
- submit('mate-fee-form',{terms:'on',outcome:'success'});assert.equal(c.location.hash,'guide-fee');assert.equal(a.state.booking.status,'confirmed');assert.equal(a.state.request.status,'booked');assert.equal(a.state.booking.feeAmount,agreed.feeAmount);
+ submit('mate-fee-form',{terms:'on',outcome:'success'});assert.equal(c.location.hash,'guide-fee?record='+a.state.booking.id);assert.equal(a.state.booking.status,'awaiting_mate_fee');a.recheckPayment(a.state.booking.id);assert.equal(a.state.booking.status,'confirmed');assert.equal(a.state.request.status,'booked');assert.equal(a.state.booking.feeAmount,agreed.feeAmount);
  assert(!a.confirmMateFee('success'),'must not charge confirmed booking twice');
  c.window.ReelAccess.mode=()=> 'customer';
  submit('cancel-form',{terms:'on',reason:'Change of travel plans'});assert.equal(c.location.hash,'booking');assert.equal(a.state.booking.status,'cancelled');assert.equal(a.state.request.status,'cancelled');assert.equal(a.state.booking.cancelReason,'Change of travel plans');
