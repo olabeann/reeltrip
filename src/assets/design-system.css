@@ -29,7 +29,7 @@
 :root{
  --rt-primary:var(--rt-blue-500);--rt-primary-hover:var(--rt-blue-600);--rt-ink:var(--rt-gray-900);--rt-muted:var(--rt-gray-600);
  --rt-surface:var(--rt-gray-0);--rt-subtle:var(--rt-gray-50);--rt-border:var(--rt-gray-200);--rt-danger:var(--rt-red-600);--rt-danger-bg:var(--rt-red-50);
- --rt-radius-control:14px;--rt-radius-card:20px;--rt-radius-dialog:24px;
+ --rt-radius-pill:999px;--rt-radius-control:14px;--rt-radius-card:20px;--rt-radius-dialog:24px;
  --rt-space-1:4px;--rt-space-2:8px;--rt-space-3:12px;--rt-space-4:16px;--rt-space-5:24px;--rt-space-6:32px;
  --rt-shadow:0 8px 24px color-mix(in srgb, var(--rt-blue-800) 5.10%, transparent);--rt-focus:0 0 0 3px var(--rt-gray-0),0 0 0 6px var(--rt-blue-500);
 }
@@ -454,7 +454,7 @@ body:has(#dialog.rt-bottom-sheet[open]){overflow:hidden}
 :is(#app,.ds-preview) .rt-request-card h2{font-size:22px;line-height:1.4;letter-spacing:-.4px;overflow-wrap:anywhere;color:var(--rt-ink)}
 :is(#app,.ds-preview) .rt-request-region{display:flex;align-items:flex-start;gap:var(--rt-space-2);font-size:15px;line-height:1.6;color:var(--rt-ink);overflow-wrap:anywhere}
 :is(#app,.ds-preview) .rt-request-region .rt-icon{flex-shrink:0;margin-top:3px;color:var(--rt-muted)}
-:is(#app,.ds-preview) .rt-request-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--rt-space-3);padding:var(--rt-space-4);border-radius:var(--rt-radius-control);background:var(--rt-subtle)}
+:is(#app,.ds-preview) .rt-request-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--rt-space-3);padding:var(--rt-space-4);border-radius:var(--rt-radius-control);background:var(--rt-subtle)}
 :is(#app,.ds-preview) .rt-request-facts dt{font-size:12px;line-height:1.5;color:var(--rt-muted);margin:0 0 var(--rt-space-1)}
 :is(#app,.ds-preview) .rt-request-facts dd{font-size:15px;line-height:1.5;font-weight:600;color:var(--rt-ink);margin:0;overflow-wrap:anywhere}
 :is(#app,.ds-preview) .rt-request-card .rt-card-actions{margin:0}
@@ -602,7 +602,7 @@ body:has(#app .rt-request-inbox){background:var(--rt-gray-50);box-shadow:none}
 :is(#app,.ds-preview) .rt-matching-actions{display:flex;gap:var(--rt-space-3);align-items:center;justify-content:flex-end;flex-wrap:wrap;padding-top:var(--rt-space-2);border-top:1px solid var(--rt-border)}
 :is(#app,.ds-preview) .rt-matching-actions>.rt-inline-action:first-child:not(:last-child){margin-right:auto}
 :is(#app,#dialog,.ds-preview) .btn.rt-inline-action{display:inline-flex;align-items:center;justify-content:center;gap:var(--rt-space-1);width:auto;max-width:100%;flex:0 1 auto;min-height:44px;margin:0;padding:var(--rt-space-2) 0;border:0;border-radius:0;background:none;color:var(--rt-muted);box-shadow:none;text-shadow:none;font-size:var(--rt-caption-size);font-weight:500}
-:is(#app,#dialog,.ds-preview) .btn.rt-inline-action:hover{color:var(--rt-ink);background:none;transform:none}
+:is(#app,#dialog,.ds-preview) .btn.rt-inline-action:not(:disabled):not([aria-disabled=true]):is(:hover,:active,[data-preview-state=hover],[data-preview-state=pressed]){color:var(--rt-primary);background:transparent;box-shadow:none;filter:none;transform:none}
 :is(#app,#dialog,.ds-preview) .btn.rt-inline-action:focus-visible{outline:2px solid var(--rt-blue-600);outline-offset:3px}
 body:has(.rt-request-inbox) #app .mobiletabs{background:var(--rt-surface);box-shadow:none;border-top:1px solid var(--rt-border)}
 
@@ -646,7 +646,7 @@ body:has(.rt-request-inbox) #app .mobiletabs{background:var(--rt-surface);box-sh
 /* Compact agreement group shared by review forms. */
 :is(#app,#dialog,.ds-preview) .rt-consent-list{display:grid;gap:var(--rt-space-2);margin:0}
 :is(#app,#dialog,.ds-preview) .rt-consent-list .check{display:flex;align-items:flex-start;gap:var(--rt-space-2);margin:0;padding:var(--rt-space-2) 0;min-height:44px;box-sizing:border-box;font-size:13px;font-weight:400;line-height:1.5}
-:is(#app,#dialog,.ds-preview) .rt-consent-list .check input{flex-shrink:0;margin:3px 0 0}
+:is(#app,#dialog,.ds-preview) .rt-consent-list .check input{flex:0 0 16px;width:16px;height:16px;min-height:0;padding:0;margin:2px 0 0;accent-color:var(--rt-primary)}
 
 /* Shared detail action shape, including two-action rows and fixed footers. */
 :is(#app,.ds-preview) .rt-card-actions.rt-card-actions-equal>.btn.secondary,
@@ -1127,3 +1127,151 @@ body[data-route=trips] #main>.trip-list-section:first-of-type{margin-top:0}
 .rt-floating-menu-item .rt-icon{width:24px;height:24px;stroke-width:1.8}
 :is(#dialog,.ds-preview) .rt-floating-menu-panel .rt-floating-menu-item:is(:hover,:focus-visible){background:var(--rt-blue-50)}
 #dialog[data-kind="floating-menu"]::backdrop{background:color-mix(in srgb,var(--rt-gray-900) 36%,transparent);backdrop-filter:none}
+
+/* Shared searchable multiple-choice field for long country and language lists. */
+:is(#app,#dialog,.ds-preview) .rt-choice-picker{min-width:0;margin:var(--rt-space-4) 0;padding:0;border:0}
+:is(#app,#dialog,.ds-preview) .rt-choice-picker legend{font-weight:600;font-size:var(--rt-body-size)}
+:is(#app,#dialog,.ds-preview) .rt-choice-picker summary{cursor:pointer;padding:var(--rt-space-3);border:1px solid var(--rt-border);border-radius:var(--rt-radius-control);overflow-wrap:anywhere}
+:is(#app,#dialog,.ds-preview) .rt-choice-picker-list{display:grid;gap:var(--rt-space-2);max-height:240px;overflow-y:auto;margin-top:var(--rt-space-2)}
+:is(#app,#dialog,.ds-preview) .rt-choice-picker [hidden]{display:none}
+
+:is(#app,#dialog,.ds-preview) .rt-choice-picker details[open]>summary{display:none}
+:is(#app,#dialog,.ds-preview) .rt-choice-picker-search{position:relative}
+:is(#app,#dialog,.ds-preview) .rt-choice-picker-search input{width:100%;margin:0;padding-right:48px}
+:is(#app,#dialog,.ds-preview) .rt-choice-picker-search>.iconbtn{position:absolute;right:2px;top:50%;transform:translateY(-50%);width:40px;height:40px;min-height:40px;background:transparent;border:0;box-shadow:none}
+
+/* Shared proposal card: readable totals and a full-width detail action. */
+:is(#app,.ds-preview) .card.rt-proposal-card{gap:var(--rt-space-4);padding:var(--rt-space-5);box-shadow:none}
+:is(#app,.ds-preview) .rt-proposal-card > .proposal-description{margin:0;font-size:14px;line-height:1.6;color:var(--rt-muted);overflow-wrap:anywhere}
+:is(#app,.ds-preview) .rt-proposal-total{display:flex;align-items:baseline;flex-wrap:wrap;gap:var(--rt-space-2);padding-top:var(--rt-space-4);border-top:1px solid var(--rt-border)}
+:is(#app,.ds-preview) .rt-proposal-total > span{font-size:14px;color:var(--rt-muted)}
+:is(#app,.ds-preview) .rt-proposal-total > strong{margin-left:auto;font-size:24px;line-height:1.4;color:var(--rt-ink);overflow-wrap:anywhere}
+:is(#app,.ds-preview) .rt-proposal-total > p{width:100%;margin:0;font-size:12px;line-height:1.5;color:var(--rt-muted)}
+:is(#app,.ds-preview) .rt-proposal-card > .proposal-validity{margin:0;font-size:12px}
+:is(#app,.ds-preview) .card.rt-proposal-card > .btn{width:100%;align-self:stretch;margin:0;min-height:48px;border-radius:var(--rt-radius-control);box-shadow:none}
+
+/* Shared journey detail: flat sections and a readable cost breakdown. */
+:is(#app,.ds-preview) .rt-journey-detail :is(.journey-facts,.journey-price){padding:var(--rt-space-5) 0 0;margin:var(--rt-space-5) 0 0;border:0;border-top:1px solid var(--rt-border);border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none}
+:is(#app,.ds-preview) .rt-journey-detail .journey-facts>div{gap:var(--rt-space-4);align-items:baseline}
+:is(#app,.ds-preview) .rt-journey-detail .journey-facts span{flex:1;min-width:0;white-space:normal;color:var(--rt-muted)}
+:is(#app,.ds-preview) .rt-journey-detail .journey-facts strong{flex:1;min-width:0;color:var(--rt-ink);font-weight:500}
+:is(#app,.ds-preview) .rt-traveler-notes{margin-top:var(--rt-space-5);padding-top:var(--rt-space-5);border-top:1px solid var(--rt-border)}
+:is(#app,.ds-preview) .rt-traveler-notes h3{margin:0 0 var(--rt-space-2)}
+:is(#app,.ds-preview) .rt-traveler-notes p{margin:0}
+:is(#app,.ds-preview) .rt-journey-detail .journey-price>span{font-size:14px;color:var(--rt-ink);font-weight:600}
+:is(#app,.ds-preview) .rt-journey-detail .journey-price>strong{display:block;margin:var(--rt-space-2) 0;font-size:26px;line-height:1.3;color:var(--rt-ink);overflow-wrap:anywhere}
+:is(#app,.ds-preview) .rt-journey-detail .journey-price>p{margin:0;font-size:13px;line-height:1.6}
+:is(#app,.ds-preview) .rt-cost-breakdown{display:grid;gap:var(--rt-space-2);margin:var(--rt-space-4) 0;font-size:14px;line-height:1.6;color:var(--rt-ink)}
+:is(#app,.ds-preview) .rt-cost-breakdown>div{display:grid;grid-template-columns:minmax(72px,auto) 1fr;gap:var(--rt-space-3)}
+:is(#app,.ds-preview) .rt-cost-breakdown dt{font-weight:500}
+:is(#app,.ds-preview) .rt-cost-breakdown dd{margin:0;overflow-wrap:anywhere}
+
+/* Shared refund status card: one surface, state first, fee amount then next action. */
+:is(#app,.ds-preview) .rt-refund-card{display:flex;flex-direction:column;gap:var(--rt-space-4)}
+:is(#app,.ds-preview) .rt-refund-heading{display:flex;align-items:center;justify-content:space-between;gap:var(--rt-space-3);flex-wrap:wrap}
+:is(#app,.ds-preview) .rt-refund-card :is(h2,h3,p,dl){margin:0}
+:is(#app,.ds-preview) .rt-refund-heading h2{font-size:18px;line-height:1.5}
+:is(#app,.ds-preview) .rt-refund-amount{display:flex;flex-direction:column;gap:var(--rt-space-1)}
+:is(#app,.ds-preview) .rt-refund-amount dt{font-size:13px;color:var(--rt-muted)}
+:is(#app,.ds-preview) .rt-refund-amount dd{margin:0;font-size:26px;line-height:1.4;font-weight:700;color:var(--rt-ink);overflow-wrap:anywhere}
+:is(#app,.ds-preview) .rt-refund-note{padding-top:var(--rt-space-4);border-top:1px solid var(--rt-border)}
+:is(#app,.ds-preview) .rt-refund-note h3{font-size:14px;margin-bottom:var(--rt-space-2)}
+:is(#app,.ds-preview) .rt-refund-card .rt-card-actions{margin:0}
+:is(#app,.ds-preview) .rt-refund-card .rt-card-actions .btn{width:100%;justify-content:center}
+
+/* Bounded edit dialogs keep actions visible while fields scroll. */
+#dialog:has(.rt-edit-dialog){padding:0;overflow:hidden}
+:is(#dialog,.ds-preview) .rt-edit-dialog{display:flex;flex-direction:column;max-height: min(85dvh,720px);min-height:0}
+:is(#dialog,.ds-preview) .rt-edit-dialog-head{padding:var(--rt-space-5) var(--rt-space-5) var(--rt-space-4);flex:none}
+#dialog .rt-edit-dialog-head h2{margin:0;font-size:18px}
+:is(#dialog,.ds-preview) .rt-edit-dialog-body{display:flex;flex-direction:column;gap:var(--rt-space-5);overflow-y:auto;min-height:0;padding:0 var(--rt-space-5) var(--rt-space-5);overscroll-behavior:contain}
+#dialog .rt-edit-dialog-body > :is(label,fieldset,.mate-field){margin:0;min-width:0}
+:is(#dialog,.ds-preview) .rt-edit-dialog-footer{flex:none;border-top:1px solid var(--rt-border);padding:var(--rt-space-4) var(--rt-space-5);background:var(--rt-surface)}
+#dialog .rt-edit-dialog-footer .buttons{display:grid;grid-template-columns:1fr 2fr;gap:var(--rt-space-2);margin:0}
+#dialog .rt-edit-dialog-footer .error:empty{display:none}
+#dialog .rt-edit-dialog-footer .error{margin:0 0 var(--rt-space-3)}
+:is(#app,#dialog,.ds-preview) .rt-selection-chips{display:flex;flex-wrap:wrap;gap:var(--rt-space-2);margin-bottom:var(--rt-space-3)}
+:is(#app,#dialog,.ds-preview) .rt-selection-chips:empty{display:none}
+:is(#app,#dialog,.ds-preview) .rt-selection-chip{display:inline-flex;align-items:center;gap:var(--rt-space-2);min-height:44px;padding:var(--rt-space-2) var(--rt-space-3);border:1px solid var(--rt-primary);border-radius:var(--rt-radius-control);background:var(--rt-selected);color:var(--rt-primary);font-size:14px;box-shadow:none}
+:is(#app,#dialog,.ds-preview) .rt-choice-picker--chips .rt-multi-choice > span{justify-content:flex-start;gap:var(--rt-space-2)}
+:is(#app,#dialog,.ds-preview) .rt-choice-picker--chips input:not(:checked) + span .rt-icon{visibility:hidden}
+
+/* Shared responsive contract: facts remain readable, navigation stays inside its surface. */
+:is(#app,.ds-preview) .rt-journey-detail .journey-facts{grid-template-columns:minmax(0,1fr)}
+:is(#app,.ds-preview) .rt-journey-detail .journey-facts>div{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:var(--rt-space-3)}
+:is(#app,.ds-preview) .rt-journey-detail .journey-facts :is(span,strong){word-break:normal;overflow-wrap:break-word;margin:0}
+:is(#app,.ds-preview) :is(.trip-mode-tabs button,.rt-segmented-tabs>a){min-width:0;flex:1 1 0;word-break:normal;overflow-wrap:normal}
+:is(#app,.ds-preview) :is(.trip-mode-tabs button,.rt-segmented-tabs>a) :is(.badge,.trip-request-count,.rt-icon){flex-shrink:0}
+:is(#app,.ds-preview) .rt-tab-label{min-width:0;word-break:normal;overflow-wrap:normal}
+@media(max-width:360px){
+ :is(#app,.ds-preview) .trip-mode-tabs button{gap:var(--rt-space-1);padding-inline:var(--rt-space-2)}
+ :is(#app,.ds-preview) .trip-mode-tabs button>.rt-icon{display:none}
+ :is(#app,.ds-preview) .rt-segmented-tabs>a{gap:var(--rt-space-1)}
+}
+@media(max-width:760px){
+ body[data-surface=admin] .adminlayout{grid-template-columns:minmax(0,1fr);min-width:0}
+ body[data-surface=admin] :is(.rt-admin-sidebar,.rt-admin-menu,.rt-admin-content){min-width:0;max-width:100%}
+ body[data-surface=admin] .rt-admin-breadcrumb{flex-wrap:wrap}
+ body[data-surface=admin] #app .rt-admin-filter label{min-width:0;max-width:100%;box-sizing:border-box}
+ body[data-surface=admin] #app .rt-admin-filter label:first-of-type{flex:1 1 100%;width:100%}
+ body[data-surface=admin] .rt-admin-detail-toolbar{flex-wrap:wrap;gap:var(--rt-space-3)}
+}
+@media(max-width:480px){
+ body[data-surface=admin] .rt-admin-detail .rt-admin-info-row{grid-template-columns:minmax(100px,40%) minmax(0,1fr)}
+ body[data-surface=admin] .rt-admin-info-row dt{word-break:normal;overflow-wrap:normal}
+}
+
+/* Shared immediate-save preference switch: 44px keyboard/touch target. */
+:is(#dialog,.ds-preview) .rt-preference-row--switch{justify-content:space-between;cursor:default;gap:var(--rt-space-4)}
+:is(#dialog,.ds-preview) .rt-preference-list>div+div{border-top:1px solid var(--rt-border)}
+:is(#app,#dialog,.ds-preview) .rt-switch{position:relative;flex:0 0 48px;width:48px;min-height:44px;padding:0;border:0;background:transparent;box-shadow:none;cursor:pointer;border-radius:var(--rt-radius-pill)}
+:is(#app,#dialog,.ds-preview) .rt-switch::before{content:"";position:absolute;inset:8px 0;background:var(--rt-border);border-radius:var(--rt-radius-pill)}
+:is(#app,#dialog,.ds-preview) .rt-switch::after{content:"";position:absolute;top:11px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--rt-surface);transition:transform .15s}
+:is(#app,#dialog,.ds-preview) .rt-switch[aria-checked="true"]::before{background:var(--rt-primary)}
+:is(#app,#dialog,.ds-preview) .rt-switch[aria-checked="true"]::after{transform:translateX(20px)}
+:is(#app,#dialog,.ds-preview) .rt-switch:focus-visible{outline:2px solid var(--rt-primary);outline-offset:2px}
+:is(#dialog,.ds-preview) .rt-preference-dialog [role="status"]:empty{display:none}
+@media(prefers-reduced-motion:reduce){:is(#app,#dialog,.ds-preview) .rt-switch::after{transition:none}}
+
+/* Compact two-choice account mode selector in the My header. */
+:is(#app,.ds-preview) .rt-mode-switch-inline{display:inline-flex;align-items:center;gap:var(--rt-space-1);padding:var(--rt-space-1);margin:0;border:0;border-radius:var(--rt-radius-pill);background:var(--rt-gray-100);box-shadow:none}
+:is(#app,.ds-preview) .rt-mode-switch-inline>button{display:flex;align-items:center;justify-content:center;min-width:76px;min-height:36px;padding:var(--rt-space-2) var(--rt-space-3);border:0;border-radius:var(--rt-radius-pill);background:transparent;color:var(--rt-muted);font:inherit;font-size:13px;font-weight:600;line-height:1.4;box-shadow:none;cursor:pointer}
+:is(#app,.ds-preview) .rt-mode-switch-inline>button[aria-pressed="true"]{background:var(--rt-surface);color:var(--rt-primary);box-shadow:none}
+:is(#app,.ds-preview) .rt-mode-switch-inline>button:focus-visible{outline:2px solid var(--rt-primary);outline-offset:2px}
+
+:is(#app,.ds-preview) .rt-mode-header{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:var(--rt-space-1)}
+:is(#app,.ds-preview) .rt-mode-header>.rt-mode-switch-inline{grid-column:2;grid-row:1;justify-self:center}
+:is(#app,.ds-preview) .rt-mode-header>.my-settings-button{grid-column:3;grid-row:1;justify-self:end}
+
+/* Consent document link is independent from the required checkbox. */
+:is(#app,#dialog,.ds-preview) .rt-consent-list .rt-consent-link{display:inline;min-height:0;width:auto;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;box-shadow:none;cursor:pointer}
+:is(#app,#dialog,.ds-preview) .rt-consent-list .rt-consent-link:hover{color:var(--rt-primary);background:transparent;box-shadow:none;transform:none}
+:is(#app,#dialog,.ds-preview) .rt-consent-list .rt-consent-link:focus-visible{outline:2px solid var(--rt-primary);outline-offset:3px}
+
+/* Consent rows share one rhythm, including optional marketing consent. */
+:is(#app,#dialog,.ds-preview) .rt-consent-list .check>span{min-width:0;flex:1;line-height:1.5}
+:is(#dialog,.ds-preview) .rt-consent-dialog>h2{margin:0}
+:is(#dialog,.ds-preview) .rt-consent-dialog>.buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--rt-space-2);margin-top:var(--rt-space-2)}
+:is(#dialog,.ds-preview) .rt-consent-dialog>.buttons>.btn{width:100%;min-width:0;margin:0;padding-inline:var(--rt-space-3)}
+
+:is(#dialog,.ds-preview) .rt-consent-dialog>.rt-consent-list{gap:var(--rt-space-1)}
+:is(#dialog,.ds-preview) .rt-consent-dialog>.rt-consent-list>.check{min-height:32px;padding:var(--rt-space-1) 0}
+
+/* Compact informational prompt: avoid stacked text margins and grid gaps. */
+:is(#dialog,.ds-preview) .rt-prompt-dialog{gap:var(--rt-space-2)}
+:is(#dialog,.ds-preview) .rt-prompt-dialog>h2,:is(#dialog,.ds-preview) .rt-prompt-dialog>p{margin:0}
+:is(#dialog,.ds-preview) .rt-prompt-dialog>.buttons{margin-top:var(--rt-space-3)}
+
+/* Shared page title with a trailing action. */
+:is(#app,.ds-preview) .pagehead.rt-pagehead-actions{flex-direction:row;align-items:center;justify-content:space-between;gap:var(--rt-space-3)}
+:is(#app,.ds-preview) .rt-pagehead-actions>.buttons{flex-shrink:0;margin:0}
+
+/* Shared form heading and supporting copy. */
+:is(#app,#dialog,.ds-preview) .rt-form-intro{display:grid;gap:var(--rt-space-1);margin-bottom:var(--rt-space-3)}
+:is(#app,#dialog,.ds-preview) .rt-form-intro>h1{margin-bottom:0}
+:is(#app,#dialog,.ds-preview) .rt-form-intro>.hint{margin:0}
+
+/* Day headings are separate from numbered itinerary stops. */
+:is(#app,.ds-preview) .rt-itinerary-day{margin-top:var(--rt-space-5)}
+:is(#app,.ds-preview) .rt-itinerary-day>h3{margin:0;font-size:16px;line-height:1.5;color:var(--rt-blue-800)}
+:is(#app,.ds-preview) .rt-itinerary-day>.journey-plan{margin-top:var(--rt-space-3)}
