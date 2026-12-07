@@ -1014,7 +1014,7 @@
     {
       "kind": "이동",
       "target": "guides",
-      "state": "proposals",
+      "state": "waiting",
       "destination": "#guides",
       "effect": "현재 데이터를 유지하고 표시된 주소로 이동; 상태를 새로 생성하거나 완료 처리하지 않음",
       "source": "link:#guides",
@@ -1029,7 +1029,8 @@
         "global-seoul",
         "global-tokyo",
         "global-bangkok",
-        "global-paris"
+        "global-paris",
+        "push-prompt"
       ],
       "labels": {
         "ko": {
@@ -1062,6 +1063,9 @@
           ],
           "global-paris": [
             "이전 화면으로"
+          ],
+          "push-prompt": [
+            "이전 화면으로"
           ]
         },
         "en": {
@@ -1094,6 +1098,9 @@
           ],
           "global-paris": [
             "Go back"
+          ],
+          "push-prompt": [
+            "Go back"
           ]
         }
       },
@@ -1109,7 +1116,8 @@
           "global-seoul": "#guides",
           "global-tokyo": "#guides",
           "global-bangkok": "#guides",
-          "global-paris": "#guides"
+          "global-paris": "#guides",
+          "push-prompt": "#guides"
         },
         "en": {
           "none": "#guides",
@@ -1121,7 +1129,8 @@
           "global-seoul": "#guides",
           "global-tokyo": "#guides",
           "global-bangkok": "#guides",
-          "global-paris": "#guides"
+          "global-paris": "#guides",
+          "push-prompt": "#guides"
         }
       },
       "previewStates": {
@@ -1134,10 +1143,11 @@
         "global-seoul": "proposals",
         "global-tokyo": "proposals",
         "global-bangkok": "proposals",
-        "global-paris": "proposals"
+        "global-paris": "proposals",
+        "push-prompt": "waiting"
       },
       "trigger": "이전 화면으로",
-      "condition": "노출 상태: 견적 요청 전, 제안 대기 중, 제안 도착, 요청 마감, 메이트 선택 완료, 비회원 · 가입 안내, 서울 · 복수 제안 비교, 도쿄 · 복수 제안 비교, 방콕 · 복수 제안 비교, 파리 · 복수 제안 비교"
+      "condition": "노출 상태: 견적 요청 전, 제안 대기 중, 제안 도착, 요청 마감, 메이트 선택 완료, 비회원 · 가입 안내, 서울 · 복수 제안 비교, 도쿄 · 복수 제안 비교, 방콕 · 복수 제안 비교, 파리 · 복수 제안 비교, 첫 요청 후 알림 안내"
     },
     {
       "kind": "이동",
@@ -1205,7 +1215,8 @@
         "global-seoul",
         "global-tokyo",
         "global-bangkok",
-        "global-paris"
+        "global-paris",
+        "push-prompt"
       ],
       "labels": {
         "ko": {
@@ -1238,6 +1249,9 @@
           ],
           "global-paris": [
             "발견"
+          ],
+          "push-prompt": [
+            "발견"
           ]
         },
         "en": {
@@ -1270,6 +1284,9 @@
           ],
           "global-paris": [
             "Discover"
+          ],
+          "push-prompt": [
+            "Discover"
           ]
         }
       },
@@ -1285,7 +1302,8 @@
           "global-seoul": "#home",
           "global-tokyo": "#home",
           "global-bangkok": "#home",
-          "global-paris": "#home"
+          "global-paris": "#home",
+          "push-prompt": "#home"
         },
         "en": {
           "none": "#home",
@@ -1297,7 +1315,8 @@
           "global-seoul": "#home",
           "global-tokyo": "#home",
           "global-bangkok": "#home",
-          "global-paris": "#home"
+          "global-paris": "#home",
+          "push-prompt": "#home"
         }
       },
       "previewStates": {
@@ -1310,10 +1329,11 @@
         "global-seoul": "guest",
         "global-tokyo": "guest",
         "global-bangkok": "guest",
-        "global-paris": "guest"
+        "global-paris": "guest",
+        "push-prompt": "guest"
       },
       "trigger": "발견",
-      "condition": "노출 상태: 견적 요청 전, 제안 대기 중, 제안 도착, 요청 마감, 메이트 선택 완료, 비회원 · 가입 안내, 서울 · 복수 제안 비교, 도쿄 · 복수 제안 비교, 방콕 · 복수 제안 비교, 파리 · 복수 제안 비교"
+      "condition": "노출 상태: 견적 요청 전, 제안 대기 중, 제안 도착, 요청 마감, 메이트 선택 완료, 비회원 · 가입 안내, 서울 · 복수 제안 비교, 도쿄 · 복수 제안 비교, 방콕 · 복수 제안 비교, 파리 · 복수 제안 비교, 첫 요청 후 알림 안내"
     },
     {
       "kind": "이동",
@@ -1333,7 +1353,8 @@
         "global-seoul",
         "global-tokyo",
         "global-bangkok",
-        "global-paris"
+        "global-paris",
+        "push-prompt"
       ],
       "labels": {
         "ko": {
@@ -1366,6 +1387,9 @@
           ],
           "global-paris": [
             "내 여행"
+          ],
+          "push-prompt": [
+            "내 여행"
           ]
         },
         "en": {
@@ -1398,6 +1422,9 @@
           ],
           "global-paris": [
             "My trips"
+          ],
+          "push-prompt": [
+            "My trips"
           ]
         }
       },
@@ -1413,7 +1440,8 @@
           "global-seoul": "#trips",
           "global-tokyo": "#trips",
           "global-bangkok": "#trips",
-          "global-paris": "#trips"
+          "global-paris": "#trips",
+          "push-prompt": "#trips"
         },
         "en": {
           "none": "#trips",
@@ -1425,7 +1453,8 @@
           "global-seoul": "#trips",
           "global-tokyo": "#trips",
           "global-bangkok": "#trips",
-          "global-paris": "#trips"
+          "global-paris": "#trips",
+          "push-prompt": "#trips"
         }
       },
       "previewStates": {
@@ -1438,15 +1467,16 @@
         "global-seoul": "upcoming",
         "global-tokyo": "upcoming",
         "global-bangkok": "upcoming",
-        "global-paris": "upcoming"
+        "global-paris": "upcoming",
+        "push-prompt": "upcoming"
       },
       "trigger": "내 여행",
-      "condition": "노출 상태: 견적 요청 전, 제안 대기 중, 제안 도착, 요청 마감, 메이트 선택 완료, 비회원 · 가입 안내, 서울 · 복수 제안 비교, 도쿄 · 복수 제안 비교, 방콕 · 복수 제안 비교, 파리 · 복수 제안 비교"
+      "condition": "노출 상태: 견적 요청 전, 제안 대기 중, 제안 도착, 요청 마감, 메이트 선택 완료, 비회원 · 가입 안내, 서울 · 복수 제안 비교, 도쿄 · 복수 제안 비교, 방콕 · 복수 제안 비교, 파리 · 복수 제안 비교, 첫 요청 후 알림 안내"
     },
     {
       "kind": "이동",
       "target": "guides",
-      "state": "proposals",
+      "state": "waiting",
       "destination": "#guides",
       "effect": "현재 데이터를 유지하고 표시된 주소로 이동; 상태를 새로 생성하거나 완료 처리하지 않음",
       "source": "link:#guides",
@@ -1461,7 +1491,8 @@
         "global-seoul",
         "global-tokyo",
         "global-bangkok",
-        "global-paris"
+        "global-paris",
+        "push-prompt"
       ],
       "labels": {
         "ko": {
@@ -1494,6 +1525,9 @@
           ],
           "global-paris": [
             "메이트"
+          ],
+          "push-prompt": [
+            "메이트"
           ]
         },
         "en": {
@@ -1526,6 +1560,9 @@
           ],
           "global-paris": [
             "Mates"
+          ],
+          "push-prompt": [
+            "Mates"
           ]
         }
       },
@@ -1541,7 +1578,8 @@
           "global-seoul": "#guides",
           "global-tokyo": "#guides",
           "global-bangkok": "#guides",
-          "global-paris": "#guides"
+          "global-paris": "#guides",
+          "push-prompt": "#guides"
         },
         "en": {
           "none": "#guides",
@@ -1553,7 +1591,8 @@
           "global-seoul": "#guides",
           "global-tokyo": "#guides",
           "global-bangkok": "#guides",
-          "global-paris": "#guides"
+          "global-paris": "#guides",
+          "push-prompt": "#guides"
         }
       },
       "previewStates": {
@@ -1566,10 +1605,11 @@
         "global-seoul": "proposals",
         "global-tokyo": "proposals",
         "global-bangkok": "proposals",
-        "global-paris": "proposals"
+        "global-paris": "proposals",
+        "push-prompt": "waiting"
       },
       "trigger": "메이트",
-      "condition": "노출 상태: 견적 요청 전, 제안 대기 중, 제안 도착, 요청 마감, 메이트 선택 완료, 비회원 · 가입 안내, 서울 · 복수 제안 비교, 도쿄 · 복수 제안 비교, 방콕 · 복수 제안 비교, 파리 · 복수 제안 비교"
+      "condition": "노출 상태: 견적 요청 전, 제안 대기 중, 제안 도착, 요청 마감, 메이트 선택 완료, 비회원 · 가입 안내, 서울 · 복수 제안 비교, 도쿄 · 복수 제안 비교, 방콕 · 복수 제안 비교, 파리 · 복수 제안 비교, 첫 요청 후 알림 안내"
     },
     {
       "kind": "이동",
@@ -1589,7 +1629,8 @@
         "global-seoul",
         "global-tokyo",
         "global-bangkok",
-        "global-paris"
+        "global-paris",
+        "push-prompt"
       ],
       "labels": {
         "ko": {
@@ -1622,6 +1663,9 @@
           ],
           "global-paris": [
             "채팅"
+          ],
+          "push-prompt": [
+            "채팅"
           ]
         },
         "en": {
@@ -1654,6 +1698,9 @@
           ],
           "global-paris": [
             "Chats"
+          ],
+          "push-prompt": [
+            "Chats"
           ]
         }
       },
@@ -1669,7 +1716,8 @@
           "global-seoul": "#messages",
           "global-tokyo": "#messages",
           "global-bangkok": "#messages",
-          "global-paris": "#messages"
+          "global-paris": "#messages",
+          "push-prompt": "#messages"
         },
         "en": {
           "none": "#messages",
@@ -1681,7 +1729,8 @@
           "global-seoul": "#messages",
           "global-tokyo": "#messages",
           "global-bangkok": "#messages",
-          "global-paris": "#messages"
+          "global-paris": "#messages",
+          "push-prompt": "#messages"
         }
       },
       "previewStates": {
@@ -1694,10 +1743,11 @@
         "global-seoul": "none",
         "global-tokyo": "none",
         "global-bangkok": "none",
-        "global-paris": "none"
+        "global-paris": "none",
+        "push-prompt": "none"
       },
       "trigger": "채팅",
-      "condition": "노출 상태: 견적 요청 전, 제안 대기 중, 제안 도착, 요청 마감, 메이트 선택 완료, 비회원 · 가입 안내, 서울 · 복수 제안 비교, 도쿄 · 복수 제안 비교, 방콕 · 복수 제안 비교, 파리 · 복수 제안 비교"
+      "condition": "노출 상태: 견적 요청 전, 제안 대기 중, 제안 도착, 요청 마감, 메이트 선택 완료, 비회원 · 가입 안내, 서울 · 복수 제안 비교, 도쿄 · 복수 제안 비교, 방콕 · 복수 제안 비교, 파리 · 복수 제안 비교, 첫 요청 후 알림 안내"
     },
     {
       "kind": "이동",
@@ -1717,7 +1767,8 @@
         "global-seoul",
         "global-tokyo",
         "global-bangkok",
-        "global-paris"
+        "global-paris",
+        "push-prompt"
       ],
       "labels": {
         "ko": {
@@ -1750,6 +1801,9 @@
           ],
           "global-paris": [
             "마이"
+          ],
+          "push-prompt": [
+            "마이"
           ]
         },
         "en": {
@@ -1782,6 +1836,9 @@
           ],
           "global-paris": [
             "My account"
+          ],
+          "push-prompt": [
+            "My account"
           ]
         }
       },
@@ -1797,7 +1854,8 @@
           "global-seoul": "#account",
           "global-tokyo": "#account",
           "global-bangkok": "#account",
-          "global-paris": "#account"
+          "global-paris": "#account",
+          "push-prompt": "#account"
         },
         "en": {
           "none": "#account",
@@ -1809,7 +1867,8 @@
           "global-seoul": "#account",
           "global-tokyo": "#account",
           "global-bangkok": "#account",
-          "global-paris": "#account"
+          "global-paris": "#account",
+          "push-prompt": "#account"
         }
       },
       "previewStates": {
@@ -1822,10 +1881,11 @@
         "global-seoul": "member",
         "global-tokyo": "member",
         "global-bangkok": "member",
-        "global-paris": "member"
+        "global-paris": "member",
+        "push-prompt": "member"
       },
       "trigger": "마이",
-      "condition": "노출 상태: 견적 요청 전, 제안 대기 중, 제안 도착, 요청 마감, 메이트 선택 완료, 비회원 · 가입 안내, 서울 · 복수 제안 비교, 도쿄 · 복수 제안 비교, 방콕 · 복수 제안 비교, 파리 · 복수 제안 비교"
+      "condition": "노출 상태: 견적 요청 전, 제안 대기 중, 제안 도착, 요청 마감, 메이트 선택 완료, 비회원 · 가입 안내, 서울 · 복수 제안 비교, 도쿄 · 복수 제안 비교, 방콕 · 복수 제안 비교, 파리 · 복수 제안 비교, 첫 요청 후 알림 안내"
     },
     {
       "target": "requested",
@@ -1840,7 +1900,8 @@
         "global-seoul",
         "global-tokyo",
         "global-bangkok",
-        "global-paris"
+        "global-paris",
+        "push-prompt"
       ],
       "labels": {
         "ko": {
@@ -1861,6 +1922,9 @@
           ],
           "global-paris": [
             "제안 받기 종료하기"
+          ],
+          "push-prompt": [
+            "제안 받기 종료하기"
           ]
         },
         "en": {
@@ -1881,6 +1945,9 @@
           ],
           "global-paris": [
             "Stop receiving proposals"
+          ],
+          "push-prompt": [
+            "Stop receiving proposals"
           ]
         }
       },
@@ -1892,7 +1959,8 @@
           "global-seoul": "#requested",
           "global-tokyo": "#requested",
           "global-bangkok": "#requested",
-          "global-paris": "#requested"
+          "global-paris": "#requested",
+          "push-prompt": "#requested"
         },
         "en": {
           "waiting": "#requested",
@@ -1900,7 +1968,8 @@
           "global-seoul": "#requested",
           "global-tokyo": "#requested",
           "global-bangkok": "#requested",
-          "global-paris": "#requested"
+          "global-paris": "#requested",
+          "push-prompt": "#requested"
         }
       },
       "previewStates": {
@@ -1909,10 +1978,11 @@
         "global-seoul": "closed",
         "global-tokyo": "closed",
         "global-bangkok": "closed",
-        "global-paris": "closed"
+        "global-paris": "closed",
+        "push-prompt": "closed"
       },
       "trigger": "제안 받기 종료하기",
-      "condition": "노출 상태: 제안 대기 중, 제안 도착, 서울 · 복수 제안 비교, 도쿄 · 복수 제안 비교, 방콕 · 복수 제안 비교, 파리 · 복수 제안 비교"
+      "condition": "노출 상태: 제안 대기 중, 제안 도착, 서울 · 복수 제안 비교, 도쿄 · 복수 제안 비교, 방콕 · 복수 제안 비교, 파리 · 복수 제안 비교, 첫 요청 후 알림 안내"
     },
     {
       "kind": "이동",
@@ -2290,6 +2360,74 @@
       },
       "trigger": "조금 더 둘러보기",
       "condition": "노출 상태: 비회원 · 가입 안내"
+    },
+    {
+      "kind": "화면 내 변경",
+      "target": null,
+      "state": null,
+      "effect": "알림 안내를 닫고 여행 요청을 유지한다. 자동으로 다시 묻지 않는다.",
+      "source": "action:push-later",
+      "common": false,
+      "sourceStates": [
+        "push-prompt"
+      ],
+      "labels": {
+        "ko": {
+          "push-prompt": [
+            "나중에"
+          ]
+        },
+        "en": {
+          "push-prompt": [
+            "Not now"
+          ]
+        }
+      },
+      "disabledStates": [],
+      "destinations": {
+        "ko": {
+          "push-prompt": ""
+        },
+        "en": {
+          "push-prompt": ""
+        }
+      },
+      "trigger": "나중에",
+      "condition": "노출 상태: 첫 요청 후 알림 안내"
+    },
+    {
+      "kind": "화면 내 변경",
+      "target": null,
+      "state": null,
+      "effect": "기기 알림 권한을 요청하고 결과를 표시한다. 여행 요청은 유지한다.",
+      "source": "action:push-enable",
+      "common": false,
+      "sourceStates": [
+        "push-prompt"
+      ],
+      "labels": {
+        "ko": {
+          "push-prompt": [
+            "알림 허용"
+          ]
+        },
+        "en": {
+          "push-prompt": [
+            "Allow notifications"
+          ]
+        }
+      },
+      "disabledStates": [],
+      "destinations": {
+        "ko": {
+          "push-prompt": ""
+        },
+        "en": {
+          "push-prompt": ""
+        }
+      },
+      "trigger": "알림 허용",
+      "condition": "노출 상태: 첫 요청 후 알림 안내"
     }
   ],
   "quote": [
@@ -10764,6 +10902,222 @@
     },
     {
       "kind": "이동",
+      "target": "home",
+      "state": "guest",
+      "effect": "mode=customer 저장 → 해당 모드 홈. 요청·예약 데이터 유지; 승인된 메이트만 전환 가능",
+      "source": "mode:customer",
+      "common": false,
+      "sourceStates": [
+        "member",
+        "pending",
+        "approved",
+        "needs_info",
+        "rejected",
+        "mate",
+        "save-failed",
+        "save-failed-guide"
+      ],
+      "labels": {
+        "ko": {
+          "member": [
+            "여행자"
+          ],
+          "pending": [
+            "여행자"
+          ],
+          "approved": [
+            "여행자"
+          ],
+          "needs_info": [
+            "여행자"
+          ],
+          "rejected": [
+            "여행자"
+          ],
+          "mate": [
+            "여행자"
+          ],
+          "save-failed": [
+            "여행자"
+          ],
+          "save-failed-guide": [
+            "여행자"
+          ]
+        },
+        "en": {
+          "member": [
+            "Traveler"
+          ],
+          "pending": [
+            "Traveler"
+          ],
+          "approved": [
+            "Traveler"
+          ],
+          "needs_info": [
+            "Traveler"
+          ],
+          "rejected": [
+            "Traveler"
+          ],
+          "mate": [
+            "Traveler"
+          ],
+          "save-failed": [
+            "Traveler"
+          ],
+          "save-failed-guide": [
+            "Traveler"
+          ]
+        }
+      },
+      "disabledStates": [],
+      "destinations": {
+        "ko": {
+          "member": "#home",
+          "pending": "#home",
+          "approved": "#home",
+          "needs_info": "#home",
+          "rejected": "#home",
+          "mate": "#home",
+          "save-failed": "#home",
+          "save-failed-guide": "#home"
+        },
+        "en": {
+          "member": "#home",
+          "pending": "#home",
+          "approved": "#home",
+          "needs_info": "#home",
+          "rejected": "#home",
+          "mate": "#home",
+          "save-failed": "#home",
+          "save-failed-guide": "#home"
+        }
+      },
+      "previewStates": {
+        "member": "guest",
+        "pending": "guest",
+        "approved": "guest",
+        "needs_info": "guest",
+        "rejected": "guest",
+        "mate": "guest",
+        "save-failed": "guest",
+        "save-failed-guide": "guest"
+      },
+      "trigger": "여행자",
+      "condition": "노출 상태: 회원 마이, 메이트 심사 중, 메이트 승인 완료, 메이트 보완 요청, 메이트 승인 거절, 메이트 마이, 공통 · 저장 실패, 공통 · 저장 실패 · 메이트"
+    },
+    {
+      "kind": "이동",
+      "target": "guide-desk",
+      "state": "none",
+      "effect": "mode=guide 저장 → 해당 모드 홈. 요청·예약 데이터 유지; 승인된 메이트만 전환 가능",
+      "source": "mode:guide",
+      "common": false,
+      "sourceStates": [
+        "member",
+        "pending",
+        "approved",
+        "needs_info",
+        "rejected",
+        "mate",
+        "save-failed",
+        "save-failed-guide"
+      ],
+      "labels": {
+        "ko": {
+          "member": [
+            "메이트"
+          ],
+          "pending": [
+            "메이트"
+          ],
+          "approved": [
+            "메이트",
+            "메이트 등록 완료메이트로 전환하고 여행 요청을 확인해 보세요."
+          ],
+          "needs_info": [
+            "메이트"
+          ],
+          "rejected": [
+            "메이트"
+          ],
+          "mate": [
+            "메이트"
+          ],
+          "save-failed": [
+            "메이트"
+          ],
+          "save-failed-guide": [
+            "메이트"
+          ]
+        },
+        "en": {
+          "member": [
+            "Mate"
+          ],
+          "pending": [
+            "Mate"
+          ],
+          "approved": [
+            "Mate",
+            "Mate registration approvedSwitch to mate mode to explore trip requests."
+          ],
+          "needs_info": [
+            "Mate"
+          ],
+          "rejected": [
+            "Mate"
+          ],
+          "mate": [
+            "Mate"
+          ],
+          "save-failed": [
+            "Mate"
+          ],
+          "save-failed-guide": [
+            "Mate"
+          ]
+        }
+      },
+      "disabledStates": [],
+      "destinations": {
+        "ko": {
+          "member": "#guide-desk",
+          "pending": "#guide-desk",
+          "approved": "#guide-desk",
+          "needs_info": "#guide-desk",
+          "rejected": "#guide-desk",
+          "mate": "#guide-desk",
+          "save-failed": "#guide-desk",
+          "save-failed-guide": "#guide-desk"
+        },
+        "en": {
+          "member": "#guide-desk",
+          "pending": "#guide-desk",
+          "approved": "#guide-desk",
+          "needs_info": "#guide-desk",
+          "rejected": "#guide-desk",
+          "mate": "#guide-desk",
+          "save-failed": "#guide-desk",
+          "save-failed-guide": "#guide-desk"
+        }
+      },
+      "previewStates": {
+        "member": "none",
+        "pending": "none",
+        "approved": "none",
+        "needs_info": "none",
+        "rejected": "none",
+        "mate": "none",
+        "save-failed": "none",
+        "save-failed-guide": "none"
+      },
+      "trigger": "메이트",
+      "condition": "노출 상태: 회원 마이, 메이트 심사 중, 메이트 승인 완료, 메이트 보완 요청, 메이트 승인 거절, 메이트 마이, 공통 · 저장 실패, 공통 · 저장 실패 · 메이트"
+    },
+    {
+      "kind": "이동",
       "target": "settings",
       "state": "mate",
       "destination": "#settings",
@@ -11026,43 +11380,6 @@
       },
       "trigger": "메이트로 등록하기현지에 사는 누구나, 여행을 함께해요",
       "condition": "노출 상태: 회원 마이, 메이트 심사 중, 메이트 보완 요청, 메이트 승인 거절, 공통 · 저장 실패"
-    },
-    {
-      "kind": "이동",
-      "target": "guide-desk",
-      "state": "none",
-      "effect": "mode=guide 저장 → 해당 모드 홈. 요청·예약 데이터 유지; 승인된 메이트만 전환 가능",
-      "source": "mode:guide",
-      "common": false,
-      "sourceStates": [
-        "approved"
-      ],
-      "labels": {
-        "ko": {
-          "approved": [
-            "메이트 등록 완료메이트로 전환하고 여행 요청을 확인해 보세요."
-          ]
-        },
-        "en": {
-          "approved": [
-            "Mate registration approvedSwitch to mate mode to explore trip requests."
-          ]
-        }
-      },
-      "disabledStates": [],
-      "destinations": {
-        "ko": {
-          "approved": "#guide-desk"
-        },
-        "en": {
-          "approved": "#guide-desk"
-        }
-      },
-      "previewStates": {
-        "approved": "none"
-      },
-      "trigger": "메이트 등록 완료메이트로 전환하고 여행 요청을 확인해 보세요.",
-      "condition": "노출 상태: 메이트 승인 완료"
     },
     {
       "kind": "모달",
@@ -13086,24 +13403,24 @@
       "labels": {
         "ko": {
           "mina": [
-            "콘텐츠 신고·차단"
+            "신고·차단"
           ],
           "jun": [
-            "콘텐츠 신고·차단"
+            "신고·차단"
           ],
           "report": [
-            "콘텐츠 신고·차단"
+            "신고·차단"
           ]
         },
         "en": {
           "mina": [
-            "Report content or block user"
+            "Report or block"
           ],
           "jun": [
-            "Report content or block user"
+            "Report or block"
           ],
           "report": [
-            "Report content or block user"
+            "Report or block"
           ]
         }
       },
@@ -13120,7 +13437,7 @@
           "report": ""
         }
       },
-      "trigger": "콘텐츠 신고·차단",
+      "trigger": "신고·차단",
       "condition": "노출 상태: 미나 프로필, 준 프로필, 메이트 프로필 · 신고 작성"
     },
     {
@@ -23322,7 +23639,6 @@
         "logout",
         "delete-ready",
         "delete-held",
-        "delete-pending",
         "blocked"
       ],
       "labels": {
@@ -23345,9 +23661,6 @@
           "delete-held": [
             "이전 화면으로"
           ],
-          "delete-pending": [
-            "이전 화면으로"
-          ],
           "blocked": [
             "이전 화면으로"
           ]
@@ -23371,9 +23684,6 @@
           "delete-held": [
             "Go back"
           ],
-          "delete-pending": [
-            "Go back"
-          ],
           "blocked": [
             "Go back"
           ]
@@ -23388,7 +23698,6 @@
           "logout": "#account",
           "delete-ready": "#account",
           "delete-held": "#account",
-          "delete-pending": "#account",
           "blocked": "#account"
         },
         "en": {
@@ -23398,7 +23707,6 @@
           "logout": "#account",
           "delete-ready": "#account",
           "delete-held": "#account",
-          "delete-pending": "#account",
           "blocked": "#account"
         }
       },
@@ -23409,11 +23717,10 @@
         "logout": "member",
         "delete-ready": "member",
         "delete-held": "member",
-        "delete-pending": "member",
         "blocked": "member"
       },
       "trigger": "이전 화면으로",
-      "condition": "노출 상태: 여행자 설정, 메이트 설정, 회원가입 필요, 로그아웃 확인, 탈퇴 · 삭제 확인, 탈퇴 · 진행 중 예약, 탈퇴 · 접수 상태, 차단한 사용자 · 해제"
+      "condition": "노출 상태: 여행자 설정, 메이트 설정, 회원가입 필요, 로그아웃 확인, 탈퇴 · 삭제 확인, 탈퇴 · 진행 중 예약, 차단한 사용자 · 해제"
     },
     {
       "kind": "펼침",
@@ -23508,7 +23815,6 @@
         "logout",
         "delete-ready",
         "delete-held",
-        "delete-pending",
         "blocked"
       ],
       "labels": {
@@ -23528,9 +23834,6 @@
           "delete-held": [
             "한국어 ✓"
           ],
-          "delete-pending": [
-            "한국어 ✓"
-          ],
           "blocked": [
             "한국어 ✓"
           ]
@@ -23551,9 +23854,6 @@
           "delete-held": [
             "한국어"
           ],
-          "delete-pending": [
-            "한국어"
-          ],
           "blocked": [
             "한국어"
           ]
@@ -23567,7 +23867,6 @@
           "logout": "index.html?lang=ko#settings",
           "delete-ready": "index.html?lang=ko#settings",
           "delete-held": "index.html?lang=ko#settings",
-          "delete-pending": "index.html?lang=ko#settings",
           "blocked": "index.html?lang=ko#settings"
         },
         "en": {
@@ -23576,12 +23875,11 @@
           "logout": "index.html?lang=ko#settings",
           "delete-ready": "index.html?lang=ko#settings",
           "delete-held": "index.html?lang=ko#settings",
-          "delete-pending": "index.html?lang=ko#settings",
           "blocked": "index.html?lang=ko#settings"
         }
       },
       "trigger": "한국어 ✓",
-      "condition": "노출 상태: 여행자 설정, 메이트 설정, 로그아웃 확인, 탈퇴 · 삭제 확인, 탈퇴 · 진행 중 예약, 탈퇴 · 접수 상태, 차단한 사용자 · 해제"
+      "condition": "노출 상태: 여행자 설정, 메이트 설정, 로그아웃 확인, 탈퇴 · 삭제 확인, 탈퇴 · 진행 중 예약, 차단한 사용자 · 해제"
     },
     {
       "kind": "언어 전환",
@@ -23597,7 +23895,6 @@
         "logout",
         "delete-ready",
         "delete-held",
-        "delete-pending",
         "blocked"
       ],
       "labels": {
@@ -23617,9 +23914,6 @@
           "delete-held": [
             "English"
           ],
-          "delete-pending": [
-            "English"
-          ],
           "blocked": [
             "English"
           ]
@@ -23640,9 +23934,6 @@
           "delete-held": [
             "English ✓"
           ],
-          "delete-pending": [
-            "English ✓"
-          ],
           "blocked": [
             "English ✓"
           ]
@@ -23656,7 +23947,6 @@
           "logout": "english.html?lang=en#settings",
           "delete-ready": "english.html?lang=en#settings",
           "delete-held": "english.html?lang=en#settings",
-          "delete-pending": "english.html?lang=en#settings",
           "blocked": "english.html?lang=en#settings"
         },
         "en": {
@@ -23665,99 +23955,11 @@
           "logout": "english.html?lang=en#settings",
           "delete-ready": "english.html?lang=en#settings",
           "delete-held": "english.html?lang=en#settings",
-          "delete-pending": "english.html?lang=en#settings",
           "blocked": "english.html?lang=en#settings"
         }
       },
       "trigger": "English",
-      "condition": "노출 상태: 여행자 설정, 메이트 설정, 로그아웃 확인, 탈퇴 · 삭제 확인, 탈퇴 · 진행 중 예약, 탈퇴 · 접수 상태, 차단한 사용자 · 해제"
-    },
-    {
-      "kind": "이동",
-      "target": "guide-desk",
-      "state": "none",
-      "effect": "mode=guide 저장 → 해당 모드 홈. 요청·예약 데이터 유지; 승인된 메이트만 전환 가능",
-      "source": "mode:guide",
-      "common": false,
-      "sourceStates": [
-        "customer",
-        "logout",
-        "delete-ready",
-        "delete-held",
-        "delete-pending",
-        "blocked"
-      ],
-      "labels": {
-        "ko": {
-          "customer": [
-            "여행자 모드메이트로 전환›"
-          ],
-          "logout": [
-            "여행자 모드메이트로 전환›"
-          ],
-          "delete-ready": [
-            "여행자 모드메이트로 전환›"
-          ],
-          "delete-held": [
-            "여행자 모드메이트로 전환›"
-          ],
-          "delete-pending": [
-            "여행자 모드메이트로 전환›"
-          ],
-          "blocked": [
-            "여행자 모드메이트로 전환›"
-          ]
-        },
-        "en": {
-          "customer": [
-            "Traveler modeSwitch to mate›"
-          ],
-          "logout": [
-            "Traveler modeSwitch to mate›"
-          ],
-          "delete-ready": [
-            "Traveler modeSwitch to mate›"
-          ],
-          "delete-held": [
-            "Traveler modeSwitch to mate›"
-          ],
-          "delete-pending": [
-            "Traveler modeSwitch to mate›"
-          ],
-          "blocked": [
-            "Traveler modeSwitch to mate›"
-          ]
-        }
-      },
-      "disabledStates": [],
-      "destinations": {
-        "ko": {
-          "customer": "#guide-desk",
-          "logout": "#guide-desk",
-          "delete-ready": "#guide-desk",
-          "delete-held": "#guide-desk",
-          "delete-pending": "#guide-desk",
-          "blocked": "#guide-desk"
-        },
-        "en": {
-          "customer": "#guide-desk",
-          "logout": "#guide-desk",
-          "delete-ready": "#guide-desk",
-          "delete-held": "#guide-desk",
-          "delete-pending": "#guide-desk",
-          "blocked": "#guide-desk"
-        }
-      },
-      "previewStates": {
-        "customer": "none",
-        "logout": "none",
-        "delete-ready": "none",
-        "delete-held": "none",
-        "delete-pending": "none",
-        "blocked": "none"
-      },
-      "trigger": "여행자 모드메이트로 전환›",
-      "condition": "노출 상태: 여행자 설정, 로그아웃 확인, 탈퇴 · 삭제 확인, 탈퇴 · 진행 중 예약, 탈퇴 · 접수 상태, 차단한 사용자 · 해제"
+      "condition": "노출 상태: 여행자 설정, 메이트 설정, 로그아웃 확인, 탈퇴 · 삭제 확인, 탈퇴 · 진행 중 예약, 차단한 사용자 · 해제"
     },
     {
       "target": null,
@@ -23772,7 +23974,6 @@
         "logout",
         "delete-ready",
         "delete-held",
-        "delete-pending",
         "blocked"
       ],
       "labels": {
@@ -23792,9 +23993,6 @@
           "delete-held": [
             "알림 설정"
           ],
-          "delete-pending": [
-            "알림 설정"
-          ],
           "blocked": [
             "알림 설정"
           ]
@@ -23815,9 +24013,6 @@
           "delete-held": [
             "Notification settings"
           ],
-          "delete-pending": [
-            "Notification settings"
-          ],
           "blocked": [
             "Notification settings"
           ]
@@ -23831,7 +24026,6 @@
           "logout": "",
           "delete-ready": "",
           "delete-held": "",
-          "delete-pending": "",
           "blocked": ""
         },
         "en": {
@@ -23840,12 +24034,11 @@
           "logout": "",
           "delete-ready": "",
           "delete-held": "",
-          "delete-pending": "",
           "blocked": ""
         }
       },
       "trigger": "알림 설정",
-      "condition": "노출 상태: 여행자 설정, 메이트 설정, 로그아웃 확인, 탈퇴 · 삭제 확인, 탈퇴 · 진행 중 예약, 탈퇴 · 접수 상태, 차단한 사용자 · 해제"
+      "condition": "노출 상태: 여행자 설정, 메이트 설정, 로그아웃 확인, 탈퇴 · 삭제 확인, 탈퇴 · 진행 중 예약, 차단한 사용자 · 해제"
     },
     {
       "kind": "모달",
@@ -23860,7 +24053,6 @@
         "logout",
         "delete-ready",
         "delete-held",
-        "delete-pending",
         "blocked"
       ],
       "labels": {
@@ -23880,9 +24072,6 @@
           "delete-held": [
             "차단한 사용자"
           ],
-          "delete-pending": [
-            "차단한 사용자"
-          ],
           "blocked": [
             "차단한 사용자"
           ]
@@ -23903,9 +24092,6 @@
           "delete-held": [
             "Blocked users"
           ],
-          "delete-pending": [
-            "Blocked users"
-          ],
           "blocked": [
             "Blocked users"
           ]
@@ -23919,7 +24105,6 @@
           "logout": "",
           "delete-ready": "",
           "delete-held": "",
-          "delete-pending": "",
           "blocked": ""
         },
         "en": {
@@ -23928,12 +24113,11 @@
           "logout": "",
           "delete-ready": "",
           "delete-held": "",
-          "delete-pending": "",
           "blocked": ""
         }
       },
       "trigger": "차단한 사용자",
-      "condition": "노출 상태: 여행자 설정, 메이트 설정, 로그아웃 확인, 탈퇴 · 삭제 확인, 탈퇴 · 진행 중 예약, 탈퇴 · 접수 상태, 차단한 사용자 · 해제"
+      "condition": "노출 상태: 여행자 설정, 메이트 설정, 로그아웃 확인, 탈퇴 · 삭제 확인, 탈퇴 · 진행 중 예약, 차단한 사용자 · 해제"
     },
     {
       "kind": "이동",
@@ -23949,7 +24133,6 @@
         "logout",
         "delete-ready",
         "delete-held",
-        "delete-pending",
         "blocked"
       ],
       "labels": {
@@ -23969,9 +24152,6 @@
           "delete-held": [
             "도움말·문의"
           ],
-          "delete-pending": [
-            "도움말·문의"
-          ],
           "blocked": [
             "도움말·문의"
           ]
@@ -23992,9 +24172,6 @@
           "delete-held": [
             "Help and support"
           ],
-          "delete-pending": [
-            "Help and support"
-          ],
           "blocked": [
             "Help and support"
           ]
@@ -24008,7 +24185,6 @@
           "logout": "#support",
           "delete-ready": "#support",
           "delete-held": "#support",
-          "delete-pending": "#support",
           "blocked": "#support"
         },
         "en": {
@@ -24017,7 +24193,6 @@
           "logout": "#support",
           "delete-ready": "#support",
           "delete-held": "#support",
-          "delete-pending": "#support",
           "blocked": "#support"
         }
       },
@@ -24027,19 +24202,18 @@
         "logout": "form",
         "delete-ready": "form",
         "delete-held": "global-seoul",
-        "delete-pending": "global-seoul",
         "blocked": "form"
       },
       "trigger": "도움말·문의",
-      "condition": "노출 상태: 여행자 설정, 메이트 설정, 로그아웃 확인, 탈퇴 · 삭제 확인, 탈퇴 · 진행 중 예약, 탈퇴 · 접수 상태, 차단한 사용자 · 해제"
+      "condition": "노출 상태: 여행자 설정, 메이트 설정, 로그아웃 확인, 탈퇴 · 삭제 확인, 탈퇴 · 진행 중 예약, 차단한 사용자 · 해제"
     },
     {
-      "kind": "이동",
-      "target": "policies",
-      "state": "guest",
-      "destination": "#policies?section=privacy",
-      "effect": "현재 데이터를 유지하고 표시된 주소로 이동; 상태를 새로 생성하거나 완료 처리하지 않음",
-      "source": "link:#policies?section=privacy",
+      "kind": "외부",
+      "target": null,
+      "state": null,
+      "destination": "https://radical-basket-e85.notion.site/42b1f6888e5780908964d764b09ef72b",
+      "effect": "새 탭에서 링크 열기; 앱 데이터 변경 없음",
+      "source": "link:legal:privacy",
       "common": false,
       "sourceStates": [
         "customer",
@@ -24047,9 +24221,7 @@
         "logout",
         "delete-ready",
         "delete-held",
-        "delete-pending",
-        "blocked",
-        "delete-entry"
+        "blocked"
       ],
       "labels": {
         "ko": {
@@ -24068,13 +24240,7 @@
           "delete-held": [
             "개인정보처리방침"
           ],
-          "delete-pending": [
-            "개인정보처리방침"
-          ],
           "blocked": [
-            "개인정보처리방침"
-          ],
-          "delete-entry": [
             "개인정보처리방침"
           ]
         },
@@ -24094,13 +24260,7 @@
           "delete-held": [
             "Privacy Policy"
           ],
-          "delete-pending": [
-            "Privacy Policy"
-          ],
           "blocked": [
-            "Privacy Policy"
-          ],
-          "delete-entry": [
             "Privacy Policy"
           ]
         }
@@ -24108,46 +24268,32 @@
       "disabledStates": [],
       "destinations": {
         "ko": {
-          "customer": "#policies?section=privacy",
-          "mate": "#policies?section=privacy",
-          "logout": "#policies?section=privacy",
-          "delete-ready": "#policies?section=privacy",
-          "delete-held": "#policies?section=privacy",
-          "delete-pending": "#policies?section=privacy",
-          "blocked": "#policies?section=privacy",
-          "delete-entry": "#policies?section=privacy"
+          "customer": "https://radical-basket-e85.notion.site/42b1f6888e5780908964d764b09ef72b",
+          "mate": "https://radical-basket-e85.notion.site/42b1f6888e5780908964d764b09ef72b",
+          "logout": "https://radical-basket-e85.notion.site/42b1f6888e5780908964d764b09ef72b",
+          "delete-ready": "https://radical-basket-e85.notion.site/42b1f6888e5780908964d764b09ef72b",
+          "delete-held": "https://radical-basket-e85.notion.site/42b1f6888e5780908964d764b09ef72b",
+          "blocked": "https://radical-basket-e85.notion.site/42b1f6888e5780908964d764b09ef72b"
         },
         "en": {
-          "customer": "#policies?section=privacy",
-          "mate": "#policies?section=privacy",
-          "logout": "#policies?section=privacy",
-          "delete-ready": "#policies?section=privacy",
-          "delete-held": "#policies?section=privacy",
-          "delete-pending": "#policies?section=privacy",
-          "blocked": "#policies?section=privacy",
-          "delete-entry": "#policies?section=privacy"
+          "customer": "https://radical-basket-e85.notion.site/Privacy-Policy-42f1f6888e578030bf24f426fc688163?source=copy_link",
+          "mate": "https://radical-basket-e85.notion.site/Privacy-Policy-42f1f6888e578030bf24f426fc688163?source=copy_link",
+          "logout": "https://radical-basket-e85.notion.site/Privacy-Policy-42f1f6888e578030bf24f426fc688163?source=copy_link",
+          "delete-ready": "https://radical-basket-e85.notion.site/Privacy-Policy-42f1f6888e578030bf24f426fc688163?source=copy_link",
+          "delete-held": "https://radical-basket-e85.notion.site/Privacy-Policy-42f1f6888e578030bf24f426fc688163?source=copy_link",
+          "blocked": "https://radical-basket-e85.notion.site/Privacy-Policy-42f1f6888e578030bf24f426fc688163?source=copy_link"
         }
       },
-      "previewStates": {
-        "customer": "member",
-        "mate": "member",
-        "logout": "member",
-        "delete-ready": "member",
-        "delete-held": "member",
-        "delete-pending": "member",
-        "blocked": "member",
-        "delete-entry": "guest"
-      },
       "trigger": "개인정보처리방침",
-      "condition": "노출 상태: 여행자 설정, 메이트 설정, 로그아웃 확인, 탈퇴 · 삭제 확인, 탈퇴 · 진행 중 예약, 탈퇴 · 접수 상태, 차단한 사용자 · 해제, 외부 계정 삭제 진입"
+      "condition": "노출 상태: 여행자 설정, 메이트 설정, 로그아웃 확인, 탈퇴 · 삭제 확인, 탈퇴 · 진행 중 예약, 차단한 사용자 · 해제"
     },
     {
-      "kind": "이동",
-      "target": "policies",
-      "state": "member",
-      "destination": "#policies?section=terms",
-      "effect": "현재 데이터를 유지하고 표시된 주소로 이동; 상태를 새로 생성하거나 완료 처리하지 않음",
-      "source": "link:#policies?section=terms",
+      "kind": "외부",
+      "target": null,
+      "state": null,
+      "destination": "https://radical-basket-e85.notion.site/42b1f6888e5780cb927af42d59903278",
+      "effect": "새 탭에서 링크 열기; 앱 데이터 변경 없음",
+      "source": "link:legal:terms",
       "common": false,
       "sourceStates": [
         "customer",
@@ -24155,7 +24301,6 @@
         "logout",
         "delete-ready",
         "delete-held",
-        "delete-pending",
         "blocked"
       ],
       "labels": {
@@ -24175,9 +24320,6 @@
           "delete-held": [
             "서비스 이용약관"
           ],
-          "delete-pending": [
-            "서비스 이용약관"
-          ],
           "blocked": [
             "서비스 이용약관"
           ]
@@ -24198,9 +24340,6 @@
           "delete-held": [
             "Terms of Service"
           ],
-          "delete-pending": [
-            "Terms of Service"
-          ],
           "blocked": [
             "Terms of Service"
           ]
@@ -24209,35 +24348,24 @@
       "disabledStates": [],
       "destinations": {
         "ko": {
-          "customer": "#policies?section=terms",
-          "mate": "#policies?section=terms",
-          "logout": "#policies?section=terms",
-          "delete-ready": "#policies?section=terms",
-          "delete-held": "#policies?section=terms",
-          "delete-pending": "#policies?section=terms",
-          "blocked": "#policies?section=terms"
+          "customer": "https://radical-basket-e85.notion.site/42b1f6888e5780cb927af42d59903278",
+          "mate": "https://radical-basket-e85.notion.site/42b1f6888e5780cb927af42d59903278",
+          "logout": "https://radical-basket-e85.notion.site/42b1f6888e5780cb927af42d59903278",
+          "delete-ready": "https://radical-basket-e85.notion.site/42b1f6888e5780cb927af42d59903278",
+          "delete-held": "https://radical-basket-e85.notion.site/42b1f6888e5780cb927af42d59903278",
+          "blocked": "https://radical-basket-e85.notion.site/42b1f6888e5780cb927af42d59903278"
         },
         "en": {
-          "customer": "#policies?section=terms",
-          "mate": "#policies?section=terms",
-          "logout": "#policies?section=terms",
-          "delete-ready": "#policies?section=terms",
-          "delete-held": "#policies?section=terms",
-          "delete-pending": "#policies?section=terms",
-          "blocked": "#policies?section=terms"
+          "customer": "https://radical-basket-e85.notion.site/Terms-of-Service-42f1f6888e5780f48d14f3632ab6e99b?pvs=73",
+          "mate": "https://radical-basket-e85.notion.site/Terms-of-Service-42f1f6888e5780f48d14f3632ab6e99b?pvs=73",
+          "logout": "https://radical-basket-e85.notion.site/Terms-of-Service-42f1f6888e5780f48d14f3632ab6e99b?pvs=73",
+          "delete-ready": "https://radical-basket-e85.notion.site/Terms-of-Service-42f1f6888e5780f48d14f3632ab6e99b?pvs=73",
+          "delete-held": "https://radical-basket-e85.notion.site/Terms-of-Service-42f1f6888e5780f48d14f3632ab6e99b?pvs=73",
+          "blocked": "https://radical-basket-e85.notion.site/Terms-of-Service-42f1f6888e5780f48d14f3632ab6e99b?pvs=73"
         }
       },
-      "previewStates": {
-        "customer": "member",
-        "mate": "member",
-        "logout": "member",
-        "delete-ready": "member",
-        "delete-held": "member",
-        "delete-pending": "member",
-        "blocked": "member"
-      },
       "trigger": "서비스 이용약관",
-      "condition": "노출 상태: 여행자 설정, 메이트 설정, 로그아웃 확인, 탈퇴 · 삭제 확인, 탈퇴 · 진행 중 예약, 탈퇴 · 접수 상태, 차단한 사용자 · 해제"
+      "condition": "노출 상태: 여행자 설정, 메이트 설정, 로그아웃 확인, 탈퇴 · 삭제 확인, 탈퇴 · 진행 중 예약, 차단한 사용자 · 해제"
     },
     {
       "kind": "모달",
@@ -24252,7 +24380,6 @@
         "logout",
         "delete-ready",
         "delete-held",
-        "delete-pending",
         "blocked"
       ],
       "labels": {
@@ -24272,9 +24399,6 @@
           "delete-held": [
             "로그아웃"
           ],
-          "delete-pending": [
-            "로그아웃"
-          ],
           "blocked": [
             "로그아웃"
           ]
@@ -24295,9 +24419,6 @@
           "delete-held": [
             "Sign out"
           ],
-          "delete-pending": [
-            "Sign out"
-          ],
           "blocked": [
             "Sign out"
           ]
@@ -24311,7 +24432,6 @@
           "logout": "",
           "delete-ready": "",
           "delete-held": "",
-          "delete-pending": "",
           "blocked": ""
         },
         "en": {
@@ -24320,18 +24440,17 @@
           "logout": "",
           "delete-ready": "",
           "delete-held": "",
-          "delete-pending": "",
           "blocked": ""
         }
       },
       "trigger": "로그아웃",
-      "condition": "노출 상태: 여행자 설정, 메이트 설정, 로그아웃 확인, 탈퇴 · 삭제 확인, 탈퇴 · 진행 중 예약, 탈퇴 · 접수 상태, 차단한 사용자 · 해제"
+      "condition": "노출 상태: 여행자 설정, 메이트 설정, 로그아웃 확인, 탈퇴 · 삭제 확인, 탈퇴 · 진행 중 예약, 차단한 사용자 · 해제"
     },
     {
       "kind": "모달",
       "target": null,
       "state": null,
-      "effect": "동의 확인 후 진행 거래가 있으면 탈퇴 요청 접수, 없으면 로컬 삭제. 반복 접수 기한 유지",
+      "effect": "진행 예약·본인 환불·분쟁이 있으면 해결 후 탈퇴 안내. 없으면 동의 후 즉시 계정 삭제 및 비회원 전환. 운영자 승인 없음.",
       "source": "action:withdraw-account",
       "common": false,
       "sourceStates": [
@@ -24340,7 +24459,6 @@
         "logout",
         "delete-ready",
         "delete-held",
-        "delete-pending",
         "blocked"
       ],
       "labels": {
@@ -24360,10 +24478,6 @@
           "delete-held": [
             "회원 탈퇴"
           ],
-          "delete-pending": [
-            "삭제 상태 확인",
-            "회원 탈퇴"
-          ],
           "blocked": [
             "회원 탈퇴"
           ]
@@ -24384,10 +24498,6 @@
           "delete-held": [
             "Delete account"
           ],
-          "delete-pending": [
-            "Check deletion status",
-            "Delete account"
-          ],
           "blocked": [
             "Delete account"
           ]
@@ -24401,7 +24511,6 @@
           "logout": "",
           "delete-ready": "",
           "delete-held": "",
-          "delete-pending": "",
           "blocked": ""
         },
         "en": {
@@ -24410,12 +24519,11 @@
           "logout": "",
           "delete-ready": "",
           "delete-held": "",
-          "delete-pending": "",
           "blocked": ""
         }
       },
       "trigger": "회원 탈퇴",
-      "condition": "노출 상태: 여행자 설정, 메이트 설정, 로그아웃 확인, 탈퇴 · 삭제 확인, 탈퇴 · 진행 중 예약, 탈퇴 · 접수 상태, 차단한 사용자 · 해제"
+      "condition": "노출 상태: 여행자 설정, 메이트 설정, 로그아웃 확인, 탈퇴 · 삭제 확인, 탈퇴 · 진행 중 예약, 차단한 사용자 · 해제"
     },
     {
       "kind": "이동",
@@ -24431,7 +24539,6 @@
         "logout",
         "delete-ready",
         "delete-held",
-        "delete-pending",
         "blocked",
         "delete-entry"
       ],
@@ -24452,9 +24559,6 @@
           "delete-held": [
             "발견"
           ],
-          "delete-pending": [
-            "발견"
-          ],
           "blocked": [
             "발견"
           ],
@@ -24478,9 +24582,6 @@
           "delete-held": [
             "Discover"
           ],
-          "delete-pending": [
-            "Discover"
-          ],
           "blocked": [
             "Discover"
           ],
@@ -24497,7 +24598,6 @@
           "logout": "#home",
           "delete-ready": "#home",
           "delete-held": "#home",
-          "delete-pending": "#home",
           "blocked": "#home",
           "delete-entry": "#home"
         },
@@ -24507,7 +24607,6 @@
           "logout": "#home",
           "delete-ready": "#home",
           "delete-held": "#home",
-          "delete-pending": "#home",
           "blocked": "#home",
           "delete-entry": "#home"
         }
@@ -24518,12 +24617,11 @@
         "logout": "guest",
         "delete-ready": "guest",
         "delete-held": "guest",
-        "delete-pending": "guest",
         "blocked": "guest",
         "delete-entry": "guest"
       },
       "trigger": "발견",
-      "condition": "노출 상태: 여행자 설정, 회원가입 필요, 로그아웃 확인, 탈퇴 · 삭제 확인, 탈퇴 · 진행 중 예약, 탈퇴 · 접수 상태, 차단한 사용자 · 해제, 외부 계정 삭제 진입"
+      "condition": "노출 상태: 여행자 설정, 회원가입 필요, 로그아웃 확인, 탈퇴 · 삭제 확인, 탈퇴 · 진행 중 예약, 차단한 사용자 · 해제, 외부 계정 삭제 진입"
     },
     {
       "kind": "이동",
@@ -24539,7 +24637,6 @@
         "logout",
         "delete-ready",
         "delete-held",
-        "delete-pending",
         "blocked",
         "delete-entry"
       ],
@@ -24560,9 +24657,6 @@
           "delete-held": [
             "내 여행"
           ],
-          "delete-pending": [
-            "내 여행"
-          ],
           "blocked": [
             "내 여행"
           ],
@@ -24586,9 +24680,6 @@
           "delete-held": [
             "My trips"
           ],
-          "delete-pending": [
-            "My trips"
-          ],
           "blocked": [
             "My trips"
           ],
@@ -24605,7 +24696,6 @@
           "logout": "#trips",
           "delete-ready": "#trips",
           "delete-held": "#trips",
-          "delete-pending": "#trips",
           "blocked": "#trips",
           "delete-entry": "#trips"
         },
@@ -24615,7 +24705,6 @@
           "logout": "#trips",
           "delete-ready": "#trips",
           "delete-held": "#trips",
-          "delete-pending": "#trips",
           "blocked": "#trips",
           "delete-entry": "#trips"
         }
@@ -24626,12 +24715,11 @@
         "logout": "global-seoul",
         "delete-ready": "global-seoul",
         "delete-held": "upcoming",
-        "delete-pending": "upcoming",
         "blocked": "global-seoul",
         "delete-entry": "guest"
       },
       "trigger": "내 여행",
-      "condition": "노출 상태: 여행자 설정, 회원가입 필요, 로그아웃 확인, 탈퇴 · 삭제 확인, 탈퇴 · 진행 중 예약, 탈퇴 · 접수 상태, 차단한 사용자 · 해제, 외부 계정 삭제 진입"
+      "condition": "노출 상태: 여행자 설정, 회원가입 필요, 로그아웃 확인, 탈퇴 · 삭제 확인, 탈퇴 · 진행 중 예약, 차단한 사용자 · 해제, 외부 계정 삭제 진입"
     },
     {
       "kind": "이동",
@@ -24647,7 +24735,6 @@
         "logout",
         "delete-ready",
         "delete-held",
-        "delete-pending",
         "blocked",
         "delete-entry"
       ],
@@ -24668,9 +24755,6 @@
           "delete-held": [
             "메이트"
           ],
-          "delete-pending": [
-            "메이트"
-          ],
           "blocked": [
             "메이트"
           ],
@@ -24694,9 +24778,6 @@
           "delete-held": [
             "Mates"
           ],
-          "delete-pending": [
-            "Mates"
-          ],
           "blocked": [
             "Mates"
           ],
@@ -24713,7 +24794,6 @@
           "logout": "#guides",
           "delete-ready": "#guides",
           "delete-held": "#guides",
-          "delete-pending": "#guides",
           "blocked": "#guides",
           "delete-entry": "#guides"
         },
@@ -24723,7 +24803,6 @@
           "logout": "#guides",
           "delete-ready": "#guides",
           "delete-held": "#guides",
-          "delete-pending": "#guides",
           "blocked": "#guides",
           "delete-entry": "#guides"
         }
@@ -24734,12 +24813,11 @@
         "logout": "none",
         "delete-ready": "none",
         "delete-held": "none",
-        "delete-pending": "none",
         "blocked": "none",
         "delete-entry": "guest"
       },
       "trigger": "메이트",
-      "condition": "노출 상태: 여행자 설정, 회원가입 필요, 로그아웃 확인, 탈퇴 · 삭제 확인, 탈퇴 · 진행 중 예약, 탈퇴 · 접수 상태, 차단한 사용자 · 해제, 외부 계정 삭제 진입"
+      "condition": "노출 상태: 여행자 설정, 회원가입 필요, 로그아웃 확인, 탈퇴 · 삭제 확인, 탈퇴 · 진행 중 예약, 차단한 사용자 · 해제, 외부 계정 삭제 진입"
     },
     {
       "kind": "이동",
@@ -24756,7 +24834,6 @@
         "logout",
         "delete-ready",
         "delete-held",
-        "delete-pending",
         "blocked",
         "delete-entry"
       ],
@@ -24780,9 +24857,6 @@
           "delete-held": [
             "채팅"
           ],
-          "delete-pending": [
-            "채팅"
-          ],
           "blocked": [
             "채팅"
           ],
@@ -24809,9 +24883,6 @@
           "delete-held": [
             "Chats"
           ],
-          "delete-pending": [
-            "Chats"
-          ],
           "blocked": [
             "Chats"
           ],
@@ -24829,7 +24900,6 @@
           "logout": "#messages",
           "delete-ready": "#messages",
           "delete-held": "#messages",
-          "delete-pending": "#messages",
           "blocked": "#messages",
           "delete-entry": "#messages"
         },
@@ -24840,7 +24910,6 @@
           "logout": "#messages",
           "delete-ready": "#messages",
           "delete-held": "#messages",
-          "delete-pending": "#messages",
           "blocked": "#messages",
           "delete-entry": "#messages"
         }
@@ -24852,12 +24921,11 @@
         "logout": "none",
         "delete-ready": "none",
         "delete-held": "active",
-        "delete-pending": "active",
         "blocked": "none",
         "delete-entry": "guest"
       },
       "trigger": "채팅",
-      "condition": "노출 상태: 여행자 설정, 메이트 설정, 회원가입 필요, 로그아웃 확인, 탈퇴 · 삭제 확인, 탈퇴 · 진행 중 예약, 탈퇴 · 접수 상태, 차단한 사용자 · 해제, 외부 계정 삭제 진입"
+      "condition": "노출 상태: 여행자 설정, 메이트 설정, 회원가입 필요, 로그아웃 확인, 탈퇴 · 삭제 확인, 탈퇴 · 진행 중 예약, 차단한 사용자 · 해제, 외부 계정 삭제 진입"
     },
     {
       "kind": "이동",
@@ -24874,7 +24942,6 @@
         "logout",
         "delete-ready",
         "delete-held",
-        "delete-pending",
         "blocked",
         "delete-entry"
       ],
@@ -24898,9 +24965,6 @@
           "delete-held": [
             "마이"
           ],
-          "delete-pending": [
-            "마이"
-          ],
           "blocked": [
             "마이"
           ],
@@ -24927,9 +24991,6 @@
           "delete-held": [
             "My account"
           ],
-          "delete-pending": [
-            "My account"
-          ],
           "blocked": [
             "My account"
           ],
@@ -24947,7 +25008,6 @@
           "logout": "#account",
           "delete-ready": "#account",
           "delete-held": "#account",
-          "delete-pending": "#account",
           "blocked": "#account",
           "delete-entry": "#account"
         },
@@ -24958,7 +25018,6 @@
           "logout": "#account",
           "delete-ready": "#account",
           "delete-held": "#account",
-          "delete-pending": "#account",
           "blocked": "#account",
           "delete-entry": "#account"
         }
@@ -24970,49 +25029,11 @@
         "logout": "member",
         "delete-ready": "member",
         "delete-held": "member",
-        "delete-pending": "member",
         "blocked": "member",
         "delete-entry": "guest"
       },
       "trigger": "마이",
-      "condition": "노출 상태: 여행자 설정, 메이트 설정, 회원가입 필요, 로그아웃 확인, 탈퇴 · 삭제 확인, 탈퇴 · 진행 중 예약, 탈퇴 · 접수 상태, 차단한 사용자 · 해제, 외부 계정 삭제 진입"
-    },
-    {
-      "kind": "이동",
-      "target": "home",
-      "state": "guest",
-      "effect": "mode=customer 저장 → 해당 모드 홈. 요청·예약 데이터 유지; 승인된 메이트만 전환 가능",
-      "source": "mode:customer",
-      "common": false,
-      "sourceStates": [
-        "mate"
-      ],
-      "labels": {
-        "ko": {
-          "mate": [
-            "메이트 모드여행자로 전환›"
-          ]
-        },
-        "en": {
-          "mate": [
-            "Mate modeSwitch to traveler›"
-          ]
-        }
-      },
-      "disabledStates": [],
-      "destinations": {
-        "ko": {
-          "mate": "#home"
-        },
-        "en": {
-          "mate": "#home"
-        }
-      },
-      "previewStates": {
-        "mate": "guest"
-      },
-      "trigger": "메이트 모드여행자로 전환›",
-      "condition": "노출 상태: 메이트 설정"
+      "condition": "노출 상태: 여행자 설정, 메이트 설정, 회원가입 필요, 로그아웃 확인, 탈퇴 · 삭제 확인, 탈퇴 · 진행 중 예약, 차단한 사용자 · 해제, 외부 계정 삭제 진입"
     },
     {
       "kind": "이동",
@@ -25146,7 +25167,8 @@
             "조금 더 둘러보기"
           ],
           "delete-entry": [
-            "이전 화면으로"
+            "이전 화면으로",
+            "취소"
           ]
         },
         "en": {
@@ -25154,7 +25176,8 @@
             "Keep exploring"
           ],
           "delete-entry": [
-            "Go back"
+            "Go back",
+            "Cancel"
           ]
         }
       },
@@ -25187,7 +25210,6 @@
         "logout",
         "delete-ready",
         "delete-held",
-        "delete-pending",
         "blocked"
       ],
       "labels": {
@@ -25199,9 +25221,6 @@
             "취소"
           ],
           "delete-held": [
-            "취소"
-          ],
-          "delete-pending": [
             "닫기"
           ],
           "blocked": [
@@ -25216,9 +25235,6 @@
             "Cancel"
           ],
           "delete-held": [
-            "Cancel"
-          ],
-          "delete-pending": [
             "Close"
           ],
           "blocked": [
@@ -25232,19 +25248,17 @@
           "logout": "",
           "delete-ready": "",
           "delete-held": "",
-          "delete-pending": "",
           "blocked": ""
         },
         "en": {
           "logout": "",
           "delete-ready": "",
           "delete-held": "",
-          "delete-pending": "",
           "blocked": ""
         }
       },
       "trigger": "취소",
-      "condition": "노출 상태: 로그아웃 확인, 탈퇴 · 삭제 확인, 탈퇴 · 진행 중 예약, 탈퇴 · 접수 상태, 차단한 사용자 · 해제"
+      "condition": "노출 상태: 로그아웃 확인, 탈퇴 · 삭제 확인, 탈퇴 · 진행 중 예약, 차단한 사용자 · 해제"
     },
     {
       "kind": "이동",
@@ -25287,112 +25301,35 @@
       "kind": "제출",
       "target": null,
       "state": null,
-      "effect": "동의 확인 후 진행 예약이 있으면 탈퇴 접수, 없으면 계정 데이터 삭제 및 비회원 전환.",
+      "effect": "진행 예약·본인 환불·분쟁이 있으면 해결 후 탈퇴 안내. 없으면 동의 후 즉시 계정 삭제 및 비회원 전환. 운영자 승인 없음.",
       "source": "form:withdraw-account-form",
       "common": false,
       "sourceStates": [
-        "delete-ready",
-        "delete-held"
+        "delete-ready"
       ],
       "labels": {
         "ko": {
           "delete-ready": [
             "탈퇴하기"
-          ],
-          "delete-held": [
-            "회원 탈퇴 요청"
           ]
         },
         "en": {
           "delete-ready": [
             "Delete account"
-          ],
-          "delete-held": [
-            "Request account deletion"
           ]
         }
       },
       "disabledStates": [],
       "destinations": {
         "ko": {
-          "delete-ready": "",
-          "delete-held": ""
+          "delete-ready": ""
         },
         "en": {
-          "delete-ready": "",
-          "delete-held": ""
+          "delete-ready": ""
         }
       },
       "trigger": "탈퇴하기",
-      "condition": "노출 상태: 탈퇴 · 삭제 확인, 탈퇴 · 진행 중 예약"
-    },
-    {
-      "target": null,
-      "state": null,
-      "kind": "모달",
-      "effect": "탈퇴 요청 철회 확인",
-      "source": "action:deletion-withdraw",
-      "common": false,
-      "sourceStates": [
-        "delete-pending"
-      ],
-      "labels": {
-        "ko": {
-          "delete-pending": [
-            "탈퇴 요청 철회"
-          ]
-        },
-        "en": {
-          "delete-pending": [
-            "Withdraw deletion request"
-          ]
-        }
-      },
-      "disabledStates": [],
-      "destinations": {
-        "ko": {
-          "delete-pending": ""
-        },
-        "en": {
-          "delete-pending": ""
-        }
-      },
-      "trigger": "탈퇴 요청 철회",
-      "condition": "노출 상태: 탈퇴 · 접수 상태"
-    },
-    {
-      "kind": "펼침",
-      "target": null,
-      "state": null,
-      "effect": "현재 화면의 상세 설명·메뉴를 펼치거나 접기; 데이터 변경 없음",
-      "source": "disclosure:3",
-      "common": false,
-      "sourceStates": [
-        "delete-pending"
-      ],
-      "labels": {
-        "ko": {
-          "delete-pending": [
-            "언어 설정한국어"
-          ]
-        },
-        "en": {
-          "delete-pending": [
-            "Language settingsEnglish"
-          ]
-        }
-      },
-      "disabledStates": [],
-      "destinations": {
-        "ko": {
-          "delete-pending": ""
-        },
-        "en": {
-          "delete-pending": ""
-        }
-      },
-      "trigger": "언어 설정한국어",
-      "condition": "노출 상태: 탈퇴 · 접수 상태"
+      "condition": "노출 상태: 탈퇴 · 삭제 확인"
     },
     {
       "kind": "모달",
@@ -25432,7 +25369,7 @@
       "target": null,
       "state": null,
       "kind": "모달",
-      "effect": "외부 브라우저 탈퇴 요청: 비회원은 로그인 후 탈퇴 확인으로 복귀",
+      "effect": "외부 브라우저 회원 탈퇴: 비회원은 로그인 후 탈퇴 확인으로 복귀",
       "source": "action:deletion-start",
       "common": false,
       "sourceStates": [
@@ -25441,12 +25378,12 @@
       "labels": {
         "ko": {
           "delete-entry": [
-            "회원 탈퇴 요청"
+            "회원 탈퇴"
           ]
         },
         "en": {
           "delete-entry": [
-            "Request account deletion"
+            "Delete account"
           ]
         }
       },
@@ -25459,7 +25396,7 @@
           "delete-entry": ""
         }
       },
-      "trigger": "회원 탈퇴 요청",
+      "trigger": "회원 탈퇴",
       "condition": "노출 상태: 외부 계정 삭제 진입"
     },
     {
@@ -25476,7 +25413,6 @@
         "logout",
         "delete-ready",
         "delete-held",
-        "delete-pending",
         "blocked"
       ],
       "labels": {
@@ -25501,7 +25437,6 @@
         "logout",
         "delete-ready",
         "delete-held",
-        "delete-pending",
         "blocked"
       ],
       "labels": {
@@ -26935,11 +26870,12 @@
       "condition": "노출 상태: 이메일 입력, 인증번호 입력, 로그인 이메일 입력, 로그인 인증번호 입력, 인증번호 만료, 인증번호 입력 횟수 초과, 인증 메일 · 전송 실패"
     },
     {
-      "kind": "펼침",
+      "kind": "외부",
       "target": null,
       "state": null,
-      "effect": "현재 화면의 상세 설명·메뉴를 펼치거나 접기; 데이터 변경 없음",
-      "source": "disclosure:6",
+      "destination": "https://radical-basket-e85.notion.site/42b1f6888e5780cb927af42d59903278",
+      "effect": "새 탭에서 링크 열기; 앱 데이터 변경 없음",
+      "source": "link:legal:terms",
       "common": false,
       "sourceStates": [
         "address",
@@ -26948,41 +26884,42 @@
       "labels": {
         "ko": {
           "address": [
-            "서비스 이용약관 보기"
+            "서비스 이용약관"
           ],
           "send-failed": [
-            "서비스 이용약관 보기"
+            "서비스 이용약관"
           ]
         },
         "en": {
           "address": [
-            "Read the Terms of Service"
+            "Terms of Service"
           ],
           "send-failed": [
-            "Read the Terms of Service"
+            "Terms of Service"
           ]
         }
       },
       "disabledStates": [],
       "destinations": {
         "ko": {
-          "address": "",
-          "send-failed": ""
+          "address": "https://radical-basket-e85.notion.site/42b1f6888e5780cb927af42d59903278",
+          "send-failed": "https://radical-basket-e85.notion.site/42b1f6888e5780cb927af42d59903278"
         },
         "en": {
-          "address": "",
-          "send-failed": ""
+          "address": "https://radical-basket-e85.notion.site/Terms-of-Service-42f1f6888e5780f48d14f3632ab6e99b?pvs=73",
+          "send-failed": "https://radical-basket-e85.notion.site/Terms-of-Service-42f1f6888e5780f48d14f3632ab6e99b?pvs=73"
         }
       },
-      "trigger": "서비스 이용약관 보기",
+      "trigger": "서비스 이용약관",
       "condition": "노출 상태: 이메일 입력, 인증 메일 · 전송 실패"
     },
     {
-      "kind": "펼침",
+      "kind": "외부",
       "target": null,
       "state": null,
-      "effect": "현재 화면의 상세 설명·메뉴를 펼치거나 접기; 데이터 변경 없음",
-      "source": "disclosure:8",
+      "destination": "https://radical-basket-e85.notion.site/42b1f6888e5780908964d764b09ef72b",
+      "effect": "새 탭에서 링크 열기; 앱 데이터 변경 없음",
+      "source": "link:legal:privacy",
       "common": false,
       "sourceStates": [
         "address",
@@ -26991,33 +26928,33 @@
       "labels": {
         "ko": {
           "address": [
-            "개인정보 수집·이용 및 처리방침 보기"
+            "개인정보 수집·이용"
           ],
           "send-failed": [
-            "개인정보 수집·이용 및 처리방침 보기"
+            "개인정보 수집·이용"
           ]
         },
         "en": {
           "address": [
-            "Read the data collection notice and Privacy Policy"
+            "personal data collection and use"
           ],
           "send-failed": [
-            "Read the data collection notice and Privacy Policy"
+            "personal data collection and use"
           ]
         }
       },
       "disabledStates": [],
       "destinations": {
         "ko": {
-          "address": "",
-          "send-failed": ""
+          "address": "https://radical-basket-e85.notion.site/42b1f6888e5780908964d764b09ef72b",
+          "send-failed": "https://radical-basket-e85.notion.site/42b1f6888e5780908964d764b09ef72b"
         },
         "en": {
-          "address": "",
-          "send-failed": ""
+          "address": "https://radical-basket-e85.notion.site/Privacy-Policy-42f1f6888e578030bf24f426fc688163?source=copy_link",
+          "send-failed": "https://radical-basket-e85.notion.site/Privacy-Policy-42f1f6888e578030bf24f426fc688163?source=copy_link"
         }
       },
-      "trigger": "개인정보 수집·이용 및 처리방침 보기",
+      "trigger": "개인정보 수집·이용",
       "condition": "노출 상태: 이메일 입력, 인증 메일 · 전송 실패"
     },
     {
@@ -27665,64 +27602,6 @@
       "condition": "노출 상태: 운영 예시 데이터, 메이트 신청 없음, 운영 처리 항목 있음"
     },
     {
-      "kind": "이동",
-      "target": "admin-support",
-      "state": "deletions",
-      "destination": "#admin-support?view=deletions",
-      "effect": "현재 데이터를 유지하고 표시된 주소로 이동; 상태를 새로 생성하거나 완료 처리하지 않음",
-      "source": "link:#admin-support?view=deletions",
-      "common": true,
-      "sourceStates": [
-        "populated",
-        "empty",
-        "active"
-      ],
-      "labels": {
-        "ko": {
-          "populated": [
-            "탈퇴 요청 관리"
-          ],
-          "empty": [
-            "탈퇴 요청 관리"
-          ],
-          "active": [
-            "탈퇴 요청 관리"
-          ]
-        },
-        "en": {
-          "populated": [
-            "Account deletion requests"
-          ],
-          "empty": [
-            "Account deletion requests"
-          ],
-          "active": [
-            "Account deletion requests"
-          ]
-        }
-      },
-      "disabledStates": [],
-      "destinations": {
-        "ko": {
-          "populated": "#admin-support?view=deletions",
-          "empty": "#admin-support?view=deletions",
-          "active": "#admin-support?view=deletions"
-        },
-        "en": {
-          "populated": "#admin-support?view=deletions",
-          "empty": "#admin-support?view=deletions",
-          "active": "#admin-support?view=deletions"
-        }
-      },
-      "previewStates": {
-        "populated": "deletions",
-        "empty": "deletions",
-        "active": "deletions"
-      },
-      "trigger": "탈퇴 요청 관리",
-      "condition": "노출 상태: 운영 예시 데이터, 메이트 신청 없음, 운영 처리 항목 있음"
-    },
-    {
       "kind": "상태 변경",
       "target": null,
       "state": null,
@@ -28195,12 +28074,7 @@
         "detail-open",
         "detail-resolved",
         "content-report",
-        "content-report-detail",
-        "deletions",
-        "deletion-held",
-        "deletion-ready",
-        "deletion-completed",
-        "deletions-empty"
+        "content-report-detail"
       ],
       "labels": {
         "ko": {
@@ -28224,21 +28098,6 @@
           ],
           "content-report-detail": [
             "R운영팀"
-          ],
-          "deletions": [
-            "R운영팀"
-          ],
-          "deletion-held": [
-            "R운영팀"
-          ],
-          "deletion-ready": [
-            "R운영팀"
-          ],
-          "deletion-completed": [
-            "R운영팀"
-          ],
-          "deletions-empty": [
-            "R운영팀"
           ]
         },
         "en": {
@@ -28262,21 +28121,6 @@
           ],
           "content-report-detail": [
             "ROperations team"
-          ],
-          "deletions": [
-            "ROperations team"
-          ],
-          "deletion-held": [
-            "ROperations team"
-          ],
-          "deletion-ready": [
-            "ROperations team"
-          ],
-          "deletion-completed": [
-            "ROperations team"
-          ],
-          "deletions-empty": [
-            "ROperations team"
           ]
         }
       },
@@ -28289,12 +28133,7 @@
           "detail-open": "#admin",
           "detail-resolved": "#admin",
           "content-report": "#admin",
-          "content-report-detail": "#admin",
-          "deletions": "#admin",
-          "deletion-held": "#admin",
-          "deletion-ready": "#admin",
-          "deletion-completed": "#admin",
-          "deletions-empty": "#admin"
+          "content-report-detail": "#admin"
         },
         "en": {
           "none": "#admin",
@@ -28303,12 +28142,7 @@
           "detail-open": "#admin",
           "detail-resolved": "#admin",
           "content-report": "#admin",
-          "content-report-detail": "#admin",
-          "deletions": "#admin",
-          "deletion-held": "#admin",
-          "deletion-ready": "#admin",
-          "deletion-completed": "#admin",
-          "deletions-empty": "#admin"
+          "content-report-detail": "#admin"
         }
       },
       "previewStates": {
@@ -28318,15 +28152,10 @@
         "detail-open": "populated",
         "detail-resolved": "populated",
         "content-report": "populated",
-        "content-report-detail": "populated",
-        "deletions": "populated",
-        "deletion-held": "populated",
-        "deletion-ready": "populated",
-        "deletion-completed": "populated",
-        "deletions-empty": "populated"
+        "content-report-detail": "populated"
       },
       "trigger": "R운영팀",
-      "condition": "노출 상태: 접수 문의 없음, 접수된 문의 · 목록, 처리 완료된 문의 · 목록, 접수된 문의 · 상세, 처리 완료된 문의 · 상세, 콘텐츠 신고 · 목록, 콘텐츠 신고 · 상세·숨김 처리, 탈퇴 요청 · 목록, 탈퇴 요청 · 거래 보류, 탈퇴 요청 · 처리 가능, 탈퇴 요청 · 완료 이력, 탈퇴 요청 · 없음"
+      "condition": "노출 상태: 접수 문의 없음, 접수된 문의 · 목록, 처리 완료된 문의 · 목록, 접수된 문의 · 상세, 처리 완료된 문의 · 상세, 콘텐츠 신고 · 목록, 콘텐츠 신고 · 상세·숨김 처리"
     },
     {
       "kind": "펼침",
@@ -28342,12 +28171,7 @@
         "detail-open",
         "detail-resolved",
         "content-report",
-        "content-report-detail",
-        "deletions",
-        "deletion-held",
-        "deletion-ready",
-        "deletion-completed",
-        "deletions-empty"
+        "content-report-detail"
       ],
       "labels": {
         "ko": {
@@ -28371,21 +28195,6 @@
           ],
           "content-report-detail": [
             "릴트립"
-          ],
-          "deletions": [
-            "릴트립"
-          ],
-          "deletion-held": [
-            "릴트립"
-          ],
-          "deletion-ready": [
-            "릴트립"
-          ],
-          "deletion-completed": [
-            "릴트립"
-          ],
-          "deletions-empty": [
-            "릴트립"
           ]
         },
         "en": {
@@ -28409,21 +28218,6 @@
           ],
           "content-report-detail": [
             "Reeltrip"
-          ],
-          "deletions": [
-            "Reeltrip"
-          ],
-          "deletion-held": [
-            "Reeltrip"
-          ],
-          "deletion-ready": [
-            "Reeltrip"
-          ],
-          "deletion-completed": [
-            "Reeltrip"
-          ],
-          "deletions-empty": [
-            "Reeltrip"
           ]
         }
       },
@@ -28436,12 +28230,7 @@
           "detail-open": "",
           "detail-resolved": "",
           "content-report": "",
-          "content-report-detail": "",
-          "deletions": "",
-          "deletion-held": "",
-          "deletion-ready": "",
-          "deletion-completed": "",
-          "deletions-empty": ""
+          "content-report-detail": ""
         },
         "en": {
           "none": "",
@@ -28450,16 +28239,11 @@
           "detail-open": "",
           "detail-resolved": "",
           "content-report": "",
-          "content-report-detail": "",
-          "deletions": "",
-          "deletion-held": "",
-          "deletion-ready": "",
-          "deletion-completed": "",
-          "deletions-empty": ""
+          "content-report-detail": ""
         }
       },
       "trigger": "릴트립",
-      "condition": "노출 상태: 접수 문의 없음, 접수된 문의 · 목록, 처리 완료된 문의 · 목록, 접수된 문의 · 상세, 처리 완료된 문의 · 상세, 콘텐츠 신고 · 목록, 콘텐츠 신고 · 상세·숨김 처리, 탈퇴 요청 · 목록, 탈퇴 요청 · 거래 보류, 탈퇴 요청 · 처리 가능, 탈퇴 요청 · 완료 이력, 탈퇴 요청 · 없음"
+      "condition": "노출 상태: 접수 문의 없음, 접수된 문의 · 목록, 처리 완료된 문의 · 목록, 접수된 문의 · 상세, 처리 완료된 문의 · 상세, 콘텐츠 신고 · 목록, 콘텐츠 신고 · 상세·숨김 처리"
     },
     {
       "kind": "이동",
@@ -28476,12 +28260,7 @@
         "detail-open",
         "detail-resolved",
         "content-report",
-        "content-report-detail",
-        "deletions",
-        "deletion-held",
-        "deletion-ready",
-        "deletion-completed",
-        "deletions-empty"
+        "content-report-detail"
       ],
       "labels": {
         "ko": {
@@ -28505,21 +28284,6 @@
           ],
           "content-report-detail": [
             "메이트 관리"
-          ],
-          "deletions": [
-            "메이트 관리"
-          ],
-          "deletion-held": [
-            "메이트 관리"
-          ],
-          "deletion-ready": [
-            "메이트 관리"
-          ],
-          "deletion-completed": [
-            "메이트 관리"
-          ],
-          "deletions-empty": [
-            "메이트 관리"
           ]
         },
         "en": {
@@ -28543,21 +28307,6 @@
           ],
           "content-report-detail": [
             "Mate management"
-          ],
-          "deletions": [
-            "Mate management"
-          ],
-          "deletion-held": [
-            "Mate management"
-          ],
-          "deletion-ready": [
-            "Mate management"
-          ],
-          "deletion-completed": [
-            "Mate management"
-          ],
-          "deletions-empty": [
-            "Mate management"
           ]
         }
       },
@@ -28570,12 +28319,7 @@
           "detail-open": "#admin-guides",
           "detail-resolved": "#admin-guides",
           "content-report": "#admin-guides",
-          "content-report-detail": "#admin-guides",
-          "deletions": "#admin-guides",
-          "deletion-held": "#admin-guides",
-          "deletion-ready": "#admin-guides",
-          "deletion-completed": "#admin-guides",
-          "deletions-empty": "#admin-guides"
+          "content-report-detail": "#admin-guides"
         },
         "en": {
           "none": "#admin-guides",
@@ -28584,12 +28328,7 @@
           "detail-open": "#admin-guides",
           "detail-resolved": "#admin-guides",
           "content-report": "#admin-guides",
-          "content-report-detail": "#admin-guides",
-          "deletions": "#admin-guides",
-          "deletion-held": "#admin-guides",
-          "deletion-ready": "#admin-guides",
-          "deletion-completed": "#admin-guides",
-          "deletions-empty": "#admin-guides"
+          "content-report-detail": "#admin-guides"
         }
       },
       "previewStates": {
@@ -28599,15 +28338,10 @@
         "detail-open": "draft",
         "detail-resolved": "draft",
         "content-report": "draft",
-        "content-report-detail": "draft",
-        "deletions": "draft",
-        "deletion-held": "draft",
-        "deletion-ready": "draft",
-        "deletion-completed": "draft",
-        "deletions-empty": "draft"
+        "content-report-detail": "draft"
       },
       "trigger": "메이트 관리",
-      "condition": "노출 상태: 접수 문의 없음, 접수된 문의 · 목록, 처리 완료된 문의 · 목록, 접수된 문의 · 상세, 처리 완료된 문의 · 상세, 콘텐츠 신고 · 목록, 콘텐츠 신고 · 상세·숨김 처리, 탈퇴 요청 · 목록, 탈퇴 요청 · 거래 보류, 탈퇴 요청 · 처리 가능, 탈퇴 요청 · 완료 이력, 탈퇴 요청 · 없음"
+      "condition": "노출 상태: 접수 문의 없음, 접수된 문의 · 목록, 처리 완료된 문의 · 목록, 접수된 문의 · 상세, 처리 완료된 문의 · 상세, 콘텐츠 신고 · 목록, 콘텐츠 신고 · 상세·숨김 처리"
     },
     {
       "kind": "이동",
@@ -28624,12 +28358,7 @@
         "detail-open",
         "detail-resolved",
         "content-report",
-        "content-report-detail",
-        "deletions",
-        "deletion-held",
-        "deletion-ready",
-        "deletion-completed",
-        "deletions-empty"
+        "content-report-detail"
       ],
       "labels": {
         "ko": {
@@ -28653,21 +28382,6 @@
           ],
           "content-report-detail": [
             "예약 관리"
-          ],
-          "deletions": [
-            "예약 관리"
-          ],
-          "deletion-held": [
-            "예약 관리"
-          ],
-          "deletion-ready": [
-            "예약 관리"
-          ],
-          "deletion-completed": [
-            "예약 관리"
-          ],
-          "deletions-empty": [
-            "예약 관리"
           ]
         },
         "en": {
@@ -28691,21 +28405,6 @@
           ],
           "content-report-detail": [
             "Booking management"
-          ],
-          "deletions": [
-            "Booking management"
-          ],
-          "deletion-held": [
-            "Booking management"
-          ],
-          "deletion-ready": [
-            "Booking management"
-          ],
-          "deletion-completed": [
-            "Booking management"
-          ],
-          "deletions-empty": [
-            "Booking management"
           ]
         }
       },
@@ -28718,12 +28417,7 @@
           "detail-open": "#admin-bookings",
           "detail-resolved": "#admin-bookings",
           "content-report": "#admin-bookings",
-          "content-report-detail": "#admin-bookings",
-          "deletions": "#admin-bookings",
-          "deletion-held": "#admin-bookings",
-          "deletion-ready": "#admin-bookings",
-          "deletion-completed": "#admin-bookings",
-          "deletions-empty": "#admin-bookings"
+          "content-report-detail": "#admin-bookings"
         },
         "en": {
           "none": "#admin-bookings",
@@ -28732,12 +28426,7 @@
           "detail-open": "#admin-bookings",
           "detail-resolved": "#admin-bookings",
           "content-report": "#admin-bookings",
-          "content-report-detail": "#admin-bookings",
-          "deletions": "#admin-bookings",
-          "deletion-held": "#admin-bookings",
-          "deletion-ready": "#admin-bookings",
-          "deletion-completed": "#admin-bookings",
-          "deletions-empty": "#admin-bookings"
+          "content-report-detail": "#admin-bookings"
         }
       },
       "previewStates": {
@@ -28747,15 +28436,10 @@
         "detail-open": "none",
         "detail-resolved": "none",
         "content-report": "none",
-        "content-report-detail": "none",
-        "deletions": "none",
-        "deletion-held": "none",
-        "deletion-ready": "none",
-        "deletion-completed": "none",
-        "deletions-empty": "none"
+        "content-report-detail": "none"
       },
       "trigger": "예약 관리",
-      "condition": "노출 상태: 접수 문의 없음, 접수된 문의 · 목록, 처리 완료된 문의 · 목록, 접수된 문의 · 상세, 처리 완료된 문의 · 상세, 콘텐츠 신고 · 목록, 콘텐츠 신고 · 상세·숨김 처리, 탈퇴 요청 · 목록, 탈퇴 요청 · 거래 보류, 탈퇴 요청 · 처리 가능, 탈퇴 요청 · 완료 이력, 탈퇴 요청 · 없음"
+      "condition": "노출 상태: 접수 문의 없음, 접수된 문의 · 목록, 처리 완료된 문의 · 목록, 접수된 문의 · 상세, 처리 완료된 문의 · 상세, 콘텐츠 신고 · 목록, 콘텐츠 신고 · 상세·숨김 처리"
     },
     {
       "kind": "이동",
@@ -28772,12 +28456,7 @@
         "detail-open",
         "detail-resolved",
         "content-report",
-        "content-report-detail",
-        "deletions",
-        "deletion-held",
-        "deletion-ready",
-        "deletion-completed",
-        "deletions-empty"
+        "content-report-detail"
       ],
       "labels": {
         "ko": {
@@ -28801,21 +28480,6 @@
           ],
           "content-report-detail": [
             "문의 관리"
-          ],
-          "deletions": [
-            "문의 관리"
-          ],
-          "deletion-held": [
-            "문의 관리"
-          ],
-          "deletion-ready": [
-            "문의 관리"
-          ],
-          "deletion-completed": [
-            "문의 관리"
-          ],
-          "deletions-empty": [
-            "문의 관리"
           ]
         },
         "en": {
@@ -28839,21 +28503,6 @@
           ],
           "content-report-detail": [
             "Support management"
-          ],
-          "deletions": [
-            "Support management"
-          ],
-          "deletion-held": [
-            "Support management"
-          ],
-          "deletion-ready": [
-            "Support management"
-          ],
-          "deletion-completed": [
-            "Support management"
-          ],
-          "deletions-empty": [
-            "Support management"
           ]
         }
       },
@@ -28866,12 +28515,7 @@
           "detail-open": "#admin-support",
           "detail-resolved": "#admin-support",
           "content-report": "#admin-support",
-          "content-report-detail": "#admin-support",
-          "deletions": "#admin-support",
-          "deletion-held": "#admin-support",
-          "deletion-ready": "#admin-support",
-          "deletion-completed": "#admin-support",
-          "deletions-empty": "#admin-support"
+          "content-report-detail": "#admin-support"
         },
         "en": {
           "none": "#admin-support",
@@ -28880,12 +28524,7 @@
           "detail-open": "#admin-support",
           "detail-resolved": "#admin-support",
           "content-report": "#admin-support",
-          "content-report-detail": "#admin-support",
-          "deletions": "#admin-support",
-          "deletion-held": "#admin-support",
-          "deletion-ready": "#admin-support",
-          "deletion-completed": "#admin-support",
-          "deletions-empty": "#admin-support"
+          "content-report-detail": "#admin-support"
         }
       },
       "previewStates": {
@@ -28895,15 +28534,10 @@
         "detail-open": "none",
         "detail-resolved": "none",
         "content-report": "none",
-        "content-report-detail": "none",
-        "deletions": "none",
-        "deletion-held": "none",
-        "deletion-ready": "none",
-        "deletion-completed": "none",
-        "deletions-empty": "none"
+        "content-report-detail": "none"
       },
       "trigger": "문의 관리",
-      "condition": "노출 상태: 접수 문의 없음, 접수된 문의 · 목록, 처리 완료된 문의 · 목록, 접수된 문의 · 상세, 처리 완료된 문의 · 상세, 콘텐츠 신고 · 목록, 콘텐츠 신고 · 상세·숨김 처리, 탈퇴 요청 · 목록, 탈퇴 요청 · 거래 보류, 탈퇴 요청 · 처리 가능, 탈퇴 요청 · 완료 이력, 탈퇴 요청 · 없음"
+      "condition": "노출 상태: 접수 문의 없음, 접수된 문의 · 목록, 처리 완료된 문의 · 목록, 접수된 문의 · 상세, 처리 완료된 문의 · 상세, 콘텐츠 신고 · 목록, 콘텐츠 신고 · 상세·숨김 처리"
     },
     {
       "kind": "이동",
@@ -28920,12 +28554,7 @@
         "detail-open",
         "detail-resolved",
         "content-report",
-        "content-report-detail",
-        "deletions",
-        "deletion-held",
-        "deletion-ready",
-        "deletion-completed",
-        "deletions-empty"
+        "content-report-detail"
       ],
       "labels": {
         "ko": {
@@ -28949,21 +28578,6 @@
           ],
           "content-report-detail": [
             "신고 관리1"
-          ],
-          "deletions": [
-            "신고 관리"
-          ],
-          "deletion-held": [
-            "신고 관리"
-          ],
-          "deletion-ready": [
-            "신고 관리"
-          ],
-          "deletion-completed": [
-            "신고 관리"
-          ],
-          "deletions-empty": [
-            "신고 관리"
           ]
         },
         "en": {
@@ -28987,21 +28601,6 @@
           ],
           "content-report-detail": [
             "Report management1"
-          ],
-          "deletions": [
-            "Report management"
-          ],
-          "deletion-held": [
-            "Report management"
-          ],
-          "deletion-ready": [
-            "Report management"
-          ],
-          "deletion-completed": [
-            "Report management"
-          ],
-          "deletions-empty": [
-            "Report management"
           ]
         }
       },
@@ -29014,12 +28613,7 @@
           "detail-open": "#admin-support?view=reports",
           "detail-resolved": "#admin-support?view=reports",
           "content-report": "#admin-support?view=reports",
-          "content-report-detail": "#admin-support?view=reports",
-          "deletions": "#admin-support?view=reports",
-          "deletion-held": "#admin-support?view=reports",
-          "deletion-ready": "#admin-support?view=reports",
-          "deletion-completed": "#admin-support?view=reports",
-          "deletions-empty": "#admin-support?view=reports"
+          "content-report-detail": "#admin-support?view=reports"
         },
         "en": {
           "none": "#admin-support?view=reports",
@@ -29028,12 +28622,7 @@
           "detail-open": "#admin-support?view=reports",
           "detail-resolved": "#admin-support?view=reports",
           "content-report": "#admin-support?view=reports",
-          "content-report-detail": "#admin-support?view=reports",
-          "deletions": "#admin-support?view=reports",
-          "deletion-held": "#admin-support?view=reports",
-          "deletion-ready": "#admin-support?view=reports",
-          "deletion-completed": "#admin-support?view=reports",
-          "deletions-empty": "#admin-support?view=reports"
+          "content-report-detail": "#admin-support?view=reports"
         }
       },
       "previewStates": {
@@ -29043,163 +28632,10 @@
         "detail-open": "content-report",
         "detail-resolved": "content-report",
         "content-report": "content-report",
-        "content-report-detail": "content-report",
-        "deletions": "content-report",
-        "deletion-held": "content-report",
-        "deletion-ready": "content-report",
-        "deletion-completed": "content-report",
-        "deletions-empty": "content-report"
+        "content-report-detail": "content-report"
       },
       "trigger": "신고 관리",
-      "condition": "노출 상태: 접수 문의 없음, 접수된 문의 · 목록, 처리 완료된 문의 · 목록, 접수된 문의 · 상세, 처리 완료된 문의 · 상세, 콘텐츠 신고 · 목록, 콘텐츠 신고 · 상세·숨김 처리, 탈퇴 요청 · 목록, 탈퇴 요청 · 거래 보류, 탈퇴 요청 · 처리 가능, 탈퇴 요청 · 완료 이력, 탈퇴 요청 · 없음"
-    },
-    {
-      "kind": "이동",
-      "target": "admin-support",
-      "state": "deletions",
-      "destination": "#admin-support?view=deletions",
-      "effect": "현재 데이터를 유지하고 표시된 주소로 이동; 상태를 새로 생성하거나 완료 처리하지 않음",
-      "source": "link:#admin-support?view=deletions",
-      "common": true,
-      "sourceStates": [
-        "none",
-        "open",
-        "resolved",
-        "detail-open",
-        "detail-resolved",
-        "content-report",
-        "content-report-detail",
-        "deletions",
-        "deletion-held",
-        "deletion-ready",
-        "deletion-completed",
-        "deletions-empty"
-      ],
-      "labels": {
-        "ko": {
-          "none": [
-            "탈퇴 요청 관리"
-          ],
-          "open": [
-            "탈퇴 요청 관리"
-          ],
-          "resolved": [
-            "탈퇴 요청 관리"
-          ],
-          "detail-open": [
-            "탈퇴 요청 관리"
-          ],
-          "detail-resolved": [
-            "탈퇴 요청 관리"
-          ],
-          "content-report": [
-            "탈퇴 요청 관리"
-          ],
-          "content-report-detail": [
-            "탈퇴 요청 관리"
-          ],
-          "deletions": [
-            "탈퇴 요청 관리"
-          ],
-          "deletion-held": [
-            "탈퇴 요청 관리"
-          ],
-          "deletion-ready": [
-            "탈퇴 요청 관리"
-          ],
-          "deletion-completed": [
-            "탈퇴 요청 관리"
-          ],
-          "deletions-empty": [
-            "탈퇴 요청 관리"
-          ]
-        },
-        "en": {
-          "none": [
-            "Account deletion requests"
-          ],
-          "open": [
-            "Account deletion requests"
-          ],
-          "resolved": [
-            "Account deletion requests"
-          ],
-          "detail-open": [
-            "Account deletion requests"
-          ],
-          "detail-resolved": [
-            "Account deletion requests"
-          ],
-          "content-report": [
-            "Account deletion requests"
-          ],
-          "content-report-detail": [
-            "Account deletion requests"
-          ],
-          "deletions": [
-            "Account deletion requests"
-          ],
-          "deletion-held": [
-            "Account deletion requests"
-          ],
-          "deletion-ready": [
-            "Account deletion requests"
-          ],
-          "deletion-completed": [
-            "Account deletion requests"
-          ],
-          "deletions-empty": [
-            "Account deletion requests"
-          ]
-        }
-      },
-      "disabledStates": [],
-      "destinations": {
-        "ko": {
-          "none": "#admin-support?view=deletions",
-          "open": "#admin-support?view=deletions",
-          "resolved": "#admin-support?view=deletions",
-          "detail-open": "#admin-support?view=deletions",
-          "detail-resolved": "#admin-support?view=deletions",
-          "content-report": "#admin-support?view=deletions",
-          "content-report-detail": "#admin-support?view=deletions",
-          "deletions": "#admin-support?view=deletions",
-          "deletion-held": "#admin-support?view=deletions",
-          "deletion-ready": "#admin-support?view=deletions",
-          "deletion-completed": "#admin-support?view=deletions",
-          "deletions-empty": "#admin-support?view=deletions"
-        },
-        "en": {
-          "none": "#admin-support?view=deletions",
-          "open": "#admin-support?view=deletions",
-          "resolved": "#admin-support?view=deletions",
-          "detail-open": "#admin-support?view=deletions",
-          "detail-resolved": "#admin-support?view=deletions",
-          "content-report": "#admin-support?view=deletions",
-          "content-report-detail": "#admin-support?view=deletions",
-          "deletions": "#admin-support?view=deletions",
-          "deletion-held": "#admin-support?view=deletions",
-          "deletion-ready": "#admin-support?view=deletions",
-          "deletion-completed": "#admin-support?view=deletions",
-          "deletions-empty": "#admin-support?view=deletions"
-        }
-      },
-      "previewStates": {
-        "none": "deletions",
-        "open": "deletions",
-        "resolved": "deletions",
-        "detail-open": "deletions",
-        "detail-resolved": "deletions",
-        "content-report": "deletions",
-        "content-report-detail": "deletions",
-        "deletions": "deletions",
-        "deletion-held": "deletions",
-        "deletion-ready": "deletions",
-        "deletion-completed": "deletions",
-        "deletions-empty": "deletions"
-      },
-      "trigger": "탈퇴 요청 관리",
-      "condition": "노출 상태: 접수 문의 없음, 접수된 문의 · 목록, 처리 완료된 문의 · 목록, 접수된 문의 · 상세, 처리 완료된 문의 · 상세, 콘텐츠 신고 · 목록, 콘텐츠 신고 · 상세·숨김 처리, 탈퇴 요청 · 목록, 탈퇴 요청 · 거래 보류, 탈퇴 요청 · 처리 가능, 탈퇴 요청 · 완료 이력, 탈퇴 요청 · 없음"
+      "condition": "노출 상태: 접수 문의 없음, 접수된 문의 · 목록, 처리 완료된 문의 · 목록, 접수된 문의 · 상세, 처리 완료된 문의 · 상세, 콘텐츠 신고 · 목록, 콘텐츠 신고 · 상세·숨김 처리"
     },
     {
       "kind": "상태 변경",
@@ -29215,12 +28651,7 @@
         "detail-open",
         "detail-resolved",
         "content-report",
-        "content-report-detail",
-        "deletions",
-        "deletion-held",
-        "deletion-ready",
-        "deletion-completed",
-        "deletions-empty"
+        "content-report-detail"
       ],
       "labels": {
         "ko": {
@@ -29244,21 +28675,6 @@
           ],
           "content-report-detail": [
             "로그아웃"
-          ],
-          "deletions": [
-            "로그아웃"
-          ],
-          "deletion-held": [
-            "로그아웃"
-          ],
-          "deletion-ready": [
-            "로그아웃"
-          ],
-          "deletion-completed": [
-            "로그아웃"
-          ],
-          "deletions-empty": [
-            "로그아웃"
           ]
         },
         "en": {
@@ -29282,21 +28698,6 @@
           ],
           "content-report-detail": [
             "Sign out"
-          ],
-          "deletions": [
-            "Sign out"
-          ],
-          "deletion-held": [
-            "Sign out"
-          ],
-          "deletion-ready": [
-            "Sign out"
-          ],
-          "deletion-completed": [
-            "Sign out"
-          ],
-          "deletions-empty": [
-            "Sign out"
           ]
         }
       },
@@ -29309,12 +28710,7 @@
           "detail-open": "",
           "detail-resolved": "",
           "content-report": "",
-          "content-report-detail": "",
-          "deletions": "",
-          "deletion-held": "",
-          "deletion-ready": "",
-          "deletion-completed": "",
-          "deletions-empty": ""
+          "content-report-detail": ""
         },
         "en": {
           "none": "",
@@ -29323,16 +28719,11 @@
           "detail-open": "",
           "detail-resolved": "",
           "content-report": "",
-          "content-report-detail": "",
-          "deletions": "",
-          "deletion-held": "",
-          "deletion-ready": "",
-          "deletion-completed": "",
-          "deletions-empty": ""
+          "content-report-detail": ""
         }
       },
       "trigger": "로그아웃",
-      "condition": "노출 상태: 접수 문의 없음, 접수된 문의 · 목록, 처리 완료된 문의 · 목록, 접수된 문의 · 상세, 처리 완료된 문의 · 상세, 콘텐츠 신고 · 목록, 콘텐츠 신고 · 상세·숨김 처리, 탈퇴 요청 · 목록, 탈퇴 요청 · 거래 보류, 탈퇴 요청 · 처리 가능, 탈퇴 요청 · 완료 이력, 탈퇴 요청 · 없음"
+      "condition": "노출 상태: 접수 문의 없음, 접수된 문의 · 목록, 처리 완료된 문의 · 목록, 접수된 문의 · 상세, 처리 완료된 문의 · 상세, 콘텐츠 신고 · 목록, 콘텐츠 신고 · 상세·숨김 처리"
     },
     {
       "kind": "입력 변경",
@@ -29397,9 +28788,7 @@
         "none",
         "open",
         "resolved",
-        "content-report",
-        "deletion-held",
-        "deletion-ready"
+        "content-report"
       ],
       "labels": {
         "ko": {
@@ -29414,12 +28803,6 @@
           ],
           "content-report": [
             "전체미처리처리 완료"
-          ],
-          "deletion-held": [
-            "보류처리 가능처리 완료"
-          ],
-          "deletion-ready": [
-            "보류처리 가능처리 완료"
           ]
         },
         "en": {
@@ -29434,12 +28817,6 @@
           ],
           "content-report": [
             "AllOpenResolved"
-          ],
-          "deletion-held": [
-            "On holdReady for processingCompleted"
-          ],
-          "deletion-ready": [
-            "On holdReady for processingCompleted"
           ]
         }
       },
@@ -29449,21 +28826,17 @@
           "none": "",
           "open": "",
           "resolved": "",
-          "content-report": "",
-          "deletion-held": "",
-          "deletion-ready": ""
+          "content-report": ""
         },
         "en": {
           "none": "",
           "open": "",
           "resolved": "",
-          "content-report": "",
-          "deletion-held": "",
-          "deletion-ready": ""
+          "content-report": ""
         }
       },
       "trigger": "전체접수처리 완료",
-      "condition": "노출 상태: 접수 문의 없음, 접수된 문의 · 목록, 처리 완료된 문의 · 목록, 콘텐츠 신고 · 목록, 탈퇴 요청 · 거래 보류, 탈퇴 요청 · 처리 가능"
+      "condition": "노출 상태: 접수 문의 없음, 접수된 문의 · 목록, 처리 완료된 문의 · 목록, 콘텐츠 신고 · 목록"
     },
     {
       "target": null,
@@ -29619,18 +28992,18 @@
       "labels": {
         "ko": {
           "open": [
-            "VOC-QDYGRC · 상세 보기"
+            "VOC-YILM63 · 상세 보기"
           ],
           "resolved": [
-            "VOC-HTLO4W · 상세 보기"
+            "VOC-9BBUYR · 상세 보기"
           ]
         },
         "en": {
           "open": [
-            "VOC-YZKA4X · View details"
+            "VOC-844RFW · View details"
           ],
           "resolved": [
-            "VOC-C2P4OY · View details"
+            "VOC-SZVJDZ · View details"
           ]
         }
       },
@@ -29649,7 +29022,7 @@
         "open": "detail-open",
         "resolved": "detail-open"
       },
-      "trigger": "VOC-QDYGRC · 상세 보기",
+      "trigger": "VOC-YILM63 · 상세 보기",
       "condition": "노출 상태: 접수된 문의 · 목록, 처리 완료된 문의 · 목록"
     },
     {
@@ -29852,221 +29225,6 @@
       },
       "trigger": "신고 검토 완료",
       "condition": "노출 상태: 콘텐츠 신고 · 상세·숨김 처리"
-    },
-    {
-      "kind": "이동",
-      "target": "admin-support",
-      "state": "deletion-held",
-      "destination": "#admin-support?view=deletions&record=DEL-HELD",
-      "effect": "현재 데이터를 유지하고 표시된 주소로 이동; 상태를 새로 생성하거나 완료 처리하지 않음",
-      "source": "link:#admin-support?view=deletions&record=DEL-HELD",
-      "common": false,
-      "sourceStates": [
-        "deletions"
-      ],
-      "labels": {
-        "ko": {
-          "deletions": [
-            "alex@example.com · 상세 보기"
-          ]
-        },
-        "en": {
-          "deletions": [
-            "alex@example.com · View details"
-          ]
-        }
-      },
-      "disabledStates": [],
-      "destinations": {
-        "ko": {
-          "deletions": "#admin-support?view=deletions&record=DEL-HELD"
-        },
-        "en": {
-          "deletions": "#admin-support?view=deletions&record=DEL-HELD"
-        }
-      },
-      "previewStates": {
-        "deletions": "deletion-held"
-      },
-      "trigger": "alex@example.com · 상세 보기",
-      "condition": "노출 상태: 탈퇴 요청 · 목록"
-    },
-    {
-      "kind": "이동",
-      "target": "admin-support",
-      "state": "deletion-ready",
-      "destination": "#admin-support?view=deletions&record=DEL-READY",
-      "effect": "현재 데이터를 유지하고 표시된 주소로 이동; 상태를 새로 생성하거나 완료 처리하지 않음",
-      "source": "link:#admin-support?view=deletions&record=DEL-READY",
-      "common": false,
-      "sourceStates": [
-        "deletions"
-      ],
-      "labels": {
-        "ko": {
-          "deletions": [
-            "sam@example.com · 상세 보기"
-          ]
-        },
-        "en": {
-          "deletions": [
-            "sam@example.com · View details"
-          ]
-        }
-      },
-      "disabledStates": [],
-      "destinations": {
-        "ko": {
-          "deletions": "#admin-support?view=deletions&record=DEL-READY"
-        },
-        "en": {
-          "deletions": "#admin-support?view=deletions&record=DEL-READY"
-        }
-      },
-      "previewStates": {
-        "deletions": "deletion-ready"
-      },
-      "trigger": "sam@example.com · 상세 보기",
-      "condition": "노출 상태: 탈퇴 요청 · 목록"
-    },
-    {
-      "kind": "이동",
-      "target": "admin-support",
-      "state": "deletion-completed",
-      "destination": "#admin-support?view=deletions&record=DEL-DONE",
-      "effect": "현재 데이터를 유지하고 표시된 주소로 이동; 상태를 새로 생성하거나 완료 처리하지 않음",
-      "source": "link:#admin-support?view=deletions&record=DEL-DONE",
-      "common": false,
-      "sourceStates": [
-        "deletions"
-      ],
-      "labels": {
-        "ko": {
-          "deletions": [
-            "lee@example.com · 상세 보기"
-          ]
-        },
-        "en": {
-          "deletions": [
-            "lee@example.com · View details"
-          ]
-        }
-      },
-      "disabledStates": [],
-      "destinations": {
-        "ko": {
-          "deletions": "#admin-support?view=deletions&record=DEL-DONE"
-        },
-        "en": {
-          "deletions": "#admin-support?view=deletions&record=DEL-DONE"
-        }
-      },
-      "previewStates": {
-        "deletions": "deletion-completed"
-      },
-      "trigger": "lee@example.com · 상세 보기",
-      "condition": "노출 상태: 탈퇴 요청 · 목록"
-    },
-    {
-      "kind": "이동",
-      "target": "admin-support",
-      "state": "deletions",
-      "destination": "#admin-support?view=deletions",
-      "effect": "현재 데이터를 유지하고 표시된 주소로 이동; 상태를 새로 생성하거나 완료 처리하지 않음",
-      "source": "link:#admin-support?view=deletions",
-      "common": false,
-      "sourceStates": [
-        "deletion-held",
-        "deletion-ready",
-        "deletion-completed"
-      ],
-      "labels": {
-        "ko": {
-          "deletion-held": [
-            "목록으로"
-          ],
-          "deletion-ready": [
-            "목록으로"
-          ],
-          "deletion-completed": [
-            "목록으로"
-          ]
-        },
-        "en": {
-          "deletion-held": [
-            "Back to list"
-          ],
-          "deletion-ready": [
-            "Back to list"
-          ],
-          "deletion-completed": [
-            "Back to list"
-          ]
-        }
-      },
-      "disabledStates": [],
-      "destinations": {
-        "ko": {
-          "deletion-held": "#admin-support?view=deletions",
-          "deletion-ready": "#admin-support?view=deletions",
-          "deletion-completed": "#admin-support?view=deletions"
-        },
-        "en": {
-          "deletion-held": "#admin-support?view=deletions",
-          "deletion-ready": "#admin-support?view=deletions",
-          "deletion-completed": "#admin-support?view=deletions"
-        }
-      },
-      "previewStates": {
-        "deletion-held": "deletions",
-        "deletion-ready": "deletions",
-        "deletion-completed": "deletions"
-      },
-      "trigger": "목록으로",
-      "condition": "노출 상태: 탈퇴 요청 · 거래 보류, 탈퇴 요청 · 처리 가능, 탈퇴 요청 · 완료 이력"
-    },
-    {
-      "kind": "제출",
-      "target": null,
-      "state": null,
-      "effect": "처리 사유 필수. 진행 거래가 있으면 보류만 가능. 결과와 처리 이력 보존.",
-      "source": "form:deletion-review-form",
-      "common": false,
-      "sourceStates": [
-        "deletion-held",
-        "deletion-ready"
-      ],
-      "labels": {
-        "ko": {
-          "deletion-held": [
-            "처리 결과 저장"
-          ],
-          "deletion-ready": [
-            "처리 결과 저장"
-          ]
-        },
-        "en": {
-          "deletion-held": [
-            "Save decision"
-          ],
-          "deletion-ready": [
-            "Save decision"
-          ]
-        }
-      },
-      "disabledStates": [],
-      "destinations": {
-        "ko": {
-          "deletion-held": "",
-          "deletion-ready": ""
-        },
-        "en": {
-          "deletion-held": "",
-          "deletion-ready": ""
-        }
-      },
-      "trigger": "처리 결과 저장",
-      "condition": "노출 상태: 탈퇴 요청 · 거래 보류, 탈퇴 요청 · 처리 가능"
     }
   ],
   "admin-guides": [
@@ -30764,124 +29922,6 @@
         "detail-rejected": "content-report"
       },
       "trigger": "신고 관리",
-      "condition": "노출 상태: 신청 없음, 신청 심사 · 목록, 등록 완료 · 목록, 보완 요청 · 목록, 승인 거절 · 목록, 신청 심사 · 상세, 등록 완료 · 상세, 보완 요청 · 상세, 승인 거절 · 상세"
-    },
-    {
-      "kind": "이동",
-      "target": "admin-support",
-      "state": "deletions",
-      "destination": "#admin-support?view=deletions",
-      "effect": "현재 데이터를 유지하고 표시된 주소로 이동; 상태를 새로 생성하거나 완료 처리하지 않음",
-      "source": "link:#admin-support?view=deletions",
-      "common": true,
-      "sourceStates": [
-        "draft",
-        "pending",
-        "approved",
-        "needs_info",
-        "rejected",
-        "detail-pending",
-        "detail-approved",
-        "detail-needs_info",
-        "detail-rejected"
-      ],
-      "labels": {
-        "ko": {
-          "draft": [
-            "탈퇴 요청 관리"
-          ],
-          "pending": [
-            "탈퇴 요청 관리"
-          ],
-          "approved": [
-            "탈퇴 요청 관리"
-          ],
-          "needs_info": [
-            "탈퇴 요청 관리"
-          ],
-          "rejected": [
-            "탈퇴 요청 관리"
-          ],
-          "detail-pending": [
-            "탈퇴 요청 관리"
-          ],
-          "detail-approved": [
-            "탈퇴 요청 관리"
-          ],
-          "detail-needs_info": [
-            "탈퇴 요청 관리"
-          ],
-          "detail-rejected": [
-            "탈퇴 요청 관리"
-          ]
-        },
-        "en": {
-          "draft": [
-            "Account deletion requests"
-          ],
-          "pending": [
-            "Account deletion requests"
-          ],
-          "approved": [
-            "Account deletion requests"
-          ],
-          "needs_info": [
-            "Account deletion requests"
-          ],
-          "rejected": [
-            "Account deletion requests"
-          ],
-          "detail-pending": [
-            "Account deletion requests"
-          ],
-          "detail-approved": [
-            "Account deletion requests"
-          ],
-          "detail-needs_info": [
-            "Account deletion requests"
-          ],
-          "detail-rejected": [
-            "Account deletion requests"
-          ]
-        }
-      },
-      "disabledStates": [],
-      "destinations": {
-        "ko": {
-          "draft": "#admin-support?view=deletions",
-          "pending": "#admin-support?view=deletions",
-          "approved": "#admin-support?view=deletions",
-          "needs_info": "#admin-support?view=deletions",
-          "rejected": "#admin-support?view=deletions",
-          "detail-pending": "#admin-support?view=deletions",
-          "detail-approved": "#admin-support?view=deletions",
-          "detail-needs_info": "#admin-support?view=deletions",
-          "detail-rejected": "#admin-support?view=deletions"
-        },
-        "en": {
-          "draft": "#admin-support?view=deletions",
-          "pending": "#admin-support?view=deletions",
-          "approved": "#admin-support?view=deletions",
-          "needs_info": "#admin-support?view=deletions",
-          "rejected": "#admin-support?view=deletions",
-          "detail-pending": "#admin-support?view=deletions",
-          "detail-approved": "#admin-support?view=deletions",
-          "detail-needs_info": "#admin-support?view=deletions",
-          "detail-rejected": "#admin-support?view=deletions"
-        }
-      },
-      "previewStates": {
-        "draft": "deletions",
-        "pending": "deletions",
-        "approved": "deletions",
-        "needs_info": "deletions",
-        "rejected": "deletions",
-        "detail-pending": "deletions",
-        "detail-approved": "deletions",
-        "detail-needs_info": "deletions",
-        "detail-rejected": "deletions"
-      },
-      "trigger": "탈퇴 요청 관리",
       "condition": "노출 상태: 신청 없음, 신청 심사 · 목록, 등록 완료 · 목록, 보완 요청 · 목록, 승인 거절 · 목록, 신청 심사 · 상세, 등록 완료 · 상세, 보완 요청 · 상세, 승인 거절 · 상세"
     },
     {
@@ -32119,124 +31159,6 @@
       "condition": "노출 상태: 예약 없음, 수수료 결제 대기, 수수료 결제 실패, 예약 확정, 취소 완료, 여행 완료, 예약 취소 · 수수료 전액 환불, 예약 취소 · 환불 실패 후 재시도, 예외 환불 심사"
     },
     {
-      "kind": "이동",
-      "target": "admin-support",
-      "state": "deletions",
-      "destination": "#admin-support?view=deletions",
-      "effect": "현재 데이터를 유지하고 표시된 주소로 이동; 상태를 새로 생성하거나 완료 처리하지 않음",
-      "source": "link:#admin-support?view=deletions",
-      "common": true,
-      "sourceStates": [
-        "none",
-        "fee",
-        "failed",
-        "confirmed",
-        "cancelled",
-        "completed",
-        "refund-on-cancel",
-        "refund-retry",
-        "fee-refund-review"
-      ],
-      "labels": {
-        "ko": {
-          "none": [
-            "탈퇴 요청 관리"
-          ],
-          "fee": [
-            "탈퇴 요청 관리"
-          ],
-          "failed": [
-            "탈퇴 요청 관리"
-          ],
-          "confirmed": [
-            "탈퇴 요청 관리"
-          ],
-          "cancelled": [
-            "탈퇴 요청 관리"
-          ],
-          "completed": [
-            "탈퇴 요청 관리"
-          ],
-          "refund-on-cancel": [
-            "탈퇴 요청 관리"
-          ],
-          "refund-retry": [
-            "탈퇴 요청 관리"
-          ],
-          "fee-refund-review": [
-            "탈퇴 요청 관리"
-          ]
-        },
-        "en": {
-          "none": [
-            "Account deletion requests"
-          ],
-          "fee": [
-            "Account deletion requests"
-          ],
-          "failed": [
-            "Account deletion requests"
-          ],
-          "confirmed": [
-            "Account deletion requests"
-          ],
-          "cancelled": [
-            "Account deletion requests"
-          ],
-          "completed": [
-            "Account deletion requests"
-          ],
-          "refund-on-cancel": [
-            "Account deletion requests"
-          ],
-          "refund-retry": [
-            "Account deletion requests"
-          ],
-          "fee-refund-review": [
-            "Account deletion requests"
-          ]
-        }
-      },
-      "disabledStates": [],
-      "destinations": {
-        "ko": {
-          "none": "#admin-support?view=deletions",
-          "fee": "#admin-support?view=deletions",
-          "failed": "#admin-support?view=deletions",
-          "confirmed": "#admin-support?view=deletions",
-          "cancelled": "#admin-support?view=deletions",
-          "completed": "#admin-support?view=deletions",
-          "refund-on-cancel": "#admin-support?view=deletions",
-          "refund-retry": "#admin-support?view=deletions",
-          "fee-refund-review": "#admin-support?view=deletions"
-        },
-        "en": {
-          "none": "#admin-support?view=deletions",
-          "fee": "#admin-support?view=deletions",
-          "failed": "#admin-support?view=deletions",
-          "confirmed": "#admin-support?view=deletions",
-          "cancelled": "#admin-support?view=deletions",
-          "completed": "#admin-support?view=deletions",
-          "refund-on-cancel": "#admin-support?view=deletions",
-          "refund-retry": "#admin-support?view=deletions",
-          "fee-refund-review": "#admin-support?view=deletions"
-        }
-      },
-      "previewStates": {
-        "none": "deletions",
-        "fee": "deletions",
-        "failed": "deletions",
-        "confirmed": "deletions",
-        "cancelled": "deletions",
-        "completed": "deletions",
-        "refund-on-cancel": "deletions",
-        "refund-retry": "deletions",
-        "fee-refund-review": "deletions"
-      },
-      "trigger": "탈퇴 요청 관리",
-      "condition": "노출 상태: 예약 없음, 수수료 결제 대기, 수수료 결제 실패, 예약 확정, 취소 완료, 여행 완료, 예약 취소 · 수수료 전액 환불, 예약 취소 · 환불 실패 후 재시도, 예외 환불 심사"
-    },
-    {
       "kind": "상태 변경",
       "target": null,
       "state": null,
@@ -32636,36 +31558,36 @@
       "labels": {
         "ko": {
           "fee": [
-            "RS-A8I5BM · 상세 보기"
+            "RS-G5DS94 · 상세 보기"
           ],
           "failed": [
-            "RS-R32RXS · 상세 보기"
+            "RS-JYSP2B · 상세 보기"
           ],
           "confirmed": [
-            "RS-NUAZKO · 상세 보기"
+            "RS-DSGR7B · 상세 보기"
           ],
           "cancelled": [
-            "RS-SND3FK · 상세 보기"
+            "RS-DAPRJM · 상세 보기"
           ],
           "completed": [
-            "RS-FSCDMR · 상세 보기"
+            "RS-VOIJA9 · 상세 보기"
           ]
         },
         "en": {
           "fee": [
-            "RS-8RC4WO · View details"
+            "RS-VNBDZJ · View details"
           ],
           "failed": [
-            "RS-Q5LNX4 · View details"
+            "RS-VW5VJJ · View details"
           ],
           "confirmed": [
-            "RS-VLZIT8 · View details"
+            "RS-N8J2NQ · View details"
           ],
           "cancelled": [
-            "RS-Q6H99M · View details"
+            "RS-2753UM · View details"
           ],
           "completed": [
-            "RS-CX3CXS · View details"
+            "RS-9FDML8 · View details"
           ]
         }
       },
@@ -32693,7 +31615,7 @@
         "cancelled": "cancelled",
         "completed": "completed"
       },
-      "trigger": "RS-A8I5BM · 상세 보기",
+      "trigger": "RS-G5DS94 · 상세 보기",
       "condition": "노출 상태: 수수료 결제 대기, 수수료 결제 실패, 예약 확정, 취소 완료, 여행 완료"
     },
     {
@@ -32701,7 +31623,7 @@
       "target": null,
       "state": null,
       "effect": "현재 화면의 상세 설명·메뉴를 펼치거나 접기; 데이터 변경 없음",
-      "source": "disclosure:9",
+      "source": "disclosure:8",
       "common": false,
       "sourceStates": [
         "refund-on-cancel",
@@ -33064,7 +31986,7 @@
         "paris-phone-verified": "member"
       },
       "trigger": "이전 화면으로",
-      "condition": "노출 상태: 활동 분야, 지역·언어, 프로필, 연락처·경험, 최종 확인, 심사 중, 보완 요청, 승인 거절, 등록 완료, 비회원 · 가입 안내, 일본 연락처 · 인증번호 입력, 일본 연락처 · 인증 완료, 태국 연락처 · 인증번호 입력, 태국 연락처 · 인증 완료, 프랑스 연락처 · 인증번호 입력, 프랑스 연락처 · 인증 완료"
+      "condition": "노출 상태: 활동 분야, 지역·언어, 프로필, 이메일 확인, 최종 확인, 심사 중, 보완 요청, 승인 거절, 등록 완료, 비회원 · 가입 안내, 이메일 · 인증번호 입력, 이메일 · 인증 완료, 이메일 · 인증번호 입력, 이메일 · 인증 완료, 이메일 · 인증번호 입력, 이메일 · 인증 완료"
     },
     {
       "kind": "상태 변경",
@@ -33102,10 +32024,10 @@
             "Select activity areas"
           ],
           "needs_info": [
-            "서울 Seongdong-gu, 서울 Jongno-gu"
+            "Seoul Seongdong-gu, Seoul Jongno-gu"
           ],
           "rejected": [
-            "서울 Seongdong-gu, 서울 Jongno-gu"
+            "Seoul Seongdong-gu, Seoul Jongno-gu"
           ]
         }
       },
@@ -33193,43 +32115,43 @@
         },
         "en": {
           "step-0": [
-            "다음"
+            "Next"
           ],
           "step-1": [
-            "다음"
+            "Next"
           ],
           "step-2": [
-            "다음"
+            "Next"
           ],
           "step-3": [
-            "다음"
+            "Next"
           ],
           "step-4": [
             "Submit for review"
           ],
           "needs_info": [
-            "다음"
+            "Next"
           ],
           "rejected": [
-            "다음"
+            "Next"
           ],
           "tokyo-phone-sent": [
-            "다음"
+            "Next"
           ],
           "tokyo-phone-verified": [
-            "다음"
+            "Next"
           ],
           "bangkok-phone-sent": [
-            "다음"
+            "Next"
           ],
           "bangkok-phone-verified": [
-            "다음"
+            "Next"
           ],
           "paris-phone-sent": [
-            "다음"
+            "Next"
           ],
           "paris-phone-verified": [
-            "다음"
+            "Next"
           ]
         }
       },
@@ -33267,7 +32189,7 @@
         }
       },
       "trigger": "다음",
-      "condition": "노출 상태: 활동 분야, 지역·언어, 프로필, 연락처·경험, 최종 확인, 보완 요청, 승인 거절, 일본 연락처 · 인증번호 입력, 일본 연락처 · 인증 완료, 태국 연락처 · 인증번호 입력, 태국 연락처 · 인증 완료, 프랑스 연락처 · 인증번호 입력, 프랑스 연락처 · 인증 완료"
+      "condition": "노출 상태: 활동 분야, 지역·언어, 프로필, 이메일 확인, 최종 확인, 보완 요청, 승인 거절, 이메일 · 인증번호 입력, 이메일 · 인증 완료, 이메일 · 인증번호 입력, 이메일 · 인증 완료, 이메일 · 인증번호 입력, 이메일 · 인증 완료"
     },
     {
       "kind": "이동",
@@ -33455,7 +32377,7 @@
         "paris-phone-verified": "guest"
       },
       "trigger": "발견",
-      "condition": "노출 상태: 활동 분야, 지역·언어, 프로필, 연락처·경험, 최종 확인, 심사 중, 보완 요청, 승인 거절, 등록 완료, 비회원 · 가입 안내, 일본 연락처 · 인증번호 입력, 일본 연락처 · 인증 완료, 태국 연락처 · 인증번호 입력, 태국 연락처 · 인증 완료, 프랑스 연락처 · 인증번호 입력, 프랑스 연락처 · 인증 완료"
+      "condition": "노출 상태: 활동 분야, 지역·언어, 프로필, 이메일 확인, 최종 확인, 심사 중, 보완 요청, 승인 거절, 등록 완료, 비회원 · 가입 안내, 이메일 · 인증번호 입력, 이메일 · 인증 완료, 이메일 · 인증번호 입력, 이메일 · 인증 완료, 이메일 · 인증번호 입력, 이메일 · 인증 완료"
     },
     {
       "kind": "이동",
@@ -33643,7 +32565,7 @@
         "paris-phone-verified": "upcoming"
       },
       "trigger": "내 여행",
-      "condition": "노출 상태: 활동 분야, 지역·언어, 프로필, 연락처·경험, 최종 확인, 심사 중, 보완 요청, 승인 거절, 등록 완료, 비회원 · 가입 안내, 일본 연락처 · 인증번호 입력, 일본 연락처 · 인증 완료, 태국 연락처 · 인증번호 입력, 태국 연락처 · 인증 완료, 프랑스 연락처 · 인증번호 입력, 프랑스 연락처 · 인증 완료"
+      "condition": "노출 상태: 활동 분야, 지역·언어, 프로필, 이메일 확인, 최종 확인, 심사 중, 보완 요청, 승인 거절, 등록 완료, 비회원 · 가입 안내, 이메일 · 인증번호 입력, 이메일 · 인증 완료, 이메일 · 인증번호 입력, 이메일 · 인증 완료, 이메일 · 인증번호 입력, 이메일 · 인증 완료"
     },
     {
       "kind": "이동",
@@ -33831,7 +32753,7 @@
         "paris-phone-verified": "none"
       },
       "trigger": "메이트",
-      "condition": "노출 상태: 활동 분야, 지역·언어, 프로필, 연락처·경험, 최종 확인, 심사 중, 보완 요청, 승인 거절, 등록 완료, 비회원 · 가입 안내, 일본 연락처 · 인증번호 입력, 일본 연락처 · 인증 완료, 태국 연락처 · 인증번호 입력, 태국 연락처 · 인증 완료, 프랑스 연락처 · 인증번호 입력, 프랑스 연락처 · 인증 완료"
+      "condition": "노출 상태: 활동 분야, 지역·언어, 프로필, 이메일 확인, 최종 확인, 심사 중, 보완 요청, 승인 거절, 등록 완료, 비회원 · 가입 안내, 이메일 · 인증번호 입력, 이메일 · 인증 완료, 이메일 · 인증번호 입력, 이메일 · 인증 완료, 이메일 · 인증번호 입력, 이메일 · 인증 완료"
     },
     {
       "kind": "이동",
@@ -34019,7 +32941,7 @@
         "paris-phone-verified": "none"
       },
       "trigger": "채팅",
-      "condition": "노출 상태: 활동 분야, 지역·언어, 프로필, 연락처·경험, 최종 확인, 심사 중, 보완 요청, 승인 거절, 등록 완료, 비회원 · 가입 안내, 일본 연락처 · 인증번호 입력, 일본 연락처 · 인증 완료, 태국 연락처 · 인증번호 입력, 태국 연락처 · 인증 완료, 프랑스 연락처 · 인증번호 입력, 프랑스 연락처 · 인증 완료"
+      "condition": "노출 상태: 활동 분야, 지역·언어, 프로필, 이메일 확인, 최종 확인, 심사 중, 보완 요청, 승인 거절, 등록 완료, 비회원 · 가입 안내, 이메일 · 인증번호 입력, 이메일 · 인증 완료, 이메일 · 인증번호 입력, 이메일 · 인증 완료, 이메일 · 인증번호 입력, 이메일 · 인증 완료"
     },
     {
       "kind": "이동",
@@ -34207,7 +33129,7 @@
         "paris-phone-verified": "member"
       },
       "trigger": "마이",
-      "condition": "노출 상태: 활동 분야, 지역·언어, 프로필, 연락처·경험, 최종 확인, 심사 중, 보완 요청, 승인 거절, 등록 완료, 비회원 · 가입 안내, 일본 연락처 · 인증번호 입력, 일본 연락처 · 인증 완료, 태국 연락처 · 인증번호 입력, 태국 연락처 · 인증 완료, 프랑스 연락처 · 인증번호 입력, 프랑스 연락처 · 인증 완료"
+      "condition": "노출 상태: 활동 분야, 지역·언어, 프로필, 이메일 확인, 최종 확인, 심사 중, 보완 요청, 승인 거절, 등록 완료, 비회원 · 가입 안내, 이메일 · 인증번호 입력, 이메일 · 인증 완료, 이메일 · 인증번호 입력, 이메일 · 인증 완료, 이메일 · 인증번호 입력, 이메일 · 인증 완료"
     },
     {
       "kind": "상태 변경",
@@ -34395,31 +33317,31 @@
         },
         "en": {
           "step-2": [
-            "이전"
+            "Back"
           ],
           "step-3": [
-            "이전"
+            "Back"
           ],
           "step-4": [
-            "이전"
+            "Back"
           ],
           "tokyo-phone-sent": [
-            "이전"
+            "Back"
           ],
           "tokyo-phone-verified": [
-            "이전"
+            "Back"
           ],
           "bangkok-phone-sent": [
-            "이전"
+            "Back"
           ],
           "bangkok-phone-verified": [
-            "이전"
+            "Back"
           ],
           "paris-phone-sent": [
-            "이전"
+            "Back"
           ],
           "paris-phone-verified": [
-            "이전"
+            "Back"
           ]
         }
       },
@@ -34449,156 +33371,7 @@
         }
       },
       "trigger": "이전",
-      "condition": "노출 상태: 프로필, 연락처·경험, 최종 확인, 일본 연락처 · 인증번호 입력, 일본 연락처 · 인증 완료, 태국 연락처 · 인증번호 입력, 태국 연락처 · 인증 완료, 프랑스 연락처 · 인증번호 입력, 프랑스 연락처 · 인증 완료"
-    },
-    {
-      "kind": "입력 변경",
-      "target": null,
-      "state": null,
-      "effect": "폼 값을 변경하며 화면 이동 없음; 제출 버튼에서 검증·저장",
-      "source": "field:mate-phone-country",
-      "common": false,
-      "sourceStates": [
-        "step-3",
-        "tokyo-phone-sent",
-        "tokyo-phone-verified",
-        "bangkok-phone-sent",
-        "bangkok-phone-verified",
-        "paris-phone-sent",
-        "paris-phone-verified"
-      ],
-      "labels": {
-        "ko": {
-          "step-3": [
-            "대한민국 (+82)일본 (+81)태국 (+66)프랑스 (+33)"
-          ],
-          "tokyo-phone-sent": [
-            "대한민국 (+82)일본 (+81)태국 (+66)프랑스 (+33)"
-          ],
-          "tokyo-phone-verified": [
-            "대한민국 (+82)일본 (+81)태국 (+66)프랑스 (+33)"
-          ],
-          "bangkok-phone-sent": [
-            "대한민국 (+82)일본 (+81)태국 (+66)프랑스 (+33)"
-          ],
-          "bangkok-phone-verified": [
-            "대한민국 (+82)일본 (+81)태국 (+66)프랑스 (+33)"
-          ],
-          "paris-phone-sent": [
-            "대한민국 (+82)일본 (+81)태국 (+66)프랑스 (+33)"
-          ],
-          "paris-phone-verified": [
-            "대한민국 (+82)일본 (+81)태국 (+66)프랑스 (+33)"
-          ]
-        },
-        "en": {
-          "step-3": [
-            "South Korea (+82)Japan (+81)Thailand (+66)France (+33)"
-          ],
-          "tokyo-phone-sent": [
-            "South Korea (+82)Japan (+81)Thailand (+66)France (+33)"
-          ],
-          "tokyo-phone-verified": [
-            "South Korea (+82)Japan (+81)Thailand (+66)France (+33)"
-          ],
-          "bangkok-phone-sent": [
-            "South Korea (+82)Japan (+81)Thailand (+66)France (+33)"
-          ],
-          "bangkok-phone-verified": [
-            "South Korea (+82)Japan (+81)Thailand (+66)France (+33)"
-          ],
-          "paris-phone-sent": [
-            "South Korea (+82)Japan (+81)Thailand (+66)France (+33)"
-          ],
-          "paris-phone-verified": [
-            "South Korea (+82)Japan (+81)Thailand (+66)France (+33)"
-          ]
-        }
-      },
-      "disabledStates": [],
-      "destinations": {
-        "ko": {
-          "step-3": "",
-          "tokyo-phone-sent": "",
-          "tokyo-phone-verified": "",
-          "bangkok-phone-sent": "",
-          "bangkok-phone-verified": "",
-          "paris-phone-sent": "",
-          "paris-phone-verified": ""
-        },
-        "en": {
-          "step-3": "",
-          "tokyo-phone-sent": "",
-          "tokyo-phone-verified": "",
-          "bangkok-phone-sent": "",
-          "bangkok-phone-verified": "",
-          "paris-phone-sent": "",
-          "paris-phone-verified": ""
-        }
-      },
-      "trigger": "대한민국 (+82)일본 (+81)태국 (+66)프랑스 (+33)",
-      "condition": "노출 상태: 연락처·경험, 일본 연락처 · 인증번호 입력, 일본 연락처 · 인증 완료, 태국 연락처 · 인증번호 입력, 태국 연락처 · 인증 완료, 프랑스 연락처 · 인증번호 입력, 프랑스 연락처 · 인증 완료"
-    },
-    {
-      "kind": "상태 변경",
-      "target": null,
-      "state": null,
-      "effect": "6자리 문자 인증 코드 요청. 유효시간 3분, 재전송 간격 30초.",
-      "source": "action:mate-phone-send",
-      "common": false,
-      "sourceStates": [
-        "step-3",
-        "tokyo-phone-sent",
-        "bangkok-phone-sent",
-        "paris-phone-sent"
-      ],
-      "labels": {
-        "ko": {
-          "step-3": [
-            "인증번호 받기"
-          ],
-          "tokyo-phone-sent": [
-            "인증번호 재전송"
-          ],
-          "bangkok-phone-sent": [
-            "인증번호 재전송"
-          ],
-          "paris-phone-sent": [
-            "인증번호 재전송"
-          ]
-        },
-        "en": {
-          "step-3": [
-            "Get verification code"
-          ],
-          "tokyo-phone-sent": [
-            "Resend code"
-          ],
-          "bangkok-phone-sent": [
-            "Resend code"
-          ],
-          "paris-phone-sent": [
-            "Resend code"
-          ]
-        }
-      },
-      "disabledStates": [],
-      "destinations": {
-        "ko": {
-          "step-3": "",
-          "tokyo-phone-sent": "",
-          "bangkok-phone-sent": "",
-          "paris-phone-sent": ""
-        },
-        "en": {
-          "step-3": "",
-          "tokyo-phone-sent": "",
-          "bangkok-phone-sent": "",
-          "paris-phone-sent": ""
-        }
-      },
-      "trigger": "인증번호 받기",
-      "condition": "노출 상태: 연락처·경험, 일본 연락처 · 인증번호 입력, 태국 연락처 · 인증번호 입력, 프랑스 연락처 · 인증번호 입력"
+      "condition": "노출 상태: 프로필, 이메일 확인, 최종 확인, 이메일 · 인증번호 입력, 이메일 · 인증 완료, 이메일 · 인증번호 입력, 이메일 · 인증 완료, 이메일 · 인증번호 입력, 이메일 · 인증 완료"
     },
     {
       "target": "mate-register",
@@ -34610,11 +33383,8 @@
       "sourceStates": [
         "step-3",
         "tokyo-phone-sent",
-        "tokyo-phone-verified",
         "bangkok-phone-sent",
-        "bangkok-phone-verified",
-        "paris-phone-sent",
-        "paris-phone-verified"
+        "paris-phone-sent"
       ],
       "labels": {
         "ko": {
@@ -34624,19 +33394,10 @@
           "tokyo-phone-sent": [
             "이메일 인증번호 받기"
           ],
-          "tokyo-phone-verified": [
-            "이메일 인증번호 받기"
-          ],
           "bangkok-phone-sent": [
             "이메일 인증번호 받기"
           ],
-          "bangkok-phone-verified": [
-            "이메일 인증번호 받기"
-          ],
           "paris-phone-sent": [
-            "이메일 인증번호 받기"
-          ],
-          "paris-phone-verified": [
             "이메일 인증번호 받기"
           ]
         },
@@ -34647,19 +33408,10 @@
           "tokyo-phone-sent": [
             "Get email verification code"
           ],
-          "tokyo-phone-verified": [
-            "Get email verification code"
-          ],
           "bangkok-phone-sent": [
             "Get email verification code"
           ],
-          "bangkok-phone-verified": [
-            "Get email verification code"
-          ],
           "paris-phone-sent": [
-            "Get email verification code"
-          ],
-          "paris-phone-verified": [
             "Get email verification code"
           ]
         }
@@ -34669,33 +33421,24 @@
         "ko": {
           "step-3": "#mate-register",
           "tokyo-phone-sent": "#mate-register",
-          "tokyo-phone-verified": "#mate-register",
           "bangkok-phone-sent": "#mate-register",
-          "bangkok-phone-verified": "#mate-register",
-          "paris-phone-sent": "#mate-register",
-          "paris-phone-verified": "#mate-register"
+          "paris-phone-sent": "#mate-register"
         },
         "en": {
           "step-3": "#mate-register",
           "tokyo-phone-sent": "#mate-register",
-          "tokyo-phone-verified": "#mate-register",
           "bangkok-phone-sent": "#mate-register",
-          "bangkok-phone-verified": "#mate-register",
-          "paris-phone-sent": "#mate-register",
-          "paris-phone-verified": "#mate-register"
+          "paris-phone-sent": "#mate-register"
         }
       },
       "previewStates": {
         "step-3": "step-0",
         "tokyo-phone-sent": "step-0",
-        "tokyo-phone-verified": "step-0",
         "bangkok-phone-sent": "step-0",
-        "bangkok-phone-verified": "step-0",
-        "paris-phone-sent": "step-0",
-        "paris-phone-verified": "step-0"
+        "paris-phone-sent": "step-0"
       },
       "trigger": "이메일 인증번호 받기",
-      "condition": "노출 상태: 연락처·경험, 일본 연락처 · 인증번호 입력, 일본 연락처 · 인증 완료, 태국 연락처 · 인증번호 입력, 태국 연락처 · 인증 완료, 프랑스 연락처 · 인증번호 입력, 프랑스 연락처 · 인증 완료"
+      "condition": "노출 상태: 이메일 확인, 이메일 · 인증번호 입력, 이메일 · 인증번호 입력, 이메일 · 인증번호 입력"
     },
     {
       "target": "mate-register",
@@ -34707,11 +33450,8 @@
       "sourceStates": [
         "step-3",
         "tokyo-phone-sent",
-        "tokyo-phone-verified",
         "bangkok-phone-sent",
-        "bangkok-phone-verified",
-        "paris-phone-sent",
-        "paris-phone-verified"
+        "paris-phone-sent"
       ],
       "labels": {
         "ko": {
@@ -34721,19 +33461,10 @@
           "tokyo-phone-sent": [
             "이메일 인증 확인"
           ],
-          "tokyo-phone-verified": [
-            "이메일 인증 확인"
-          ],
           "bangkok-phone-sent": [
             "이메일 인증 확인"
           ],
-          "bangkok-phone-verified": [
-            "이메일 인증 확인"
-          ],
           "paris-phone-sent": [
-            "이메일 인증 확인"
-          ],
-          "paris-phone-verified": [
             "이메일 인증 확인"
           ]
         },
@@ -34744,19 +33475,10 @@
           "tokyo-phone-sent": [
             "Verify email code"
           ],
-          "tokyo-phone-verified": [
-            "Verify email code"
-          ],
           "bangkok-phone-sent": [
             "Verify email code"
           ],
-          "bangkok-phone-verified": [
-            "Verify email code"
-          ],
           "paris-phone-sent": [
-            "Verify email code"
-          ],
-          "paris-phone-verified": [
             "Verify email code"
           ]
         }
@@ -34766,130 +33488,24 @@
         "ko": {
           "step-3": "#mate-register",
           "tokyo-phone-sent": "#mate-register",
-          "tokyo-phone-verified": "#mate-register",
           "bangkok-phone-sent": "#mate-register",
-          "bangkok-phone-verified": "#mate-register",
-          "paris-phone-sent": "#mate-register",
-          "paris-phone-verified": "#mate-register"
+          "paris-phone-sent": "#mate-register"
         },
         "en": {
           "step-3": "#mate-register",
           "tokyo-phone-sent": "#mate-register",
-          "tokyo-phone-verified": "#mate-register",
           "bangkok-phone-sent": "#mate-register",
-          "bangkok-phone-verified": "#mate-register",
-          "paris-phone-sent": "#mate-register",
-          "paris-phone-verified": "#mate-register"
+          "paris-phone-sent": "#mate-register"
         }
       },
       "previewStates": {
         "step-3": "step-0",
         "tokyo-phone-sent": "step-0",
-        "tokyo-phone-verified": "step-0",
         "bangkok-phone-sent": "step-0",
-        "bangkok-phone-verified": "step-0",
-        "paris-phone-sent": "step-0",
-        "paris-phone-verified": "step-0"
+        "paris-phone-sent": "step-0"
       },
       "trigger": "이메일 인증 확인",
-      "condition": "노출 상태: 연락처·경험, 일본 연락처 · 인증번호 입력, 일본 연락처 · 인증 완료, 태국 연락처 · 인증번호 입력, 태국 연락처 · 인증 완료, 프랑스 연락처 · 인증번호 입력, 프랑스 연락처 · 인증 완료"
-    },
-    {
-      "kind": "화면 이동",
-      "target": "support",
-      "state": "form",
-      "effect": "작성 중인 메이트 신청서를 저장하고 문의 작성 화면으로 이동",
-      "source": "action:mate-contact-support",
-      "common": false,
-      "sourceStates": [
-        "step-3",
-        "tokyo-phone-sent",
-        "tokyo-phone-verified",
-        "bangkok-phone-sent",
-        "bangkok-phone-verified",
-        "paris-phone-sent",
-        "paris-phone-verified"
-      ],
-      "labels": {
-        "ko": {
-          "step-3": [
-            "핸드폰 번호가 없으신가요?"
-          ],
-          "tokyo-phone-sent": [
-            "핸드폰 번호가 없으신가요?"
-          ],
-          "tokyo-phone-verified": [
-            "핸드폰 번호가 없으신가요?"
-          ],
-          "bangkok-phone-sent": [
-            "핸드폰 번호가 없으신가요?"
-          ],
-          "bangkok-phone-verified": [
-            "핸드폰 번호가 없으신가요?"
-          ],
-          "paris-phone-sent": [
-            "핸드폰 번호가 없으신가요?"
-          ],
-          "paris-phone-verified": [
-            "핸드폰 번호가 없으신가요?"
-          ]
-        },
-        "en": {
-          "step-3": [
-            "Don’t have a mobile phone number?"
-          ],
-          "tokyo-phone-sent": [
-            "Don’t have a mobile phone number?"
-          ],
-          "tokyo-phone-verified": [
-            "Don’t have a mobile phone number?"
-          ],
-          "bangkok-phone-sent": [
-            "Don’t have a mobile phone number?"
-          ],
-          "bangkok-phone-verified": [
-            "Don’t have a mobile phone number?"
-          ],
-          "paris-phone-sent": [
-            "Don’t have a mobile phone number?"
-          ],
-          "paris-phone-verified": [
-            "Don’t have a mobile phone number?"
-          ]
-        }
-      },
-      "disabledStates": [],
-      "destinations": {
-        "ko": {
-          "step-3": "#support",
-          "tokyo-phone-sent": "#support",
-          "tokyo-phone-verified": "#support",
-          "bangkok-phone-sent": "#support",
-          "bangkok-phone-verified": "#support",
-          "paris-phone-sent": "#support",
-          "paris-phone-verified": "#support"
-        },
-        "en": {
-          "step-3": "#support",
-          "tokyo-phone-sent": "#support",
-          "tokyo-phone-verified": "#support",
-          "bangkok-phone-sent": "#support",
-          "bangkok-phone-verified": "#support",
-          "paris-phone-sent": "#support",
-          "paris-phone-verified": "#support"
-        }
-      },
-      "previewStates": {
-        "step-3": "form",
-        "tokyo-phone-sent": "form",
-        "tokyo-phone-verified": "form",
-        "bangkok-phone-sent": "form",
-        "bangkok-phone-verified": "form",
-        "paris-phone-sent": "form",
-        "paris-phone-verified": "form"
-      },
-      "trigger": "핸드폰 번호가 없으신가요?",
-      "condition": "노출 상태: 연락처·경험, 일본 연락처 · 인증번호 입력, 일본 연락처 · 인증 완료, 태국 연락처 · 인증번호 입력, 태국 연락처 · 인증 완료, 프랑스 연락처 · 인증번호 입력, 프랑스 연락처 · 인증 완료"
+      "condition": "노출 상태: 이메일 확인, 이메일 · 인증번호 입력, 이메일 · 인증번호 입력, 이메일 · 인증번호 입력"
     },
     {
       "kind": "펼침",
@@ -35071,58 +33687,6 @@
       },
       "trigger": "조금 더 둘러보기",
       "condition": "노출 상태: 비회원 · 가입 안내"
-    },
-    {
-      "kind": "상태 변경",
-      "target": null,
-      "state": null,
-      "effect": "6자리 인증 코드 확인. 최대 5회 실패 제한. 번호 변경 시 인증 해제.",
-      "source": "action:mate-phone-verify",
-      "common": false,
-      "sourceStates": [
-        "tokyo-phone-sent",
-        "bangkok-phone-sent",
-        "paris-phone-sent"
-      ],
-      "labels": {
-        "ko": {
-          "tokyo-phone-sent": [
-            "인증번호 확인"
-          ],
-          "bangkok-phone-sent": [
-            "인증번호 확인"
-          ],
-          "paris-phone-sent": [
-            "인증번호 확인"
-          ]
-        },
-        "en": {
-          "tokyo-phone-sent": [
-            "Verify code"
-          ],
-          "bangkok-phone-sent": [
-            "Verify code"
-          ],
-          "paris-phone-sent": [
-            "Verify code"
-          ]
-        }
-      },
-      "disabledStates": [],
-      "destinations": {
-        "ko": {
-          "tokyo-phone-sent": "",
-          "bangkok-phone-sent": "",
-          "paris-phone-sent": ""
-        },
-        "en": {
-          "tokyo-phone-sent": "",
-          "bangkok-phone-sent": "",
-          "paris-phone-sent": ""
-        }
-      },
-      "trigger": "인증번호 확인",
-      "condition": "노출 상태: 일본 연락처 · 인증번호 입력, 태국 연락처 · 인증번호 입력, 프랑스 연락처 · 인증번호 입력"
     }
   ],
   "guide-activity": [

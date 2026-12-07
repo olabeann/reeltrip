@@ -121,10 +121,6 @@
             "parent": "settings",
             "relation": "menu"
           },
-          "policies": {
-            "parent": "settings",
-            "relation": "menu"
-          },
           "signup": {
             "parent": "account",
             "relation": "flow"

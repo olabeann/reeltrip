@@ -2,7 +2,7 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
 function setup(lang,admin=false,store=new Map()){
  const ctx={sessionStorage:{getItem:()=> 'yes'},URLSearchParams,Event:class{},location:{search:'',hash:'#mate-register'},document:{documentElement:{lang},body:{dataset:{surface:admin?'admin':''},classList:{add(){}}},addEventListener(){}},window:{addEventListener(){},dispatchEvent(){}},localStorage:{getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,v)},setTimeout,clearTimeout};vm.createContext(ctx);
  for(const f of ['nickname-bases','signup-copy','access','catalog'+(lang==='en'?'.en':'')])vm.runInContext(fs.readFileSync(__dirname+'/../../src/assets/'+f+'.js','utf8'),ctx);
- const code=fs.readFileSync(__dirname+'/../../src/assets/app'+(lang==='en'?'.en':'')+'.js','utf8').split('window.ReelBookingTools.init(')[0];vm.runInContext(code+'globalThis.m={mateNameProblem,readNicknameDirectory,nicknameProblem,account,mateApplication,saveMate,validMate,reviewMate,mateRegistration,mateAdmin,validMateRegions,mateRegionText,mateDistricts,mateRegionSheet,toggleMateRegion,setRegionDraft:(city,regions)=>{mateRegionCity=city;mateRegionDraft=regions;},getRegionDraft:()=>mateRegionDraft,matePublicProfile,guidePage,matePublicPreview,captureMate,readMatePhoto};})();',ctx);return ctx;
+ const code=fs.readFileSync(__dirname+'/../../src/assets/app'+(lang==='en'?'.en':'')+'.js','utf8').split('window.ReelBookingTools.init(')[0];vm.runInContext(code+'globalThis.m={mateLanguages,mateNameProblem,readNicknameDirectory,nicknameProblem,account,mateApplication,saveMate,validMate,reviewMate,mateRegistration,mateAdmin,validMateRegions,mateRegionText,mateDistricts,mateRegionSheet,toggleMateRegion,setRegionDraft:(city,regions)=>{mateRegionCity=city;mateRegionDraft=regions;},getRegionDraft:()=>mateRegionDraft,matePublicProfile,guidePage,matePublicPreview,captureMate,readMatePhoto};})();',ctx);return ctx;
 }
 for(const lang of ['ko','en']){
  const store=new Map(),app=setup(lang,false,store),ops=setup(lang,true,store);
@@ -10,7 +10,7 @@ for(const lang of ['ko','en']){
  for(const status of ['draft','pending','approved','needs_info','rejected']){
   app.m.saveMate({status,step:4,fields:{}});
   const page=app.m.account();
-  assert.equal(page.includes('data-access-mode="guide"'),status==='approved');
+  assert.equal(page.includes('href="#guide-desk"'),status==='approved');
   assert(page.includes(status==='approved'?'href="#guide-desk"':'href="#mate-register"'));
   if(lang==='en')assert(!/[가-힣]/.test(page));
  }
@@ -44,7 +44,7 @@ for(const lang of ['ko','en']){
   }
   app.m.toggleMateRegion('all');assert.equal(app.m.getRegionDraft().length,1);
  }
- assert(!app.m.validMateRegions([null]));assert(!app.m.validMateRegions([{city:17,district:'all'}]));
+ assert(!app.m.validMateRegions([null]));assert(!app.m.validMateRegions([{city:999,district:'all'}]));
  const mixedRegions=[{city:0,district:10},{city:1,district:8},{city:8,district:0},{city:16,district:1},{city:3,district:'all'}];
  app.m.saveMate({status:'draft',step:1,fields:{regions:mixedRegions}});
  const reloaded=setup(lang==='ko'?'en':'ko',false,store);
@@ -60,8 +60,8 @@ for(const lang of ['ko','en']){
  const cleared=app.m.captureMate({elements:[{name:'languages',type:'checkbox',value:'en',checked:false}]},{fields:{languages:['en']}});assert.equal(cleared.fields.languages.length,0);
  const partial=app.m.captureMate({elements:[{name:'name',type:'text',value:'Mate'}]},{fields:{languages:['en','ko']}});assert.equal(partial.fields.languages.length,2);
  app.m.saveMate(multi);const restored=setup(lang,false,store);assert.equal(JSON.stringify(restored.m.mateApplication().fields.languages),'["en","ko"]');
- const preview=app.m.matePublicPreview(multi);assert(preview.includes(lang==='ko'?'영어, 한국어':'English, 한국어'));
- app.m.saveMate({...multi,step:1});const multiHTML=app.m.mateRegistration();assert.equal((multiHTML.match(/type="checkbox" name="languages"/g)||[]).length,2);assert(!multiHTML.includes('type="radio" name="languages"'));
+ const preview=app.m.matePublicPreview(multi);assert(preview.includes('English')&&preview.includes('한국어'));
+ app.m.saveMate({...multi,step:1});const multiHTML=app.m.mateRegistration();assert.equal((multiHTML.match(/type="checkbox" name="languages"/g)||[]).length,Object.keys(app.m.mateLanguages).length);assert(!multiHTML.includes('type="radio" name="languages"'));
  assert(app.m.validMate({...a,fields:{...a.fields,bio:'A kind local mate',experience:''}}));
  assert(!app.m.validMate({...a,fields:{...a.fields,bio:'short'}}));
  assert(app.m.validMate({...a,fields:{...a.fields,specialty:undefined}}));
@@ -84,13 +84,11 @@ for(const lang of ['ko','en']){
  app.m.saveMate({...a,fields:{...a.fields,name:'<Mate>',photo:'data:image/png;base64,demo',localContext:'My neighborhood',pace:'Slow',help:'Translation'}});
  app.window.ReelAccess.mode=()=> 'guide';
  const mine=app.m.account();assert(mine.includes('&lt;Mate&gt;'));assert(mine.includes(a.fields.bio));assert(mine.includes('data:image/png;base64,demo'));
- for(const value of [a.fields.contact,'My neighborhood','Slow','Translation'])assert(mine.includes(value));
+ assert(!mine.includes(a.fields.contact));for(const value of ['My neighborhood','Slow','Translation'])assert(mine.includes(value));
  assert(!mine.includes(a.fields.experience));assert(mine.includes('rt-info-card--private'));assert(mine.includes('data-action="mate-edit-profile"'));assert(mine.includes('data-action="mate-edit-activity"'));assert(!mine.includes('data-action="edit-profile"'));assert(!mine.includes('class="mate-entry"'));
  app.window.ReelAccess.mode=()=> 'customer';assert(app.m.account().includes('data-action="edit-profile"'));
- for(const contact of ['01012345678','010-1234-5678','010 1234 5678'])assert(app.m.validMate({...a,fields:{...a.fields,contact}}));
- for(const contact of ['test@example.com','010123','0212345678'])assert(!app.m.validMate({...a,fields:{...a.fields,contact}}));
- app.m.saveMate({...a,step:3});const contactHTML=app.m.mateRegistration();assert(contactHTML.includes('type="tel"'));assert(contactHTML.includes('data-action="mate-contact-support"'));assert(!contactHTML.includes('<p class="notice">'));
- assert(app.m.validMate(a));assert(!app.m.validMate({...a,fields:{...a.fields,regions:[]}}));assert(!app.m.validMate({...a,fields:{...a.fields,languages:'English Korean'}}));assert(!app.m.validMateRegions([{city:0,district:99}]));assert(app.m.validMateRegions([{city:0,district:'all'},{city:1,district:'all'}]));assert(!app.m.validMate({...a,fields:{...a.fields,consent:false}}));assert(!app.m.validMate({...a,fields:{...a.fields,contact:'bad'}}));
+ app.m.saveMate({...a,step:3});const contactHTML=app.m.mateRegistration();assert(!contactHTML.includes('type="tel"'));assert(contactHTML.includes('name="email"'));assert(!contactHTML.includes('mate-phone')); assert(!contactHTML.includes('<p class="notice">'));
+ assert(app.m.validMate(a));assert(!app.m.validMate({...a,fields:{...a.fields,regions:[]}}));assert(!app.m.validMate({...a,fields:{...a.fields,languages:'English Korean'}}));assert(!app.m.validMateRegions([{city:0,district:99}]));assert(app.m.validMateRegions([{city:0,district:'all'},{city:1,district:'all'}]));assert(!app.m.validMate({...a,fields:{...a.fields,consent:false}}));assert(app.m.validMate({...a,fields:{...a.fields,contact:undefined,phoneCountry:undefined}}));assert(!app.m.validMate({...a,fields:{...a.fields,email:'bad'}}));
  app.m.saveMate(a);assert.equal(setup(lang,false,store).m.mateApplication().fields.name,'Test mate');
  a.status='pending';app.m.saveMate(a);
  ops.location.hash='#admin-guides';const listing=ops.m.mateAdmin();assert(listing.includes('record=application'));assert(!listing.includes('id="mate-review-form"'));

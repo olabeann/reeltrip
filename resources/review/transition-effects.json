@@ -468,12 +468,6 @@
     "state": null,
     "effect": "차단한 사용자 목록 및 해제 버튼 표시"
   },
-  "action:mate-contact-support": {
-    "kind": "화면 이동",
-    "target": "support",
-    "state": null,
-    "effect": "작성 중인 메이트 신청서를 저장하고 문의 작성 화면으로 이동"
-  },
   "action:trip-day-settings": {
     "kind": "모달",
     "target": null,
@@ -515,7 +509,7 @@
     "kind": "모달",
     "target": null,
     "state": null,
-    "effect": "동의 확인 후 진행 거래가 있으면 탈퇴 요청 접수, 없으면 로컬 삭제. 반복 접수 기한 유지"
+    "effect": "진행 예약·본인 환불·분쟁이 있으면 해결 후 탈퇴 안내. 없으면 동의 후 즉시 계정 삭제 및 비회원 전환. 운영자 승인 없음."
   },
   "action:mate-edit-profile": {
     "kind": "모달",
@@ -719,19 +713,7 @@
     "target": null,
     "state": null,
     "kind": "모달",
-    "effect": "외부 브라우저 탈퇴 요청: 비회원은 로그인 후 탈퇴 확인으로 복귀"
-  },
-  "action:deletion-withdraw": {
-    "target": null,
-    "state": null,
-    "kind": "모달",
-    "effect": "탈퇴 요청 철회 확인"
-  },
-  "action:deletion-withdraw-confirm": {
-    "target": null,
-    "state": null,
-    "kind": "화면 내 변경",
-    "effect": "요청만 철회하고 계정·예약 데이터 유지"
+    "effect": "외부 브라우저 회원 탈퇴: 비회원은 로그인 후 탈퇴 확인으로 복귀"
   },
   "form:content-report-form": {
     "kind": "제출",
@@ -743,7 +725,7 @@
     "kind": "제출",
     "target": null,
     "state": null,
-    "effect": "동의 확인 후 진행 예약이 있으면 탈퇴 접수, 없으면 계정 데이터 삭제 및 비회원 전환."
+    "effect": "진행 예약·본인 환불·분쟁이 있으면 해결 후 탈퇴 안내. 없으면 동의 후 즉시 계정 삭제 및 비회원 전환. 운영자 승인 없음."
   },
   "action:user-unblock": {
     "kind": "모달",
@@ -804,5 +786,17 @@
     "state": null,
     "kind": "화면 내 변경",
     "effect": "국적·언어 검색 목록을 접고 선택값 요약으로 복귀; 폼의 선택값 유지"
+  },
+  "action:push-later": {
+    "kind": "화면 내 변경",
+    "target": null,
+    "state": null,
+    "effect": "알림 안내를 닫고 여행 요청을 유지한다. 자동으로 다시 묻지 않는다."
+  },
+  "action:push-enable": {
+    "kind": "화면 내 변경",
+    "target": null,
+    "state": null,
+    "effect": "기기 알림 권한을 요청하고 결과를 표시한다. 여행 요청은 유지한다."
   }
 }

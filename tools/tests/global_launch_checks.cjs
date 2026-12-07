@@ -7,7 +7,7 @@ function setup(lang,storage=new Map()){
  vm.createContext(ctx);
  for(const file of ['assets/nickname-bases.js','assets/signup-copy.js','assets/access.js',`assets/catalog${lang==='en'?'.en':''}.js`,'assets/revenue.js'])vm.runInContext(fs.readFileSync(root+file,'utf8'),ctx);
  const code=fs.readFileSync(root+`assets/app${lang==='en'?'.en':''}.js`,'utf8').split('window.ReelBookingTools.init(')[0];
- vm.runInContext(code+'globalThis.api={startFeeCheck,recheckPayment,paymentCheckView,refundProgress,reviewDeletion,adminDeletions,setOperatorAccess:v=>operatorAccess=v,destinations,destinationMeta,destinationName,timeZoneLabel,zonedInstant,eventTime,localDay,money,matchingFee,validMatePhone,matePhoneDigits,conversationEndsAt,notificationCopy,signupLanguageLink,mergeLegacyLanguageData,publicActor,compareApplications,refundIncidentRange,scheduleTravelNotices,notificationItems,adminBookings,supportTicketCard,reviewMate,mateEmailAction,mateApplication,saveMate,storeSupport,matchingContexts,activateMatching,allBookings,mateConflict,proposalSelectable,canCancelBooking,cancelBooking,withdrawProposal,saveOperationsBooking,withdrawalBlocked,conversationOpen,expireAllMateFees,mateEmailVerified,validEmail,matchingPicker,results,requestItineraryMap,getMapPlaces:()=>mapPlaces,setQuoteMapDay:n=>quoteMapDay=n,publicTravelRequests,publicRequestMatch,expireMateFee,reopenMatching,guideActivity,guideFee,requestAvailable,layout,board,saveSelectedPlaces,saveRecommendation,loadRecommendations,getRecommendations:()=>({rows:recommendationRows,status:recommendationStatus}),saveAPIPlace,setPendingPlace:p=>pendingAPIPlace=p,pinEligible,tripRangeDays,chooseTripDate,setTripDraft:v=>tripDraft=v,getTripDraft:()=>tripDraft,moveTripPlace,removeTripPlace,updateTripDay,updateTripInfo,addTripPlace,createTrip,selectTrip,trips,tripDetailRoute,state,quiet:()=>{render=()=>{};toast=()=>{};},stashDay,submitTravelRequest,request,makeQuote,proposals,requestBooking,confirmMateFee,quote,requested,guideDesk,guideQuote,booking,save,ensureConversation};})();',ctx);
+ vm.runInContext(code+'globalThis.api={startFeeCheck,recheckPayment,paymentCheckView,refundProgress,adminSupport,setOperatorAccess:v=>operatorAccess=v,destinations,destinationMeta,destinationName,timeZoneLabel,zonedInstant,eventTime,localDay,money,matchingFee,conversationEndsAt,notificationCopy,signupLanguageLink,mergeLegacyLanguageData,publicActor,compareApplications,refundIncidentRange,scheduleTravelNotices,notificationItems,adminBookings,supportTicketCard,reviewMate,mateEmailAction,mateApplication,saveMate,storeSupport,matchingContexts,activateMatching,allBookings,mateConflict,proposalSelectable,canCancelBooking,cancelBooking,withdrawProposal,saveOperationsBooking,withdrawalBlocked,conversationOpen,expireAllMateFees,mateEmailVerified,validEmail,matchingPicker,results,requestItineraryMap,getMapPlaces:()=>mapPlaces,setQuoteMapDay:n=>quoteMapDay=n,publicTravelRequests,publicRequestMatch,expireMateFee,reopenMatching,guideActivity,guideFee,requestAvailable,layout,board,saveSelectedPlaces,saveRecommendation,loadRecommendations,getRecommendations:()=>({rows:recommendationRows,status:recommendationStatus}),saveAPIPlace,setPendingPlace:p=>pendingAPIPlace=p,pinEligible,tripRangeDays,chooseTripDate,setTripDraft:v=>tripDraft=v,getTripDraft:()=>tripDraft,moveTripPlace,removeTripPlace,updateTripDay,updateTripInfo,addTripPlace,createTrip,selectTrip,trips,tripDetailRoute,state,quiet:()=>{render=()=>{};toast=()=>{};},stashDay,submitTravelRequest,request,makeQuote,proposals,requestBooking,confirmMateFee,quote,requested,guideDesk,guideQuote,booking,save,ensureConversation};})();',ctx);
  ctx.window.ReelRevenue.init({state:()=>ctx.api.state,save:ctx.api.save});
  return {...ctx,handlers,storage};
 }
@@ -40,8 +40,6 @@ for(const lang of ['ko','en']){
  assert(Number.isNaN(a.zonedInstant('2027-10-31','02:30','Europe/Paris')),'Fall-back time is ambiguous');
  assert.equal(a.zonedInstant('2027-01-15','10:00','Asia/Bangkok'),Date.parse('2027-01-15T03:00:00Z'));
  assert(Number.isNaN(a.zonedInstant('2027-02-30','10:00','Asia/Tokyo')));
- for(const [code,number] of [['+82','010-1234-5678'],['+81','090-1234-5678'],['+66','0812345678'],['+33','06 12 34 56 78']]){assert(a.validMatePhone(number,code));assert(a.matePhoneDigits(number,code).startsWith(code.slice(1)));}
- assert(!a.validMatePhone('01012345678','+81'));assert(!a.validMatePhone('hello','+33'));assert(!a.validMatePhone('0612345678','+1'));
  const date=new Date(Date.now()+30*86400000).toISOString().slice(0,10);
  assert(a.submitTravelRequest({destinationId:'unknown',date,time:'10:00',dayCount:1,party:2,guideAck:true,ack:true},{free:true}).error);
  a.saveMate({status:'approved',fields:{regions:[{city:0,district:'all'}],languages:['en']}});
@@ -57,7 +55,7 @@ const date='2027-01-15',legacy=title=>({places:[{id:'p',name:title}],board:['p']
 const koKey='reeltrip-demo-ko-map-v2-option-2',enKey='reeltrip-demo-en-map-v2-option-2',storage=new Map([[koKey,JSON.stringify(legacy('Korean original'))],[enKey,JSON.stringify(legacy('English original'))]]),oldEn=storage.get(enKey);
 const merged=setup('en',storage).api;merged.quiet();assert(merged.state.trips.some(t=>t.title==='Korean original'));assert(merged.state.trips.some(t=>t.title==='English original'));assert.equal(new Set(merged.state.trips.map(t=>t.id)).size,2);assert.equal(merged.state.conversations.length,2);assert(merged.state.conversations.some(r=>r.id===JSON.stringify(['imported-en-R','mina'])));merged.save();assert.equal(storage.get(enKey),oldEn,'Legacy English source retained unchanged');
 const again=setup('ko',storage).api;assert.equal(again.state.trips.length,2,'Migration does not duplicate records on reload');assert.equal(again.state.conversations.length,2);assert.equal(again.allBookings().length,2);
-console.log('PASS: four-destination KO/EN request→proposal→fee→refund, shared-language reload and conflict-preserving migration, Paris DST, currency precision, international phones, region/language eligibility and deep links.');
+console.log('PASS: four-destination KO/EN request→proposal→fee→refund, shared-language reload and conflict-preserving migration, Paris DST, currency precision, region/language eligibility and deep links.');
 
 for(const lang of ['ko','en']){
  const c=setup(lang),a=c.api;a.quiet();a.state.date=a.localDay('seoul',Date.now()+7*86400000);
@@ -70,11 +68,10 @@ for(const lang of ['ko','en']){
  b.paymentPreviewOutcome='failure';a.recheckPayment(b.id);assert.equal(b.feeStatus,'failed');assert(!b.paymentCheck);assert(a.guideFee().includes('id="mate-fee-form"'));
  assert(a.startFeeCheck('success'));a.recheckPayment(b.id);assert.equal(b.status,'confirmed');assert.equal(b.feeStatus,'paid');a.recheckPayment(b.id);assert.equal(b.status,'confirmed');
  b.status='cancelled';for(const status of ['review','needs_info','approved','processing','failed','completed','not_eligible']){b.refundStatus=status;assert(a.refundProgress(b).includes('support?booking='+b.id));}
- c.window.ReelAccess.isAdmin=true;a.setOperatorAccess('active');a.state.adminDeletionRequests=[{id:'held',account:'A',status:'held',blocked:true},{id:'ready',account:'B',status:'ready',blocked:false}];
- const f={};a.reviewDeletion(f,{id:'held',status:'completed',note:'Try completion'});assert.equal(a.state.adminDeletionRequests[0].status,'held');
- a.reviewDeletion(f,{id:'ready',status:'completed',note:''});assert.equal(a.state.adminDeletionRequests[1].status,'ready');
- a.setOperatorAccess('expired');a.reviewDeletion(f,{id:'ready',status:'completed',note:'Checked'});assert.equal(a.state.adminDeletionRequests[1].status,'ready');
- a.setOperatorAccess('active');a.reviewDeletion(f,{id:'ready',status:'completed',note:'Checked'});assert.equal(a.state.adminDeletionRequests[1].status,'completed');assert.equal(a.state.adminDeletionRequests[1].history.length,1);
- a.reviewDeletion(f,{id:'ready',status:'completed',note:'Repeat'});assert.equal(a.state.adminDeletionRequests[1].history.length,1);
+ c.window.ReelAccess.isAdmin=true;a.setOperatorAccess('active');
+ c.location.hash='#admin-support?view=deletions&record=legacy';
+ const html=a.adminSupport();assert.equal(c.location.hash,'admin-support');
+ assert(!html.includes('view=deletions'));assert(!html.includes('deletion-review-form'));
+
 }
-console.log('PASS: payment result polling blocks duplicates, delayed/failed/success recovery, all refund states, deletion transaction holds, required reasons, expired operator access and idempotent completion.');
+console.log('PASS: payment result polling blocks duplicates, delayed/failed/success recovery, all refund states, retired deletion links redirect to support without approval controls.');

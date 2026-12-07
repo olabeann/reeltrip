@@ -24,20 +24,21 @@ for(const lang of ['ko','en'])for(const mode of ['customer','guide']){
  assert(dialog.innerHTML.indexOf('data-action="close"')<dialog.innerHTML.indexOf('class="btn danger"'));
  click('close');assert.deepEqual(values,before);assert(!dialog.open);
  click('withdraw-account');submit(false);assert.deepEqual(values,before);
- // Pending transactions accept an idempotent request without destroying booking records.
+ // Pending transactions block deletion without creating approval requests.
  const other='reeltrip-demo-ko-map-v2-option-2';
  const setTransactions=record=>values.set(other,JSON.stringify({...JSON.parse(values.get(other)||'{}'),globalDataVersion:1,...record}));
- for(const status of ['awaiting_mate_fee','confirmed']){
-  setTransactions({booking:{status}});click('withdraw-account');submit(true);assert(values.has('reeltrip-account-deletion-request-v1'));assert(sessions.has('reeltrip-signup-preview-member'));
+ for(const record of [{booking:{status:'awaiting_mate_fee'}},{booking:{status:'confirmed'}},{booking:null,bookingHistory:[{status:'confirmed'}]},{booking:{status:'completed',disputeStatus:'open'},bookingHistory:[]},...['review','needs_info','approved','processing','failed'].map(refundStatus=>({booking:{status:'cancelled',guideId:'mina',refundStatus},bookingHistory:[]})),{booking:null,bookingHistory:[],matchingContexts:[{booking:{status:'confirmed'}}]}]){
+  setTransactions({matchingContexts:[],...record});const snapshot=new Map(values);click('withdraw-account');
+  assert(!dialog.innerHTML.includes('withdraw-account-form'));
+  assert(dialog.innerHTML.includes(lang==='ko'?'모두 해결한 후':'Resolve them all'));
+  submit(true);assert.deepEqual(values,snapshot);assert(sessions.has('reeltrip-signup-preview-member'));
+  assert(!values.has('reeltrip-account-deletion-request-v1'));
  }
- setTransactions({booking:null,bookingHistory:[{status:'confirmed'}]});submit(true);assert(sessions.has('reeltrip-signup-preview-member'));
- click('withdraw-account');assert(dialog.innerHTML.includes('withdraw-account-form'),'Pending bookings still allow a deletion request');
- const pending=values.get('reeltrip-account-deletion-request-v1');submit(true);assert.equal(values.get('reeltrip-account-deletion-request-v1'),pending);
- click('deletion-withdraw');click('close');assert.equal(values.get('reeltrip-account-deletion-request-v1'),pending);
- click('deletion-withdraw');click('deletion-withdraw-confirm');assert(!values.has('reeltrip-account-deletion-request-v1'));
- click('withdraw-account');submit(true);assert(values.has('reeltrip-account-deletion-request-v1'));
- setTransactions({booking:{status:'completed'},bookingHistory:[{status:'cancelled'}]});click('withdraw-account');
- fail=true;click('withdraw-account');submit(true);assert(values.has('reeltrip-account-deletion-request-v1'));assert(sessions.has('reeltrip-signup-preview-member'));fail=false;
+ // Legacy requests do not create a banner or approval step and are cleared on deletion.
+ values.set('reeltrip-account-deletion-request-v1',JSON.stringify({status:'held',at:1}));
+ setTransactions({booking:{status:'completed'},bookingHistory:[{status:'cancelled'}],matchingContexts:[]});click('withdraw-account');
+ assert(dialog.innerHTML.includes('withdraw-account-form'));
+ fail=true;submit(true);assert(sessions.has('reeltrip-signup-preview-member'));assert(error.textContent);fail=false;
  values.set('reeltrip-prototype-nicknames-v1',JSON.stringify({tester:'traveler-demo',mate:'mate-demo',other:'another-member'}));
  submit(true);
  for(const k of [...keys,'reeltrip-account-deletion-request-v1','reeltrip-signup-consent-v1','reeltrip-push-preferences-v1','reeltrip-preview-nickname-v1','reeltrip-mate-application-v1','reeltrip-prototype-access-v1'])assert(!values.has(k),k);

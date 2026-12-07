@@ -149,24 +149,25 @@ for(const stored of [false,true])for(const requestedLanguage of ['ko','en','ja',
   const dialog={open:false,dataset:{},innerHTML:'',setAttribute(){},removeAttribute(){},showModal(){this.open=true},close(){this.open=false}};
   const error={textContent:''},toast={textContent:'',classList:{add(){},remove(){}}};
   const query=ctx.document.querySelector;
-  ctx.document.querySelector=s=>s==='#dialog'?dialog:s==='#notification-settings-error'?error:s==='#toast'?toast:query(s);
+  ctx.document.querySelector=s=>s==='#dialog'?dialog:s==='#push-feedback'?error:s==='#toast'?toast:query(s);
   ctx.location.hash='#settings';handlersForWindow.hashchange();
   assert(app.innerHTML.includes('data-action="notification-settings"'));
   const click=action=>handlers.click({target:{closest:s=>s==='[data-action]'?{dataset:{action}}:null},preventDefault(){}});
-  click('notification-settings');assert(dialog.open);assert(dialog.innerHTML.includes('notification-settings-form'));
-  submit('notification-settings-form',{});assert(!dialog.open);
-  assert.equal(JSON.parse(values.get(prefKey)).serviceEmail,false);
-  assert.equal(JSON.parse(values.get(prefKey)).marketingEmail,false);
-  click('notification-settings');assert(!/name="serviceEmail" checked/.test(dialog.innerHTML));
-  submit('notification-settings-form',{serviceEmail:'on',marketingEmail:'on'});
-  const before=values.get(prefKey);click('notification-settings');click('close');assert.equal(values.get(prefKey),before,'Cancel preserves preferences');
+  click('notification-settings');assert(dialog.open);assert.equal((dialog.innerHTML.match(/role="switch"/g)||[]).length,2);
+  assert(!dialog.innerHTML.includes('name="serviceEmail"'));
+  const serviceBefore=JSON.parse(values.get(prefKey)).serviceEmail;
+  const marketingBefore=JSON.parse(values.get(prefKey)).marketingEmail;
+  click('marketing-toggle');assert.equal(JSON.parse(values.get(prefKey)).marketingEmail,!marketingBefore);
+  click('marketing-toggle');assert.equal(JSON.parse(values.get(prefKey)).marketingEmail,marketingBefore);
+  assert.equal(JSON.parse(values.get(prefKey)).serviceEmail,serviceBefore);
+  const before=values.get(prefKey);click('close');assert(!dialog.open);assert.equal(values.get(prefKey),before);
   ctx.location.hash='#signup-email?mode=signin';handlersForWindow.hashchange();
   assert(!app.innerHTML.includes('id="signup-marketing"'),'Login never re-requests consent');
   submit('signup-email-form',{email:'traveler@example.com'});submit('signup-code-form',{code:verificationCode});
   assert.equal(values.get(prefKey),before,'Login preserves consent and timestamp');
   ctx.location.hash='#settings';handlersForWindow.hashchange();click('notification-settings');
   const setItem=ctx.localStorage.setItem;ctx.localStorage.setItem=(k,v)=>{if(k===prefKey)throw Error('quota');setItem(k,v);};
-  submit('notification-settings-form',{});assert(dialog.open&&error.textContent,'Storage failures do not claim success');assert.equal(values.get(prefKey),before);ctx.localStorage.setItem=setItem;
+  click('marketing-toggle');assert(dialog.open&&error.textContent,'Storage failures do not claim success');assert.equal(values.get(prefKey),before);ctx.localStorage.setItem=setItem;
   // Verified demo email is retained for mate notification email reuse.
   assert(!app.innerHTML.includes('traveler@example.com'));
  }

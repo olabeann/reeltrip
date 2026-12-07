@@ -1,10 +1,18 @@
 /* Sign-up copy in Korean and English. */
 window.ReelSignupCopy = {
+  serviceNotificationTitle: ["서비스 알림", "Service notifications"],
+  serviceNotificationDetail: ["채팅·제안·예약 소식을 받아요.", "Get chat, proposal and booking updates."],
+  marketingNotificationTitle: ["이벤트·혜택 이메일", "Offers by email"],
+  marketingNotificationDetail: ["[선택] 이벤트와 혜택 등 광고성 이메일을 받아요.", "[Optional] Receive promotional emails about events and offers."],
+  notificationImmediate: ["알림 수신을 변경하면 바로 적용돼요.", "Your notification preferences apply immediately."],
+  notificationDone: ["완료", "Done"],
   privacyPolicyLabel: ["개인정보처리방침", "Privacy Policy"],
   pushImmediate: ["푸시 수신 선택은 즉시 저장돼요.", "Push preferences are saved immediately."],
   legalPrivacyDetails: ["서비스 이용 중 프로필, 여행·예약·채팅, 메이트 신청, 문의 및 동의 이력이 처리될 수 있습니다. 국적은 선택 정보이며, 여행자가 입력한 국적은 요청 공개에 동의하면 승인된 메이트와 예약 상대방에게 표시됩니다. 선호 소통 언어는 요청 언어 선택에 사용하며 메이트 신청 국적은 공개 프로필에 표시하지 않습니다. 사진과 위치는 직접 제공하거나 허용한 경우에 사용합니다. 계정 삭제는 설정에서 요청할 수 있으며 거래 기록의 보존과 개인정보 삭제는 구분하여 안내합니다.", "Profile, trip, booking, chat, mate application, support and consent records may be processed while you use the service. Nationality is optional. A traveler’s provided nationalities are shared with approved mates and the booking counterpart when the traveler agrees to publish a request. Preferred communication languages help select the trip language; nationalities in mate applications are not shown on public profiles. Photos and location are used when provided or permitted by you. Request account deletion in Settings; retained transaction records and deleted personal data are explained separately."],
   legalTitle: ["가입 전 확인해 주세요", "Before you join"],
+  legalTermsLink: ["서비스 이용약관", "Terms of Service"],
   legalTerms: ["[필수] 서비스 이용약관 동의", "[Required] Agree to the Terms of Service"],
+  legalPrivacyLink: ["개인정보 수집·이용", "personal data collection and use"],
   legalPrivacy: ["[필수] 개인정보 수집·이용 동의", "[Required] Consent to personal data collection and use"],
   legalRequired: ["필수 약관과 개인정보 수집·이용에 동의해 주세요.", "Please agree to the terms and personal data collection and use."],
   legalViewTerms: ["서비스 이용약관 보기", "Read the Terms of Service"],
@@ -13,11 +21,11 @@ window.ReelSignupCopy = {
   legalPrivacyBody: ["가입 및 계정 확인을 위해 이메일과 로그인 정보를 처리합니다. 서비스 제공에 필요한 정보만 요청하며, 선택 기능의 정보는 해당 기능을 이용할 때 제공할 수 있습니다. 광고 수신은 선택이며 거부해도 가입할 수 있습니다.", "Email and sign-in information are processed to create and verify your account. Only information needed for the service is requested; data for optional features is provided when you use them. Promotional messages are optional and do not affect sign-up."],
   legalPrototype: ["서비스 이용 안내", "Service information"],
   legalContinue: ["동의하고 가입하기", "Agree and sign up"],
-  pushTitle: ["제안이 도착하면 알려드릴까요?", "Get notified when a proposal arrives?"],
-  pushIntro: ["제안·예약·채팅 소식을 푸시 알림으로 받도록 선택할 수 있어요. 허용하지 않아도 여행 요청과 알림함은 그대로 이용할 수 있어요.", "Choose push notifications for proposals, bookings and chats. Your trip request and inbox remain available if you decline."],
-  pushPrototype: ["알림을 허용하지 않아도 알림함에서 소식을 확인할 수 있어요.", "You can still check your inbox without enabling notifications."],
+  pushTitle: ["채팅·예약 알림을 받을까요?", "Get chat and booking notifications?"],
+  pushIntro: ["새 채팅과 예약 진행 소식을 놓치지 않도록 알려드려요.", "Stay up to date with new messages and booking updates."],
+  pushPrototype: ["설정에서 언제든 켜거나 끌 수 있어요.", "You can turn notifications on or off anytime in Settings."],
   pushLater: ["나중에", "Not now"],
-  pushEnable: ["알림 허용하기", "Allow notifications"],
+  pushEnable: ["알림 허용", "Allow notifications"],
   pushDisable: ["푸시 수신 끄기", "Turn off push notifications"],
   pushSettings: ["푸시 알림", "Push notifications"],
   pushGranted: ["브라우저 권한: 허용됨", "Browser permission: allowed"],
@@ -342,50 +350,17 @@ Object.assign(window.ReelSignupCopy, {
     "홈으로",
     "Go home"
   ],
-  "flowDeleteTitle": [
-    "회원 탈퇴 요청",
-    "Request account deletion"
-  ],
-  "flowDeletePending": [
-    "탈퇴 요청을 접수했어요",
-    "Deletion request received"
-  ],
-  "flowDeleteBody": [
-    "진행 중인 예약·환불·분쟁이 있어도 탈퇴 요청을 남길 수 있어요. 거래 처리에 필요한 기록과 그 밖의 삭제 대상 정보를 구분해 처리하며, 7일 이내에 처리 일정과 보존 사유를 안내해요. 예약은 자동 취소되지 않아요.",
-    "You can request deletion while bookings, refunds or disputes are pending. Records needed to resolve transactions are handled separately from other data. We will explain the processing schedule and retention reasons within 7 days. Bookings are not automatically canceled."
-  ],
-  "flowDeleteStatus": [
-    "탈퇴 요청 처리 중",
-    "Deletion request pending"
-  ],
-  "flowDeleteStatusBody": [
-    "요청한 탈퇴가 아직 완료되지 않았어요. 예약과 환불 상태를 확인할 수 있으며, 처리가 끝나면 삭제를 완료할 수 있어요.",
-    "Your deletion is not complete yet. You can check bookings and refunds, and finish deletion after they are resolved."
-  ],
-  "flowDeleteRequested": [
-    "탈퇴 요청 접수일",
-    "Requested on"
-  ],
-  "flowDeleteReview": [
-    "처리 일정 안내 기한",
-    "Schedule update due"
-  ],
-  "flowDeleteWithdraw": [
-    "탈퇴 요청 철회",
-    "Withdraw deletion request"
-  ],
-  "flowDeleteWithdrawBody": [
-    "탈퇴 요청을 철회하고 계정을 계속 이용할까요?",
-    "Withdraw your deletion request and keep your account?"
-  ],
-  "flowDeleteFinish": [
-    "삭제 상태 확인",
-    "Check deletion status"
-  ],
+  "flowDeleteTitle": ["회원 탈퇴", "Delete account"],
+  "flowDeleteBody": ["진행 중인 예약·환불·분쟁이 있으면 모두 해결한 후 탈퇴할 수 있어요. 진행 중인 거래가 없으면 탈퇴 즉시 계정 정보가 삭제돼요.", "Resolve any ongoing bookings, refunds or disputes before deleting your account. If there are no ongoing transactions, your account information is deleted immediately."],
+  "flowDeleteBlocked": ["아직 탈퇴할 수 없어요", "You cannot delete your account yet"],
+  "flowDeleteBlockedBody": ["진행 중인 예약·환불·분쟁이 있어요. 모두 해결한 후 다시 회원 탈퇴를 진행해 주세요.", "You have ongoing bookings, refunds or disputes. Resolve them all, then return to delete your account."],
   "flowDeleteKeep": [
     "법령에 따라 보존이 필요한 거래 기록은 목적과 기간을 안내하고 별도로 보관해요. 그 밖의 계정 정보는 삭제해요.",
     "Transaction records that must be retained by law are stored separately with their purpose and retention period disclosed. Other account information is deleted."
   ],
+  "flowProfileSafety": ["신고·차단", "Report or block"],
+  "flowProfileReport": ["프로필 신고하기", "Report profile"],
+  "flowMateBlock": ["메이트 차단하기", "Block mate"],
   "flowSafety": [
     "콘텐츠 신고·차단",
     "Report content or block user"
@@ -567,4 +542,10 @@ Object.assign(window.ReelSignupCopy, {
   ]
 });
 
-Object.assign(window.ReelSignupCopy,{"gapchecking": ["결제 결과를 확인하고 있어요", "Checking your payment"], "gapcheckingBody": ["결제 결과가 확인될 때까지 다시 결제하지 마세요. 예약은 아직 확정되지 않았어요.", "Do not pay again while we check the result. Your booking is not confirmed yet."], "gapcheck": ["결제 결과 다시 확인", "Check payment status"], "gapuncertain": ["결제 확인이 지연되고 있어요", "Payment confirmation is delayed"], "gapuncertainBody": ["결제 내역을 확인 중이에요. 확인이 계속 지연되면 예약번호와 함께 문의해 주세요.", "We are checking the payment. Contact support with your booking reference if the delay continues."], "gappaymentReview": ["예약 확정 기한이 지나 확인이 필요해요", "This payment needs review"], "gappaymentReviewBody": ["예약은 확정되지 않았어요. 결제 여부와 반환 처리를 문의해 주세요. 추가 결제하지 마세요.", "Your booking is not confirmed. Contact support to check the charge and any refund. Do not pay again."], "gaprefund": ["수수료 환불 진행", "Fee refund progress"], "gaprefundBody": ["원래 결제수단으로 반환해요. 카드사 반영 시점은 결제수단에 따라 달라요.", "Refunds return to the original payment method. Posting times vary by provider."], "gaprefundInfo": ["추가 자료를 문의로 보내 주세요. 자료 확인 후 심사를 이어가요.", "Send additional evidence through support so we can continue the review."], "gaprefundFailed": ["반환이 완료되지 않았어요. 운영팀에서 처리 내역을 확인해요.", "The refund is not complete. Our team will review the processing record."], "gaprefundReason": ["처리 안내", "Decision details"], "gaplogin": ["운영자 로그인", "Operator sign in"], "gapemail": ["업무 이메일", "Work email"], "gapenter": ["계속", "Continue"], "gapexpired": ["운영자 세션이 만료됐어요", "Your operator session expired"], "gapdenied": ["이 화면에 접근할 권한이 없어요", "You do not have access to this page"], "gapaccessBody": ["운영 계정을 확인하고 다시 로그인해 주세요.", "Check your operator account and sign in again."], "gaplogout": ["로그아웃", "Sign out"], "gapdeletions": ["탈퇴 요청 관리", "Account deletion requests"], "gapdeletionDetail": ["탈퇴 요청 상세", "Deletion request details"], "gaprequested": ["접수", "Received"], "gapheld": ["보류", "On hold"], "gapready": ["처리 가능", "Ready for processing"], "gapcompleted": ["처리 완료", "Completed"], "gapaccount": ["계정", "Account"], "gapreceived": ["접수일", "Received"], "gapstatus": ["상태", "Status"], "gapmanage": ["관리", "Manage"], "gapreason": ["처리 사유", "Processing reason"], "gapsave": ["처리 결과 저장", "Save decision"], "gapholdReason": ["진행 중 예약 또는 미해결 거래가 있어요.", "There is an active booking or unresolved transaction."], "gapcannotDelete": ["진행 중 거래를 해결한 후 처리할 수 있어요.", "Resolve active transactions before completing this request."], "gapnoDeletion": ["탈퇴 요청이 없어요.", "No deletion requests."], "gapback": ["목록으로", "Back to list"], "gapsupport": ["문의하기", "Contact support"], "gapserver": ["화면을 불러오지 못했어요", "Could not load this page"], "gapserverBody": ["잠시 후 다시 시도해 주세요. 작성한 내용은 유지됩니다.", "Please try again shortly. Your draft is kept."], "gapretry": ["다시 시도", "Try again"], "gapmissing": ["예약을 찾을 수 없어요", "Booking not found"], "gapmissingBody": ["삭제되었거나 접근할 수 없는 예약이에요. 예약 목록에서 다시 확인해 주세요.", "This booking is unavailable or you cannot access it. Check your booking list."], "gaphome": ["목록으로 돌아가기", "Back to list"], "gappermission": ["위치 접근이 허용되지 않았어요", "Location access is unavailable"], "gappermissionBody": ["기기 설정에서 위치 권한을 확인하거나 장소 이름과 주소로 검색해 주세요.", "Check location permissions in device settings, or search by place name and address."], "gapsearchEmpty": ["검색 결과가 없어요", "No places found"], "gapsearchFailed": ["검색 결과를 불러오지 못했어요", "Could not load search results"], "gapsearchBody": ["다른 장소 이름이나 현지 주소로 다시 검색하거나 문의해 주세요.", "Try another place name or local address, or contact support."], "gapunsupported": ["아직 지원하지 않는 여행지예요", "This destination is not supported yet"], "gapunsupportedBody": ["지원하는 국가와 도시를 선택해 주세요.", "Choose a supported country and city."]});
+Object.assign(window.ReelSignupCopy,{"gapchecking": ["결제 결과를 확인하고 있어요", "Checking your payment"], "gapcheckingBody": ["결제 결과가 확인될 때까지 다시 결제하지 마세요. 예약은 아직 확정되지 않았어요.", "Do not pay again while we check the result. Your booking is not confirmed yet."], "gapcheck": ["결제 결과 다시 확인", "Check payment status"], "gapuncertain": ["결제 확인이 지연되고 있어요", "Payment confirmation is delayed"], "gapuncertainBody": ["결제 내역을 확인 중이에요. 확인이 계속 지연되면 예약번호와 함께 문의해 주세요.", "We are checking the payment. Contact support with your booking reference if the delay continues."], "gappaymentReview": ["예약 확정 기한이 지나 확인이 필요해요", "This payment needs review"], "gappaymentReviewBody": ["예약은 확정되지 않았어요. 결제 여부와 반환 처리를 문의해 주세요. 추가 결제하지 마세요.", "Your booking is not confirmed. Contact support to check the charge and any refund. Do not pay again."], "gaprefund": ["수수료 환불 진행", "Fee refund progress"], "gaprefundBody": ["원래 결제수단으로 반환해요. 카드사 반영 시점은 결제수단에 따라 달라요.", "Refunds return to the original payment method. Posting times vary by provider."], "gaprefundInfo": ["추가 자료를 문의로 보내 주세요. 자료 확인 후 심사를 이어가요.", "Send additional evidence through support so we can continue the review."], "gaprefundFailed": ["반환이 완료되지 않았어요. 운영팀에서 처리 내역을 확인해요.", "The refund is not complete. Our team will review the processing record."], "gaprefundReason": ["처리 안내", "Decision details"], "gaplogin": ["운영자 로그인", "Operator sign in"], "gapemail": ["업무 이메일", "Work email"], "gapenter": ["계속", "Continue"], "gapexpired": ["운영자 세션이 만료됐어요", "Your operator session expired"], "gapdenied": ["이 화면에 접근할 권한이 없어요", "You do not have access to this page"], "gapaccessBody": ["운영 계정을 확인하고 다시 로그인해 주세요.", "Check your operator account and sign in again."], "gaplogout": ["로그아웃", "Sign out"], "gaprequested": ["접수", "Received"], "gapheld": ["보류", "On hold"], "gapready": ["처리 가능", "Ready for processing"], "gapcompleted": ["처리 완료", "Completed"], "gapaccount": ["계정", "Account"], "gapreceived": ["접수일", "Received"], "gapstatus": ["상태", "Status"], "gapmanage": ["관리", "Manage"], "gapreason": ["처리 사유", "Processing reason"], "gapsave": ["처리 결과 저장", "Save decision"], "gapback": ["목록으로", "Back to list"], "gapsupport": ["문의하기", "Contact support"], "gapserver": ["화면을 불러오지 못했어요", "Could not load this page"], "gapserverBody": ["잠시 후 다시 시도해 주세요. 작성한 내용은 유지됩니다.", "Please try again shortly. Your draft is kept."], "gapretry": ["다시 시도", "Try again"], "gapmissing": ["예약을 찾을 수 없어요", "Booking not found"], "gapmissingBody": ["삭제되었거나 접근할 수 없는 예약이에요. 예약 목록에서 다시 확인해 주세요.", "This booking is unavailable or you cannot access it. Check your booking list."], "gaphome": ["목록으로 돌아가기", "Back to list"], "gappermission": ["위치 접근이 허용되지 않았어요", "Location access is unavailable"], "gappermissionBody": ["기기 설정에서 위치 권한을 확인하거나 장소 이름과 주소로 검색해 주세요.", "Check location permissions in device settings, or search by place name and address."], "gapsearchEmpty": ["검색 결과가 없어요", "No places found"], "gapsearchFailed": ["검색 결과를 불러오지 못했어요", "Could not load search results"], "gapsearchBody": ["다른 장소 이름이나 현지 주소로 다시 검색하거나 문의해 주세요.", "Try another place name or local address, or contact support."], "gapunsupported": ["아직 지원하지 않는 여행지예요", "This destination is not supported yet"], "gapunsupportedBody": ["지원하는 국가와 도시를 선택해 주세요.", "Choose a supported country and city."]});
+
+Object.assign(window.ReelSignupCopy,{
+ mateModeRequiredTitle:["메이트 등록이 필요해요","Register as a mate first"],
+ mateModeRequiredBody:["메이트 모드를 이용하려면 메이트 등록과 승인이 필요해요. 지금 등록할까요?","To use mate mode, you need to register and be approved. Would you like to register now?"],
+ mateModeRegister:["등록하기","Register"]
+});

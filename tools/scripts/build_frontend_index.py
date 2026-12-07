@@ -141,7 +141,7 @@ def render_node(route, entries, role):
         labels=list(dict.fromkeys(r['trigger'] for r in rules))
         relation='하위 화면' if edge['relation']=='menu' else '진행 흐름'
         prefix=f'<div class="ia-edge {edge["relation"]}" title="{html.escape(" / ".join(labels))}"><span>{"└" if edge["relation"]=="menu" else "↓"} {relation} · {short_names[edge["parent"]]}에서</span> {html.escape(" / ".join(labels))}</div>'
-    elif route=='guide':
+    elif route in ('guide','policies'):
         assert not incoming(route), 'Profile now has an entry: assign its actual parent'
         prefix='<p class="ia-unlinked">앱 내 진입 버튼 없음 · 검토용 직접 접근</p>'
     else:

@@ -384,5 +384,6 @@
   "여행 관리 메뉴": "Trip options",
   "여행 관리": "Manage trip",
   "한국에서, 함께 걸을 메이트를 만나세요": "Meet a mate to explore Korea with",
-  "내 일정과 취향에 맞는 제안을 받아보세요.": "Get proposals tailored to your plans and interests."
+  "내 일정과 취향에 맞는 제안을 받아보세요.": "Get proposals tailored to your plans and interests.",
+  "['서울','부산','대구','인천','광주','대전','울산','세종','경기','강원','충북','충남','전북','전남','경북','경남','제주','도쿄','방콕','파리']": "[\"Seoul\",\"Busan\",\"Daegu\",\"Incheon\",\"Gwangju\",\"Daejeon\",\"Ulsan\",\"Sejong\",\"Gyeonggi\",\"Gangwon\",\"Chungbuk\",\"Chungnam\",\"Jeonbuk\",\"Jeonnam\",\"Gyeongbuk\",\"Gyeongnam\",\"Jeju\",\"Tokyo\",\"Bangkok\",\"Paris\"]"
 }

@@ -49,6 +49,9 @@ def build():
                 mode=a['data-access-mode'];key='mode:'+mode;rule=dict(kind='이동',target='guide-desk' if mode=='guide' else 'home',state=None,effect=f'mode={mode} 저장 → 해당 모드 홈. 요청·예약 데이터 유지; 승인된 메이트만 전환 가능')
             elif href:
                 key='locale:'+a['lang'] if a.get('lang') else 'link:'+href.replace('lang='+lang,'lang={current}')
+                # Localized legal pages share a control identity, but retain each locale's URL.
+                if a.get('data-legal-document') in ('terms', 'privacy'):
+                    key='link:legal:'+a['data-legal-document']
                 if href.startswith('https://www.google.com/maps/search/?api=1&query='):
                     key='link:google-maps-place:'+str(control_index)
                 if href.startswith('#'):

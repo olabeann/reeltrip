@@ -56,6 +56,7 @@ def build_design_system():
    if stack:
     stack.pop()
  # rt-journey-detail / rt-traveler-notes / rt-cost-breakdown: flat detail sections, neutral facts, compact total and included/excluded costs shared across proposal and booking.
+ # rt-inline-action hover/pressed stays transparent with no shadow or movement; only the text/icon color changes.
  # rt-matching-card groups one request with neutral status, trip facts and text actions; rt-tabs-line and rt-inline-action are the shared quiet variants.
  # rt-request-card / rt-request-facts: two-column facts for start time, party size, language and traveler nationalities; missing nationalities display an em dash.
  # rt-refund-card: standalone refund heading/status, prominent fee amount, state-specific copy and full-width inquiry action; never nest inside amount cards.
@@ -80,7 +81,8 @@ def build_design_system():
  # Responsive contract: journey facts use one row per fact; tabs preserve whole words.
  # Admin fact labels reserve readable width on compact screens.
  # Operations navigation scrolls inside its surface; filter fields shrink on narrow viewports.
- components = sorted(set(components) | {'rt-tab-label', 'rt-journey-detail', 'trip-mode-tabs', 'rt-segmented-tabs'})
+ # rt-consent-dialog uses compact 32px consent rows with a 4px gap.
+ components = sorted(set(components) | {'rt-itinerary-day', 'rt-form-intro', 'rt-pagehead-actions', 'rt-prompt-dialog', 'rt-consent-dialog', 'rt-consent-link', 'rt-mode-header', 'rt-mode-switch-inline', 'rt-switch', 'rt-preference-row--switch', 'rt-tab-label', 'rt-journey-detail', 'trip-mode-tabs', 'rt-segmented-tabs'})
  # Operations web: subtle gray sidebar and white content surface with shared tokens.
  # Register the compact panel, filter and navigation variants.
  # rt-admin-filter shares a 44px control height and 80px action width via tokens.

@@ -29,7 +29,7 @@
 :root{
  --rt-primary:var(--rt-blue-500);--rt-primary-hover:var(--rt-blue-600);--rt-ink:var(--rt-gray-900);--rt-muted:var(--rt-gray-600);
  --rt-surface:var(--rt-gray-0);--rt-subtle:var(--rt-gray-50);--rt-border:var(--rt-gray-200);--rt-danger:var(--rt-red-600);--rt-danger-bg:var(--rt-red-50);
- --rt-radius-control:14px;--rt-radius-card:20px;--rt-radius-dialog:24px;
+ --rt-radius-pill:999px;--rt-radius-control:14px;--rt-radius-card:20px;--rt-radius-dialog:24px;
  --rt-space-1:4px;--rt-space-2:8px;--rt-space-3:12px;--rt-space-4:16px;--rt-space-5:24px;--rt-space-6:32px;
  --rt-shadow:0 8px 24px color-mix(in srgb, var(--rt-blue-800) 5.10%, transparent);--rt-focus:0 0 0 3px var(--rt-gray-0),0 0 0 6px var(--rt-blue-500);
 }
@@ -602,7 +602,7 @@ body:has(#app .rt-request-inbox){background:var(--rt-gray-50);box-shadow:none}
 :is(#app,.ds-preview) .rt-matching-actions{display:flex;gap:var(--rt-space-3);align-items:center;justify-content:flex-end;flex-wrap:wrap;padding-top:var(--rt-space-2);border-top:1px solid var(--rt-border)}
 :is(#app,.ds-preview) .rt-matching-actions>.rt-inline-action:first-child:not(:last-child){margin-right:auto}
 :is(#app,#dialog,.ds-preview) .btn.rt-inline-action{display:inline-flex;align-items:center;justify-content:center;gap:var(--rt-space-1);width:auto;max-width:100%;flex:0 1 auto;min-height:44px;margin:0;padding:var(--rt-space-2) 0;border:0;border-radius:0;background:none;color:var(--rt-muted);box-shadow:none;text-shadow:none;font-size:var(--rt-caption-size);font-weight:500}
-:is(#app,#dialog,.ds-preview) .btn.rt-inline-action:hover{color:var(--rt-ink);background:none;transform:none}
+:is(#app,#dialog,.ds-preview) .btn.rt-inline-action:not(:disabled):not([aria-disabled=true]):is(:hover,:active,[data-preview-state=hover],[data-preview-state=pressed]){color:var(--rt-primary);background:transparent;box-shadow:none;filter:none;transform:none}
 :is(#app,#dialog,.ds-preview) .btn.rt-inline-action:focus-visible{outline:2px solid var(--rt-blue-600);outline-offset:3px}
 body:has(.rt-request-inbox) #app .mobiletabs{background:var(--rt-surface);box-shadow:none;border-top:1px solid var(--rt-border)}
 
@@ -646,7 +646,7 @@ body:has(.rt-request-inbox) #app .mobiletabs{background:var(--rt-surface);box-sh
 /* Compact agreement group shared by review forms. */
 :is(#app,#dialog,.ds-preview) .rt-consent-list{display:grid;gap:var(--rt-space-2);margin:0}
 :is(#app,#dialog,.ds-preview) .rt-consent-list .check{display:flex;align-items:flex-start;gap:var(--rt-space-2);margin:0;padding:var(--rt-space-2) 0;min-height:44px;box-sizing:border-box;font-size:13px;font-weight:400;line-height:1.5}
-:is(#app,#dialog,.ds-preview) .rt-consent-list .check input{flex-shrink:0;margin:3px 0 0}
+:is(#app,#dialog,.ds-preview) .rt-consent-list .check input{flex:0 0 16px;width:16px;height:16px;min-height:0;padding:0;margin:2px 0 0;accent-color:var(--rt-primary)}
 
 /* Shared detail action shape, including two-action rows and fixed footers. */
 :is(#app,.ds-preview) .rt-card-actions.rt-card-actions-equal>.btn.secondary,
@@ -1220,3 +1220,58 @@ body[data-route=trips] #main>.trip-list-section:first-of-type{margin-top:0}
  body[data-surface=admin] .rt-admin-detail .rt-admin-info-row{grid-template-columns:minmax(100px,40%) minmax(0,1fr)}
  body[data-surface=admin] .rt-admin-info-row dt{word-break:normal;overflow-wrap:normal}
 }
+
+/* Shared immediate-save preference switch: 44px keyboard/touch target. */
+:is(#dialog,.ds-preview) .rt-preference-row--switch{justify-content:space-between;cursor:default;gap:var(--rt-space-4)}
+:is(#dialog,.ds-preview) .rt-preference-list>div+div{border-top:1px solid var(--rt-border)}
+:is(#app,#dialog,.ds-preview) .rt-switch{position:relative;flex:0 0 48px;width:48px;min-height:44px;padding:0;border:0;background:transparent;box-shadow:none;cursor:pointer;border-radius:var(--rt-radius-pill)}
+:is(#app,#dialog,.ds-preview) .rt-switch::before{content:"";position:absolute;inset:8px 0;background:var(--rt-border);border-radius:var(--rt-radius-pill)}
+:is(#app,#dialog,.ds-preview) .rt-switch::after{content:"";position:absolute;top:11px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--rt-surface);transition:transform .15s}
+:is(#app,#dialog,.ds-preview) .rt-switch[aria-checked="true"]::before{background:var(--rt-primary)}
+:is(#app,#dialog,.ds-preview) .rt-switch[aria-checked="true"]::after{transform:translateX(20px)}
+:is(#app,#dialog,.ds-preview) .rt-switch:focus-visible{outline:2px solid var(--rt-primary);outline-offset:2px}
+:is(#dialog,.ds-preview) .rt-preference-dialog [role="status"]:empty{display:none}
+@media(prefers-reduced-motion:reduce){:is(#app,#dialog,.ds-preview) .rt-switch::after{transition:none}}
+
+/* Compact two-choice account mode selector in the My header. */
+:is(#app,.ds-preview) .rt-mode-switch-inline{display:inline-flex;align-items:center;gap:var(--rt-space-1);padding:var(--rt-space-1);margin:0;border:0;border-radius:var(--rt-radius-pill);background:var(--rt-gray-100);box-shadow:none}
+:is(#app,.ds-preview) .rt-mode-switch-inline>button{display:flex;align-items:center;justify-content:center;min-width:76px;min-height:36px;padding:var(--rt-space-2) var(--rt-space-3);border:0;border-radius:var(--rt-radius-pill);background:transparent;color:var(--rt-muted);font:inherit;font-size:13px;font-weight:600;line-height:1.4;box-shadow:none;cursor:pointer}
+:is(#app,.ds-preview) .rt-mode-switch-inline>button[aria-pressed="true"]{background:var(--rt-surface);color:var(--rt-primary);box-shadow:none}
+:is(#app,.ds-preview) .rt-mode-switch-inline>button:focus-visible{outline:2px solid var(--rt-primary);outline-offset:2px}
+
+:is(#app,.ds-preview) .rt-mode-header{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:var(--rt-space-1)}
+:is(#app,.ds-preview) .rt-mode-header>.rt-mode-switch-inline{grid-column:2;grid-row:1;justify-self:center}
+:is(#app,.ds-preview) .rt-mode-header>.my-settings-button{grid-column:3;grid-row:1;justify-self:end}
+
+/* Consent document link is independent from the required checkbox. */
+:is(#app,#dialog,.ds-preview) .rt-consent-list .rt-consent-link{display:inline;min-height:0;width:auto;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;box-shadow:none;cursor:pointer}
+:is(#app,#dialog,.ds-preview) .rt-consent-list .rt-consent-link:hover{color:var(--rt-primary);background:transparent;box-shadow:none;transform:none}
+:is(#app,#dialog,.ds-preview) .rt-consent-list .rt-consent-link:focus-visible{outline:2px solid var(--rt-primary);outline-offset:3px}
+
+/* Consent rows share one rhythm, including optional marketing consent. */
+:is(#app,#dialog,.ds-preview) .rt-consent-list .check>span{min-width:0;flex:1;line-height:1.5}
+:is(#dialog,.ds-preview) .rt-consent-dialog>h2{margin:0}
+:is(#dialog,.ds-preview) .rt-consent-dialog>.buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--rt-space-2);margin-top:var(--rt-space-2)}
+:is(#dialog,.ds-preview) .rt-consent-dialog>.buttons>.btn{width:100%;min-width:0;margin:0;padding-inline:var(--rt-space-3)}
+
+:is(#dialog,.ds-preview) .rt-consent-dialog>.rt-consent-list{gap:var(--rt-space-1)}
+:is(#dialog,.ds-preview) .rt-consent-dialog>.rt-consent-list>.check{min-height:32px;padding:var(--rt-space-1) 0}
+
+/* Compact informational prompt: avoid stacked text margins and grid gaps. */
+:is(#dialog,.ds-preview) .rt-prompt-dialog{gap:var(--rt-space-2)}
+:is(#dialog,.ds-preview) .rt-prompt-dialog>h2,:is(#dialog,.ds-preview) .rt-prompt-dialog>p{margin:0}
+:is(#dialog,.ds-preview) .rt-prompt-dialog>.buttons{margin-top:var(--rt-space-3)}
+
+/* Shared page title with a trailing action. */
+:is(#app,.ds-preview) .pagehead.rt-pagehead-actions{flex-direction:row;align-items:center;justify-content:space-between;gap:var(--rt-space-3)}
+:is(#app,.ds-preview) .rt-pagehead-actions>.buttons{flex-shrink:0;margin:0}
+
+/* Shared form heading and supporting copy. */
+:is(#app,#dialog,.ds-preview) .rt-form-intro{display:grid;gap:var(--rt-space-1);margin-bottom:var(--rt-space-3)}
+:is(#app,#dialog,.ds-preview) .rt-form-intro>h1{margin-bottom:0}
+:is(#app,#dialog,.ds-preview) .rt-form-intro>.hint{margin:0}
+
+/* Day headings are separate from numbered itinerary stops. */
+:is(#app,.ds-preview) .rt-itinerary-day{margin-top:var(--rt-space-5)}
+:is(#app,.ds-preview) .rt-itinerary-day>h3{margin:0;font-size:16px;line-height:1.5;color:var(--rt-blue-800)}
+:is(#app,.ds-preview) .rt-itinerary-day>.journey-plan{margin-top:var(--rt-space-3)}
