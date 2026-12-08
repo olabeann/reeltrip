@@ -229,5 +229,10 @@
   "예: 제안 금액은 일행 전체 기준이에요.": "Example: The quoted price covers your whole group.",
   "일정 준비와 하루 4시간 동행이 포함돼요.": "It includes itinerary preparation and 4 hours together each day.",
   "여행 중 교통비는 포함되어 있어요.": "Transport during the trip is included.",
-  "여행자의 식비와 입장료는 별도예요.": "Your meals and admission fees are extra."
+  "여행자의 식비와 입장료는 별도예요.": "Your meals and admission fees are extra.",
+  "메이트가 나타나지 않나요?": "Has your mate not arrived?",
+  "약속 시각부터 30분 동안 메이트가 나타나지 않고 연락에도 응답하지 않으면, 더 기다리지 않고 현장을 떠나셔도 돼요. 고객센터로 문의해 주세요.": "If your mate has not arrived and has not responded to your attempts to contact them for 30 minutes after the agreed meeting time, you may leave without waiting any longer. Please contact customer support.",
+  "운영팀이 채팅 내역과 양측 설명을 확인한 뒤 예약 취소와 수수료 처리를 안내해 드려요.": "Our team will review the chat history and explanations from both sides, then advise on booking cancellation and the matching fee.",
+  "메이트가 동행하는 여행지의 현지 통화로 입력해 주세요. 여행비 현금 지급과 매칭 수수료 10%에도 같은 통화가 적용돼요.": "Enter the amount in the local currency of the trip destination. The cash trip payment and 10% matching fee use the same currency.",
+  "예약 이용 안내": "Booking information"
 }

@@ -4292,12 +4292,11 @@
       "condition": "노출 상태: 수수료 결제 대기, 예약 확정, 서울 · 확정·현금 지급 안내, 도쿄 · 확정·현금 지급 안내, 방콕 · 확정·현금 지급 안내, 파리 · 확정·현금 지급 안내"
     },
     {
-      "kind": "이동",
-      "target": "support",
-      "state": "global-seoul",
-      "destination": "#support?booking=RT-PREVIEW",
-      "effect": "현재 데이터를 유지하고 표시된 주소로 이동; 상태를 새로 생성하거나 완료 처리하지 않음",
-      "source": "link:#support?booking=RT-PREVIEW",
+      "target": null,
+      "state": null,
+      "kind": "모달",
+      "effect": "예약 확정 제목 오른쪽 물음표로 현금 지급·비용·메이트 무응답 안내 열기; 닫기 또는 Escape로 복귀",
+      "source": "action:booking-help",
       "common": false,
       "sourceStates": [
         "confirmed",
@@ -4309,64 +4308,57 @@
       "labels": {
         "ko": {
           "confirmed": [
-            "이 예약에 도움이 필요해요"
+            "예약 이용 안내"
           ],
           "global-seoul": [
-            "이 예약에 도움이 필요해요"
+            "예약 이용 안내"
           ],
           "global-tokyo": [
-            "이 예약에 도움이 필요해요"
+            "예약 이용 안내"
           ],
           "global-bangkok": [
-            "이 예약에 도움이 필요해요"
+            "예약 이용 안내"
           ],
           "global-paris": [
-            "이 예약에 도움이 필요해요"
+            "예약 이용 안내"
           ]
         },
         "en": {
           "confirmed": [
-            "Get help with this booking"
+            "Booking information"
           ],
           "global-seoul": [
-            "Get help with this booking"
+            "Booking information"
           ],
           "global-tokyo": [
-            "Get help with this booking"
+            "Booking information"
           ],
           "global-bangkok": [
-            "Get help with this booking"
+            "Booking information"
           ],
           "global-paris": [
-            "Get help with this booking"
+            "Booking information"
           ]
         }
       },
       "disabledStates": [],
       "destinations": {
         "ko": {
-          "confirmed": "#support?booking=RT-PREVIEW",
-          "global-seoul": "#support?booking=RT-PREVIEW",
-          "global-tokyo": "#support?booking=RT-PREVIEW",
-          "global-bangkok": "#support?booking=RT-PREVIEW",
-          "global-paris": "#support?booking=RT-PREVIEW"
+          "confirmed": "",
+          "global-seoul": "",
+          "global-tokyo": "",
+          "global-bangkok": "",
+          "global-paris": ""
         },
         "en": {
-          "confirmed": "#support?booking=RT-PREVIEW",
-          "global-seoul": "#support?booking=RT-PREVIEW",
-          "global-tokyo": "#support?booking=RT-PREVIEW",
-          "global-bangkok": "#support?booking=RT-PREVIEW",
-          "global-paris": "#support?booking=RT-PREVIEW"
+          "confirmed": "",
+          "global-seoul": "",
+          "global-tokyo": "",
+          "global-bangkok": "",
+          "global-paris": ""
         }
       },
-      "previewStates": {
-        "confirmed": "global-seoul",
-        "global-seoul": "global-seoul",
-        "global-tokyo": "global-seoul",
-        "global-bangkok": "global-seoul",
-        "global-paris": "global-seoul"
-      },
-      "trigger": "이 예약에 도움이 필요해요",
+      "trigger": "예약 이용 안내",
       "condition": "노출 상태: 예약 확정, 서울 · 확정·현금 지급 안내, 도쿄 · 확정·현금 지급 안내, 방콕 · 확정·현금 지급 안내, 파리 · 확정·현금 지급 안내"
     },
     {
@@ -28992,18 +28984,18 @@
       "labels": {
         "ko": {
           "open": [
-            "VOC-YILM63 · 상세 보기"
+            "VOC-7TBG7E · 상세 보기"
           ],
           "resolved": [
-            "VOC-9BBUYR · 상세 보기"
+            "VOC-VL7X63 · 상세 보기"
           ]
         },
         "en": {
           "open": [
-            "VOC-844RFW · View details"
+            "VOC-XLSGVI · View details"
           ],
           "resolved": [
-            "VOC-SZVJDZ · View details"
+            "VOC-PN25BD · View details"
           ]
         }
       },
@@ -29022,7 +29014,7 @@
         "open": "detail-open",
         "resolved": "detail-open"
       },
-      "trigger": "VOC-YILM63 · 상세 보기",
+      "trigger": "VOC-7TBG7E · 상세 보기",
       "condition": "노출 상태: 접수된 문의 · 목록, 처리 완료된 문의 · 목록"
     },
     {
@@ -31558,36 +31550,36 @@
       "labels": {
         "ko": {
           "fee": [
-            "RS-G5DS94 · 상세 보기"
+            "RS-UKSPTY · 상세 보기"
           ],
           "failed": [
-            "RS-JYSP2B · 상세 보기"
+            "RS-973J8J · 상세 보기"
           ],
           "confirmed": [
-            "RS-DSGR7B · 상세 보기"
+            "RS-VBU38O · 상세 보기"
           ],
           "cancelled": [
-            "RS-DAPRJM · 상세 보기"
+            "RS-NK9ZFP · 상세 보기"
           ],
           "completed": [
-            "RS-VOIJA9 · 상세 보기"
+            "RS-M54Q3W · 상세 보기"
           ]
         },
         "en": {
           "fee": [
-            "RS-VNBDZJ · View details"
+            "RS-TONWXN · View details"
           ],
           "failed": [
-            "RS-VW5VJJ · View details"
+            "RS-NTZHNS · View details"
           ],
           "confirmed": [
-            "RS-N8J2NQ · View details"
+            "RS-ZSDTIQ · View details"
           ],
           "cancelled": [
-            "RS-2753UM · View details"
+            "RS-YBRZQ6 · View details"
           ],
           "completed": [
-            "RS-9FDML8 · View details"
+            "RS-Q2BC8K · View details"
           ]
         }
       },
@@ -31615,7 +31607,7 @@
         "cancelled": "cancelled",
         "completed": "completed"
       },
-      "trigger": "RS-G5DS94 · 상세 보기",
+      "trigger": "RS-UKSPTY · 상세 보기",
       "condition": "노출 상태: 수수료 결제 대기, 수수료 결제 실패, 예약 확정, 취소 완료, 여행 완료"
     },
     {

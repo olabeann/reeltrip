@@ -18,7 +18,7 @@
 
 운영 규칙은 **MVP 운영 정책**, 알림 세부 규칙은 **알림 정책**, 화면 동작은 **기능 명세**, 공통 UI는 **디자인 시스템**을 우선합니다. [전체 기획·명세](docs/product.html), [서비스 기획 상세](docs/plan.html), [공통 정책 상세](docs/policies.html), [개발 설계 참고](docs/technical.html)는 배경과 상세 맥락을 확인하는 자료입니다.
 
-[서비스 이용약관](docs/service-terms-draft.md)과 [개인정보처리방침](docs/privacy-policy-draft.md)은 검토용 초안입니다. 알림 주기·재시도 수치 등 운영 제안과 [미확정 운영 사항](docs/legal.html)은 출시 전 확정이 필요합니다.
+[서비스 이용약관](docs/service-terms.md)과 [개인정보처리방침](docs/privacy-policy.md)은 검토용 초안입니다. 알림 주기·재시도 수치 등 운영 제안과 [미확정 운영 사항](docs/legal.html)은 출시 전 확정이 필요합니다.
 
 ## 서비스 흐름
 
@@ -77,7 +77,7 @@ node tools/tests/google_map_checks.js
 node tools/tests/tower_seed_checks.cjs
 ```
 
-디자인 시스템을 변경했다면 `node tools/tests/design_system_checks.cjs`도 실행합니다. 문서는 `tools/scripts/build_docs.py`와 관련 생성 모듈·`tools/templates/`에서 생성하며, 알림 정책 원본은 `docs/notification-policy.md`입니다. 생성된 HTML만 수정하면 다시 생성할 때 덮어써집니다. 세부 작업 규칙은 [작업 기준](AGENTS.md)을 참고하세요. `docs/legacy-manifest.json`은 이전 패키지의 기록으로, 현재 파일 목록이나 체크섬을 나타내지 않습니다.
+디자인 시스템을 변경했다면 `node tools/tests/design_system_checks.cjs`도 실행합니다. 문서는 `tools/scripts/build_docs.py`와 관련 생성 모듈·`tools/templates/`에서 생성하며, 알림 정책 원본은 `docs/notification-policy.md`입니다. 생성된 HTML만 수정하면 다시 생성할 때 덮어써집니다. 세부 작업 규칙은 [작업 기준](AGENTS.md)을 참고하세요.
 
 ## 배포
 

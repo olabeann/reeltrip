@@ -798,5 +798,17 @@
     "target": null,
     "state": null,
     "effect": "기기 알림 권한을 요청하고 결과를 표시한다. 여행 요청은 유지한다."
+  },
+  "action:booking-help": {
+    "target": null,
+    "state": null,
+    "kind": "모달",
+    "effect": "예약 확정 제목 오른쪽 물음표로 현금 지급·비용·메이트 무응답 안내 열기; 닫기 또는 Escape로 복귀"
+  },
+  "action:booking-help-support": {
+    "target": "support",
+    "state": null,
+    "kind": "화면 이동",
+    "effect": "안내 팝업을 닫고 해당 예약의 기존 문의 경로로 이동"
   }
 }
