@@ -68,7 +68,7 @@ These Terms govern the rights, obligations, responsibilities, and procedures rel
 
 ## Article 8. Trip Price and Matching Fee
 
-1. The Trip Price is determined by the Mate's proposal and the Traveler's selection. Proposals must produce a Matching Fee greater than zero after rounding to the currency's smallest unit. The minimum proposal amounts are KRW 5, JPY 5, EUR 0.05, and THB 0.05.
+1. The Trip Price is determined by the Mate's proposal and the Traveler's selection. Proposals must produce a Matching Fee greater than zero after rounding to the currency's smallest unit. The minimum proposal amounts are KRW 5,000, JPY 5, EUR 0.05, and THB 0.05.
 2. The Matching Fee paid by the Mate to the Company is 10% of the Trip Price to be confirmed, inclusive of VAT. The Company does not add VAT on top of this fee.
 3. The Company displays the calculation basis, taxes, and total payable before payment. The fee is rounded to the currency’s smallest unit: whole units for KRW and JPY, and two decimal places for EUR and THB. 
 4. The Traveler pays the full agreed Trip Price directly to the Mate in cash at the destination. The Matching Fee paid by the Mate is not deducted from the Traveler's cash payment, and the Traveler does not pay that fee separately to the Company. For example, if the Trip Price is KRW 100,000, the Mate pays the Company a VAT-inclusive Matching Fee of KRW 10,000, and the Traveler pays the Mate KRW 100,000 in cash at the destination.

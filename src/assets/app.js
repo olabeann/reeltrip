@@ -21,7 +21,7 @@ const destinationMeta=id=>{const d=destinationOf(id);return {destinationId:d.id,
 const currencyDigits=code=>['KRW','JPY'].includes(code)?0:2;
 const roundMoney=(amount,entity)=>{const places=currencyDigits(entity?.currency||destinationOf(entity).currency),unit=10**places;return Math.round((amount+Number.EPSILON)*unit)/unit;};
 const matchingFee=entity=>{const unit=10**currencyDigits(entity.currency||destinationOf(entity).currency);return Math.round(Math.round(Number(entity.amount)*unit)*.1)/unit;};
-const minimumQuoteAmount=entity=>5/(10**currencyDigits(entity?.currency||destinationOf(entity).currency));
+const minimumQuoteAmount=entity=>{const currency=entity?.currency||destinationOf(entity).currency;return currency==='KRW'?5000:5/(10**currencyDigits(currency));};
 const money=(n,entity)=>{const code=entity?.currency||destinationOf(entity||state).currency;return code+' '+new Intl.NumberFormat(document.documentElement.lang==='en'?'en-US':'ko-KR',{style:'currency',currency:code,currencyDisplay:'narrowSymbol',minimumFractionDigits:currencyDigits(code),maximumFractionDigits:currencyDigits(code)}).format(Number(n||0));};
 function localParts(at,zone){return Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date(at)).filter(p=>p.type!=='literal').map(p=>[p.type,p.value]));}
 function zonedInstant(date,time,zone='Asia/Seoul'){

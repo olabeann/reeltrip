@@ -23,8 +23,9 @@ for(const lang of ['ko','en']){
   for(const invalid of [0,unit,4*unit,-unit,NaN])assert(!a.makeQuote(invalid,'A complete local walking itinerary.'),'Reject zero-fee proposals');
   const boundary=setup(lang).api;boundary.quiet();boundary.saveMate({status:'approved',fields:{regions:[{city:index,district:'all'}],languages:['en']}});
   assert.equal(boundary.submitTravelRequest({destinationId:destination,date,time:'10:00',dayCount:1,party:2,language:'en',guideAck:true,ack:true},{free:true}).route,'requested');
-  assert(boundary.makeQuote(5*unit,'A complete local walking itinerary.'),'Allow minimum nonzero fee');
-  assert.equal(boundary.matchingFee(boundary.state.quote),unit);
+  if(currency==='KRW')assert(!boundary.makeQuote(4999,'A complete local walking itinerary.'),'Reject KRW proposals below 5,000');
+  assert(boundary.makeQuote(currency==='KRW'?5000:5*unit,'A complete local walking itinerary.'),'Allow minimum proposal amount');
+  assert.equal(boundary.matchingFee(boundary.state.quote),currency==='KRW'?500:unit);
   assert(a.makeQuote(amount,'Day one: local walking tour. Day two: markets.'));assert.equal(a.state.quote.currency,currency);
   assert(a.requestBooking('Traveler','traveler@example.com'));const b=a.state.booking;
   assert.equal(b.currency,currency);assert.equal(b.feeAmount,a.matchingFee(b));assert(a.quote().includes(lang==='ko'&&currency==='KRW'?'240,000원':currency));assert(a.booking().includes(b.timeZone));if(lang==='en'){for(const html of [a.request(),a.quote(),a.booking(),a.guideFee()]){assert(!/[가-힣]/.test(html),'English global journey must not contain untranslated Korean');}}
