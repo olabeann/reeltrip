@@ -1,6 +1,6 @@
 # 약관·개인정보처리방침 운영 확인 사항
 
-이 파일은 내부 확인용이며 이용자에게 게시하지 않습니다. 게시 본문은 service-terms.md, service-terms-en.md, privacy-policy.md, privacy-policy-en.md입니다. 기존 -draft 경로도 같은 본문으로 갱신했습니다.
+이 파일은 내부 확인용이며 이용자에게 게시하지 않습니다. 게시 본문은 service-terms.md, service-terms-en.md, privacy-policy.md, privacy-policy-en.md입니다. 언어별 본문은 각 파일 하나만 관리합니다.
 
 ## 게시 본문과 실제 운영의 일치 확인
 
@@ -16,7 +16,7 @@
 
 ## 기존 확인 메모 보존
 
-## service-terms-draft.md
+## service-terms.md
 
 ## 작성 참고 — 게시 본문에서 제외
 
@@ -42,7 +42,7 @@
 - [출시 전 검토 필요: 매칭 서비스의 제공 범위·완료 시점 및 메이트 귀책 취소 시 미반환 기준의 적정성]
 - [미정: 해당 여부 및 번호]
 
-## service-terms-en-draft.md
+## service-terms-en.md
 
 ## Editorial Notes — Exclude from Published Terms
 
@@ -62,7 +62,7 @@ Where statutory consumer withdrawal applies, verify the seven-day period general
 - [Pre-launch review: scope and completion of matching services, and the validity of this non-refund rule.]
 - [TBD: applicability and numbers]
 
-## privacy-policy-draft.md
+## privacy-policy.md
 
 ## 작성 참고 — 게시 본문에서 제외
 
@@ -116,7 +116,7 @@ Where statutory consumer withdrawal applies, verify the seven-day period general
 - [출시 전 미정: 좌표·확인 시각의 서버 전송 및 보관 여부, 외부 지도 전송 항목, 위치정보 관련 신고·약관·동의 의무의 적용 여부]
 - [미정]
 
-## privacy-policy-en-draft.md
+## privacy-policy-en.md
 
 ## Editorial Notes — Exclude from Published Policy
 
