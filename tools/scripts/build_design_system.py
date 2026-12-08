@@ -82,7 +82,7 @@ def build_design_system():
  # Admin fact labels reserve readable width on compact screens.
  # Operations navigation scrolls inside its surface; filter fields shrink on narrow viewports.
  # rt-consent-dialog uses compact 32px consent rows with a 4px gap.
- components = sorted(set(components) | {'rt-itinerary-day', 'rt-form-intro', 'rt-pagehead-actions', 'rt-prompt-dialog', 'rt-consent-dialog', 'rt-consent-link', 'rt-mode-header', 'rt-mode-switch-inline', 'rt-switch', 'rt-preference-row--switch', 'rt-tab-label', 'rt-journey-detail', 'trip-mode-tabs', 'rt-segmented-tabs'})
+ components = sorted(set(components) | {'rt-form-stack', 'rt-form-field', 'rt-form-guidance', 'rt-itinerary-day', 'rt-form-intro', 'rt-pagehead-actions', 'rt-prompt-dialog', 'rt-consent-dialog', 'rt-consent-link', 'rt-mode-header', 'rt-mode-switch-inline', 'rt-switch', 'rt-preference-row--switch', 'rt-tab-label', 'rt-journey-detail', 'trip-mode-tabs', 'rt-segmented-tabs'})
  # Operations web: subtle gray sidebar and white content surface with shared tokens.
  # Register the compact panel, filter and navigation variants.
  # rt-admin-filter shares a 44px control height and 80px action width via tokens.

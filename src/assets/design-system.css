@@ -1275,3 +1275,15 @@ body[data-route=trips] #main>.trip-list-section:first-of-type{margin-top:0}
 :is(#app,.ds-preview) .rt-itinerary-day{margin-top:var(--rt-space-5)}
 :is(#app,.ds-preview) .rt-itinerary-day>h3{margin:0;font-size:16px;line-height:1.5;color:var(--rt-blue-800)}
 :is(#app,.ds-preview) .rt-itinerary-day>.journey-plan{margin-top:var(--rt-space-3)}
+
+/* Shared form groups and concise pre-submit guidance. */
+:is(#app,#dialog,.ds-preview) .rt-form-stack{display:grid;gap:var(--rt-space-6);margin-top:var(--rt-space-6)}
+:is(#app,#dialog,.ds-preview) .rt-form-field{display:grid;gap:var(--rt-space-2);min-width:0}
+:is(#app,#dialog,.ds-preview) .rt-form-field>label{margin:0;font-size:14px;font-weight:600;color:var(--rt-ink)}
+:is(#app,#dialog,.ds-preview) .rt-form-field>:is(input,textarea){margin:0;width:100%;box-sizing:border-box;font-size:14px;line-height:1.6}
+:is(#app,#dialog,.ds-preview) .rt-form-field>textarea{min-height:152px;resize:vertical}
+:is(#app,#dialog,.ds-preview) .rt-form-field>.hint{margin:0;font-size:12px;line-height:1.6}
+:is(#app,#dialog,.ds-preview) .rt-form-guidance{border-top:1px solid var(--rt-border);padding-top:var(--rt-space-4);font-size:13px;line-height:1.7;color:var(--rt-muted)}
+:is(#app,#dialog,.ds-preview) .rt-form-guidance>strong{display:block;color:var(--rt-ink);font-size:14px;font-weight:600}
+:is(#app,#dialog,.ds-preview) .rt-form-guidance>ul{margin:var(--rt-space-2) 0 0;padding-left:20px;display:grid;gap:var(--rt-space-2)}
+:is(#app,#dialog,.ds-preview) .rt-form-stack>.check{margin:0;align-items:flex-start;line-height:1.6}

@@ -220,5 +220,14 @@
   "만료된 제안이에요": "This proposal has expired",
   "철회된 제안": "Withdrawn proposal",
   "선택할 수 없는 제안": "Unavailable proposal",
-  "b.feeStatus==='failed'?'다시 결제하기':'예약 확정'": "b.feeStatus==='failed'?'Retry payment':'Confirm booking'"
+  "b.feeStatus==='failed'?'다시 결제하기':'예약 확정'": "b.feeStatus==='failed'?'Retry payment':'Confirm booking'",
+  "여행자에게 남길 제안 메시지": "Proposal message for the traveler",
+  "제안 전 확인해 주세요": "Before you send your proposal",
+  "보낸 제안은 24시간 유효하며 수정할 수 없어요.": "Sent proposals are valid for 24 hours and cannot be edited.",
+  "기본 여행비는 메이트의 일정 준비와 동행 비용이에요.": "The base trip price covers itinerary preparation and companionship.",
+  "식비·교통비·입장료와 메이트 경비의 포함 여부, 부담 주체를 제안 메시지에 안내해 주세요.": "In your proposal message, explain whether meals, transport, admission and mate expenses are included and who pays for them.",
+  "예: 제안 금액은 일행 전체 기준이에요.": "Example: The quoted price covers your whole group.",
+  "일정 준비와 하루 4시간 동행이 포함돼요.": "It includes itinerary preparation and 4 hours together each day.",
+  "여행 중 교통비는 포함되어 있어요.": "Transport during the trip is included.",
+  "여행자의 식비와 입장료는 별도예요.": "Your meals and admission fees are extra."
 }
