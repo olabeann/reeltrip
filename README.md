@@ -9,6 +9,7 @@
 | 확인할 내용 | 기준 문서 |
 | --- | --- |
 | 예약·결제·취소·노쇼·심사·CS | [MVP 운영 정책](docs/mvp-policy.html) |
+| 메이트 내 활동의 탭별 건수·상태·재제안 | [메이트 내 활동 정책 검토안](docs/mate-activity-policy.md) |
 | 알림 대상·발송 조건·채널·메시지 문구 | [알림 트리거와 발송 정책](docs/notification-policy.html) · [Markdown으로 읽기](docs/notification-policy.md) |
 | 화면별 입력·행동·상태·연결 | [화면별 기능 명세](docs/specification.html) · [화면 명세 JSON](docs/screen-spec.json) |
 | 현재 구현 범위·서버 연결·개발 인계 | [개발 인계](docs/developer-handoff.html) |
