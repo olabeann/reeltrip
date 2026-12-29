@@ -11,6 +11,7 @@
 | 예약·결제·취소·노쇼·심사·CS | [MVP 운영 정책](docs/mvp-policy.html) |
 | 메이트 내 활동의 탭별 건수·상태·재제안 | [메이트 내 활동 정책 검토안](docs/mate-activity-policy.md) |
 | 알림 대상·발송 조건·채널·메시지 문구 | [알림 트리거와 발송 정책](docs/notification-policy.html) · [Markdown으로 읽기](docs/notification-policy.md) |
+| AI 정보 전송 선택 동의·철회 | [서비스 기획](docs/plan.html#ai-sharing) · [서버 계약과 인수 기준](docs/developer-handoff.html#ai-sharing-contract) |
 | 화면별 입력·행동·상태·연결 | [화면별 기능 명세](docs/specification.html) · [화면 명세 JSON](docs/screen-spec.json) |
 | 현재 구현 범위·서버 연결·개발 인계 | [개발 인계](docs/developer-handoff.html) |
 | 버튼·카드·팝업·색상·아이콘 | [디자인 시스템](docs/design-guide.html) |
